@@ -5,7 +5,7 @@ Pilar: Mitos vs Fakta · Jenjang: SD 5–SMP · Durasi video: 50,2 detik (9:16),
 Status: **VO ElevenLabs (suara "Andra") sudah masuk** sebagai `vo.m4a` dan video
 dikunci per frasa. Audio = berkas ElevenLabs asli (46,6 dtk) + jeda tambahan di lima
 pergantian panggung (+0,35 dtk setelah "mitos", "setiap tahun", "ke tanah"; +0,3 dtk
-setelah "lapangan terbuka"; +0,6 dtk setelah "kilometer", yang semula tanpa jeda),
+setelah "lapangan terbuka"; +0,6 dtk setelah "kilometer", yang semula tanpa jeda; diperbaiki agar jeda jatuh setelah kata utuh, bukan di tengah "kilome…ter"),
 dinormalkan ke −16 LUFS, plus ekor ±2 dtk untuk logo. Kata-katanya tidak diubah.
 
 ## Teks untuk ElevenLabs (salin apa adanya)
