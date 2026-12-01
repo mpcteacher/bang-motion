@@ -10,6 +10,10 @@ dikunci per frasa. Audio = berkas ElevenLabs asli (36,5 dtk) + jeda 0,2 dtk sebe
 Kata-katanya tidak diubah. (Catatan: VO membaca "Coba bandingkan" di penutup;
 naskah hanya "bandingkan!". Maknanya sama, jadi dipakai apa adanya.)
 
+Subtitle: teks VO tampil per potongan kalimat di kotak navy di atas area UI TikTok,
+kata yang sedang diucapkan menyala kuning. Sumber teks: `vo-teks.txt`; perkakas di
+`projects/_perkakas/subtitle/`.
+
 ## Teks untuk ElevenLabs (salin apa adanya)
 
 Baris kosong = pergantian panggung (bila jeda dirapatkan, kirim saja apa adanya;

@@ -28,8 +28,11 @@ html,body{margin:0;height:100%;background:#0B2545;overflow:hidden}
 .cap .w{display:inline-block;opacity:0;transform-origin:50% 100%}
 .cap .b{color:#0EA5E9}.cap .o{color:#FF7A59}.cap .y{color:#FFD23F}
 #tHook{top:190px;font-size:104px}
-#tTerm{top:240px;font-size:104px}
+#tTerm{top:200px;font-size:104px}
 #tTerm2{top:270px;font-size:120px}
+#tEz{top:230px;font-size:76px}
+#sub{position:absolute;left:50%;bottom:420px;transform:translateX(-50%);width:max-content;max-width:900px;display:none;padding:14px 32px 18px;border-radius:28px;background:rgba(11,37,69,.86);color:#fff;font-family:Nunito,system-ui,sans-serif;font-weight:900;font-size:58px;line-height:1.16;text-align:center;text-wrap:balance;box-shadow:0 8px 0 rgba(11,37,69,.22)}
+#sub .cw{transition:none}#sub .cw.on{color:#FFD23F}
 #tEnd{top:215px;font-size:108px}
 #dbg{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:none;gap:12px;align-items:center;padding:10px 16px;border-radius:14px;background:rgba(11,37,69,.92);color:#E0F2FE;font:13px system-ui;z-index:50}
 #dbg input{width:420px}#dbg span{font-variant-numeric:tabular-nums;min-width:7ch}
@@ -42,6 +45,8 @@ html,body{margin:0;height:100%;background:#0B2545;overflow:hidden}
     <div class="cap" id="tHook"><span class="ln"><span class="w">Kenapa</span> <span class="w">apel</span></span><span class="ln"><span class="w">jadi</span> <span class="w o">cokelat?</span></span></div>
     <div class="cap" id="tTerm"><span class="ln"><span class="w y">Reaksi</span></span><span class="ln"><span class="w y">oksidasi</span></span></div>
     <div class="cap" id="tTerm2"><span class="ln"><span class="w o">Enzim</span></span></div>
+    <div class="cap" id="tEz"><span class="ln"><span class="w o">mempercepat,</span></span><span class="ln"><span class="w">tidak ikut habis</span></span></div>
+    <div id="sub"></div>
     <div class="cap" id="tEnd"><span class="ln"><span class="w">Paham</span> <span class="w">sampai</span></span><span class="ln"><span class="w">ke</span> <span class="w y">inti!</span></span></div>
   </div>
 </div>
@@ -214,7 +219,7 @@ const P1=scene('dapur');{const p=P1.g;kitchen(p);
 /* =====================================================================
    PANGGUNG 2 — kaca pembesar: fenol, oksigen, reaksi oksidasi, enzim
    ===================================================================== */
-const LX=540,LY=1010,LR=410;
+const LX=540,LY=1010,LR=370;
 const P2=scene('lensa');{const p=P2.g;kitchen(p);R(-400,-600,1880,3000,'#FFFFFF',0,p,{opacity:.55});
   const cp=N('clipPath',{id:'lens'},defs);N('circle',{cx:LX,cy:LY,r:LR},cp);
   LN(`M ${LX-LR*.72} ${LY+LR*.72} L ${LX-LR*.72-150} ${LY+LR*.72+150}`,B.navy,64,p);LN(`M ${LX-LR*.72} ${LY+LR*.72} L ${LX-LR*.72-150} ${LY+LR*.72+150}`,K.wood,44,p);
@@ -228,11 +233,11 @@ const P2=scene('lensa');{const p=P2.g;kitchen(p);R(-400,-600,1880,3000,'#FFFFFF'
   TX(LX,LY-30,'udara',40,'#64748B',L,{'font-weight':800,opacity:.8});
   APPLY.push(()=>P2.flesh.setAttribute('fill',mix(FLESH,'#C98A4E',P2.fleshV.v)));
   /* partikel fenol (di permukaan apel) */
-  const FP=[[330,1150],[480,1260],[640,1140],[770,1250],[400,1360],[640,1360]];
+  const FP=[[330,1130],[480,1230],[640,1120],[760,1200],[420,1310],[620,1300]];
   P2.fen=FP.map(([x,y],i)=>{const g=G({},L),j=J(g,x,y);j.sx=j.sy=0;j.apply();const c=CI(0,0,34,'#FDE68A',g,{stroke:B.navy,'stroke-width':5});
     PA('M -14 -8 L 0 -16 L 14 -8 L 14 8 L 0 16 L -14 8 Z','none',g,{stroke:'#B45309','stroke-width':4});const v={v:0};APPLY.push(()=>c.setAttribute('fill',mix('#FDE68A','#7C3F16',v.v)));return {j,v,x,y};});
   /* molekul O₂ (dari udara) */
-  const OP=[[300,700],[470,640],[640,720],[790,680],[380,840],[700,850]];
+  const OP=[[330,800],[470,730],[620,790],[760,860],[400,920],[690,940]];
   P2.o2=OP.map(([x,y],i)=>{const g=G({},L),j=J(g,x,y);CI(-17,0,22,'#F87171',g,{stroke:B.navy,'stroke-width':4});CI(17,0,22,'#F87171',g,{stroke:B.navy,'stroke-width':4});
     const o={j,x,y,m:{v:0},i,g};return o;});
   P2.o2.forEach(o=>{o.j.ty=o.y-560;o.j.apply();});
@@ -243,7 +248,7 @@ const P2=scene('lensa');{const p=P2.g;kitchen(p);R(-400,-600,1880,3000,'#FFFFFF'
   CI(LX,LY,LR,'none',p,{stroke:B.navy,'stroke-width':30});CI(LX,LY,LR-14,'none',p,{stroke:'#FFFFFF','stroke-width':6,opacity:.8});
   P2.tFen=tag(p,LX,LY+LR-50,'fenol',B.navy,'#FFFFFF',44);P2.tO2=tag(p,LX,LY-LR+80,'oksigen (O₂)',B.navy,'#FFFFFF',44);
   P2.tEz=tag(p,410,1482,'mempercepat · tidak ikut habis',B.orange,'#FFFFFF',38);
-  P2.kuan=kuan(p,900,1640,.85,{face:'berpikir',ph:1.2,sc:P2});
+  P2.kuan=kuan(p,930,700,.8,{face:'berpikir',ph:1.2,sc:P2});
   loop(P2,t=>{P2.o2.forEach(o=>{const f=1-o.m.v;o.j.x=f*14*Math.sin(t*1.7+o.i*2);o.j.y=f*10*Math.cos(t*1.3+o.i);o.j.r=f*20*Math.sin(t*.9+o.i);});
     P2.fen.forEach((q,i)=>{q.j.r=6*Math.sin(t*1.1+i);});});}
 /* reaksi pasangan k: O₂ menempel ke fenol, fenol berubah cokelat, O₂ menyatu */
@@ -263,13 +268,13 @@ const P3=scene('lemon');{const p=P3.g;kitchen(p);
   board(p,70,1120,940,300);
   P3.hL=appleHalf(p,300,1260,.92);P3.hR=appleHalf(p,780,1260,.92,{lemon:true});
   [P3.hL,P3.hR].forEach(h=>{h.j.sx=h.j.sy=0;h.j.apply();});
-  P3.tL=tag(p,300,1490,'tanpa lemon',B.navy,'#FFFFFF',40);P3.tR=tag(p,780,1490,'dengan lemon',B.navy,'#FDE68A',40);
+  P3.tL=tag(p,300,1070,'tanpa lemon',B.navy,'#FFFFFF',40);P3.tR=tag(p,680,1070,'dengan lemon',B.navy,'#FDE68A',40);
   const lw=G({},p);P3.lemon=J(lw,1300,760);lemonWedge(lw,0,0,1.0);P3.lemon.r=150;
   P3.drops=[0,1,2].map(i=>{const g=G({opacity:0},p),j=J(g,0,0);PA('M 0 -22 C 12 -6 16 4 16 10 C 16 20 8 26 0 26 C -8 26 -16 20 -16 10 C -16 4 -12 -6 0 -22 Z','#FEF08A',g,{stroke:B.navy,'stroke-width':4});return {g,j,i};});P3.dropOn={v:0};
-  P3.acid=tag(p,560,880,'asam + vitamin C',B.navy,'#FDE68A',46);
-  P3.ok=markC(p,930,1120,true,46);P3.slow=tag(p,780,1640,'lebih lambat',GREEN,'#FFFFFF',44);
+  P3.acid=tag(p,470,880,'asam + vitamin C',B.navy,'#FDE68A',46);
+  P3.ok=markC(p,930,1120,true,46);P3.slow=tag(p,760,985,'lebih lambat',GREEN,'#FFFFFF',44);
   P3.kuan=kuan(p,880,430,1.0,{face:'senang',ph:2.4,sc:P3});
-  loop(P3,t=>{const v=P3.dropOn.v;P3.drops.forEach(d=>{const q=(t*1.4+d.i/3)%1;d.j.tx=800+(d.i-1)*40;d.j.ty=1040+q*170;d.g.setAttribute('opacity',v*clamp(Math.sin(Math.PI*q)*2));});});}
+  loop(P3,t=>{const v=P3.dropOn.v;P3.drops.forEach(d=>{const q=(t*1.4+d.i/3)%1;d.j.tx=820+(d.i-1)*36;d.j.ty=1010+q*180;d.g.setAttribute('opacity',v*clamp(Math.sin(Math.PI*q)*2));});});}
 
 /* =====================================================================
    PANGGUNG 4 — penutup: separuh apel dengan lemon, bandingkan, komentar
@@ -277,12 +282,12 @@ const P3=scene('lemon');{const p=P3.g;kitchen(p);
 const P4=scene('penutup');{const p=P4.g;
   lin('bg4',['#E0F2FE','#F5FBFF','#FFEDE3'],[0,.55,1]);R(-400,-500,1880,2900,'url(#bg4)',0,p);
   P4.blobs=[[120,380,230,'#BAE6FD'],[980,620,180,'#FFE7A3'],[860,1660,260,'#FFD3C4'],[140,1500,160,'#BAE6FD']].map(([x,y,r,c],i)=>{const g=G({},p),j=J(g,x,y);CI(0,0,r,c,g,{opacity:.7});return {j,i};});
-  P4.ap=appleHalf(p,400,1360,1.15,{half:true,lemon:true});P4.ap.j.sx=P4.ap.j.sy=0;P4.ap.j.apply();
-  const lw=G({},p);P4.lemon=J(lw,800,1180);lemonWedge(lw,0,0,.75);P4.lemon.sx=P4.lemon.sy=0;P4.lemon.r=200;P4.lemon.apply();
+  P4.ap=appleHalf(p,400,1130,.85,{half:true,lemon:true});P4.ap.j.sx=P4.ap.j.sy=0;P4.ap.j.apply();
+  const lw=G({},p);P4.lemon=J(lw,700,1030);lemonWedge(lw,0,0,.6);P4.lemon.sx=P4.lemon.sy=0;P4.lemon.r=200;P4.lemon.apply();
   P4.tA=tag(p,290,1600,'tanpa',B.navy,'#FFFFFF',38);P4.tB=tag(p,510,1600,'lemon',B.navy,'#FDE68A',38);
-  const bb=G({transform:'translate(800,1480)'},p),be=G({},bb);P4.bub=hidden(be);R(-170,-60,340,120,B.white,40,be,{stroke:B.navy,'stroke-width':6});PA('M -60 58 L -84 100 L -10 58 Z',B.white,be,{stroke:B.navy,'stroke-width':6,'stroke-linejoin':'round'});
+  const bb=G({transform:'translate(800,1250)'},p),be=G({},bb);P4.bub=hidden(be);R(-170,-60,340,120,B.white,40,be,{stroke:B.navy,'stroke-width':6});PA('M -60 58 L -84 100 L -10 58 Z',B.white,be,{stroke:B.navy,'stroke-width':6,'stroke-linejoin':'round'});
   R(-62,52,56,10,B.white,0,be);TX(0,18,'Hasilnya?',52,B.navy,be);
-  P4.kuan=kuan(p,540,800,1.8,{face:'senang',ph:3.6,sc:P4});
+  P4.kuan=kuan(p,540,760,1.7,{face:'senang',ph:3.6,sc:P4});
   loop(P4,t=>{P4.blobs.forEach(b=>{b.j.x=30*Math.sin(t*.5+b.i*1.7);b.j.y=26*Math.cos(t*.4+b.i);});});}
 
 /* =====================================================================
@@ -301,7 +306,7 @@ function layoutWord(){let tot=0;const ws=P7.letters.map(l=>{const w=l.tx.getComp
    KOREOGRAFI — dikunci ke VO ElevenLabs (vo.m4a, 39,5 dtk). Komentar = frasa pemicu @ detik VO
    ===================================================================== */
 /* P1 · 0–7,5 · apel dipotong, mencokelat · salam */
-tl.set(P1.g,{display:'block'},0);camSet(P1,0,540,1000,1.12);
+tl.set(P1.g,{display:'block'},0);camSet(P1,0,540,1120,1.12);
 tl.set(P1.kuan.mv,{y:700},0);tl.fromTo(P1.kuan.mv,{y:700},{y:0,duration:.6,ease:'back.out(1.6)',immediateRender:false},.15);
 tl.set(P1.knEl,{attr:{opacity:1}},.1);tl.fromTo(P1.knife,{y:-500},{y:60,duration:.3,ease:'power3.in',immediateRender:false},.1);tl.to(P1.knife,{y:-700,duration:.3,ease:'power2.in'},.45);
 tl.set(P1.knEl,{attr:{opacity:0}},.75);
@@ -312,7 +317,7 @@ sayAt('#tHook',[1.73,2.0,2.3,2.55]);unsay('#tHook',4.4);
 face(P1.kuan,'senang',3.42);hop(P1.kuan,4.0,60);                                                     // halo@3.42 · Kuan di sini@4.1
 pop(P1.chem,6.35);sparkle(P1.st,6.35);                                                               // ini reaksi kimia@6.35
 /* P2 · 7,5–23,9 · kaca pembesar */
-slide(7.45,P1,P2,'y');camSet(P2,7.45,540,1000,1.12);
+slide(7.45,P1,P2,'y');camSet(P2,7.45,540,1100,1.12);
 P2.fen.forEach((q,i)=>pop(q.j,9.35+i*.07));pop(P2.tFen,9.6);                                       // zat fenol@9.25
 P2.o2.forEach((o,i)=>tl.to(o.j,{ty:o.y,duration:1.0,ease:'power2.out'},10.5+i*.07));pop(P2.tO2,11.0);   // bertemu oksigen@11.1 dari udara
 tl.to([P2.tFen,P2.tO2],{sx:0,sy:0,duration:.25},12.3);
@@ -322,12 +327,12 @@ tl.to(P2.ez,{tx:880,ty:1000,duration:.5,ease:'back.out(1.6)'},16.55);           
 sayAt('#tTerm2',[16.73]);
 [1,2,3,4,5].forEach((k,i)=>enzymeDo(k,17.6+i*.5,.5));                                                // mempercepat reaksi itu@17.7
 unsay('#tTerm2',18.3);
-pop(P2.tEz,20.3);tl.to(P2.ez,{tx:860,ty:980,duration:.4,ease:'power2.inOut'},20.3);tl.fromTo(P2.ez,{sx:1,sy:1},{keyframes:{sx:[1,1.25,1],sy:[1,1.25,1]},duration:.5,immediateRender:false},20.5);   // tidak ikut habis@20.4
+sayAt('#tEz',[20.3,20.55]);unsay('#tEz',21.6);tl.to(P2.ez,{tx:860,ty:980,duration:.4,ease:'power2.inOut'},20.3);tl.fromTo(P2.ez,{sx:1,sy:1},{keyframes:{sx:[1,1.25,1],sy:[1,1.25,1]},duration:.5,immediateRender:false},20.5);   // tidak ikut habis@20.4
 tl.to(P2.fleshV,{v:1,duration:1.0,ease:'power1.inOut'},22.5);face(P2.kuan,'eureka',22.7);hop(P2.kuan,22.9,50);   // hasilnya@21.78 · zat berwarna cokelat@22.6
 /* P3 · 23,9–30,5 · lemon */
-cut(23.9,P2,P3);camSet(P3,23.9,540,1000,1.12);
+cut(23.9,P2,P3);camSet(P3,23.9,540,1120,1.12);
 pop(P3.hL.j,24.0,.92);pop(P3.hR.j,24.12,.92);pop(P3.tL,24.3);pop(P3.tR,24.45);face(P3.kuan,'berpikir',24.4);   // mau memperlambatnya@24.39
-tl.to(P3.lemon,{tx:840,ty:960,r:20,duration:.6,ease:'power2.out'},25.7);                            // olesi dengan air lemon@25.73
+tl.to(P3.lemon,{tx:880,ty:920,r:20,duration:.6,ease:'power2.out'},25.7);tl.to(P3.lemon,{tx:1320,ty:700,r:60,duration:.5,ease:'power2.in'},29.0);                            // olesi dengan air lemon@25.73
 tl.fromTo(P3.dropOn,{v:0},{v:1,duration:.2,immediateRender:false},26.2);tl.to(P3.dropOn,{v:0,duration:.3},27.4);
 tl.fromTo(P3.hR.sheen,{v:0},{v:1,duration:.6,immediateRender:false},26.4);face(P3.kuan,'eureka',26.6);
 pop(P3.acid,27.35);                                                                                  // asam dan vitamin C@27.33
@@ -338,9 +343,9 @@ pop(P3.ok,29.5);pop(P3.slow,29.65);hop(P3.kuan,29.7,60);
 /* P4 · 30,5–37,7 · penutup */
 cut(30.5,P3,P4);camSet(P4,30.5,540,960,1.12);
 sayAt('#tEnd',[30.82,31.3,31.48,31.6]);hop(P4.kuan,31.8,70);unsay('#tEnd',32.15);                 // paham sampai ke inti@30.8
-pop(P4.ap.j,32.6,1.15);                                                                              // besok potong apel@32.18
-pop(P4.lemon,33.6,.75);tl.fromTo(P4.ap.sheen,{v:0},{v:1,duration:.5,immediateRender:false},33.9);    // olesi separuh dengan lemon@33.59
-tl.fromTo(P4.ap.v,{v:0},{v:1,duration:.8,immediateRender:false},35.35);pop(P4.tA,35.4);pop(P4.tB,35.55);   // coba bandingkan@35.21
+pop(P4.ap.j,32.6,.85);                                                                              // besok potong apel@32.18
+pop(P4.lemon,33.6,.6);tl.fromTo(P4.ap.sheen,{v:0},{v:1,duration:.5,immediateRender:false},33.9);    // olesi separuh dengan lemon@33.59
+tl.fromTo(P4.ap.v,{v:0},{v:1,duration:.8,immediateRender:false},35.35);   // coba bandingkan@35.21
 pop(P4.bub,36.3);tl.to(P4.bub,{sx:1.08,sy:1.08,duration:.25,yoyo:true,repeat:3,ease:'sine.inOut'},36.8);   // komentar hasilnya ya@36.27
 /* P5 · 37,7–39,5 · logo */
 cut(37.7,P4,P7);camSet(P7,37.7,540,980,1.12);
@@ -348,6 +353,14 @@ P7.letters.forEach((l,i)=>tl.fromTo(l.j,{sx:0,sy:0,y:40},{sx:1,sy:1,y:0,duration
 hop(P7.kuan,38.0,60);
 tl.to({},{duration:.01},DUR-.01);
 
+const SUBS=[{"t0": -0.08, "w": [["Apel", 0.0], ["ini", 0.3], ["tadi", 0.5], ["putih.", 0.7]], "t1": 1.64}, {"t0": 1.64, "w": [["Kenapa", 1.72], ["sekarang", 1.96], ["jadi", 2.28], ["cokelat?", 2.48]], "t1": 3.33}, {"t0": 3.33, "w": [["Halo,", 3.41], ["Kuan", 4.06], ["di", 4.24], ["sini!", 4.4]], "t1": 5.01}, {"t0": 5.01, "w": [["Ternyata,", 5.09], ["ini", 5.64], ["reaksi", 6.26], ["kimia!", 6.58]], "t1": 7.79}, {"t0": 7.79, "w": [["Saat", 7.87], ["apel", 8.18], ["dipotong,", 8.4]], "t1": 9.22}, {"t0": 9.22, "w": [["zat", 9.3], ["fenol", 9.4], ["di", 9.8], ["dalam", 9.92], ["apel", 10.08], ["bertemu", 10.56], ["oksigen", 10.92], ["dari", 11.4], ["udara.", 11.58]], "t1": 12.34}, {"t0": 12.34, "w": [["Fenol", 12.42], ["dan", 12.8], ["oksigen", 12.94], ["bereaksi.", 13.46]], "t1": 14.41}, {"t0": 14.41, "w": [["Namanya", 14.49], ["reaksi", 15.0], ["oksidasi.", 15.6]], "t1": 16.65}, {"t0": 16.65, "w": [["Enzim", 16.73], ["di", 17.04], ["apel", 17.18], ["mempercepat", 17.52], ["reaksi", 18.04], ["itu,", 18.36]], "t1": 19.0}, {"t0": 19.0, "w": [["tapi", 19.08], ["enzimnya", 19.44], ["sendiri", 20.1], ["tidak", 20.42], ["ikut", 20.68], ["habis.", 20.92]], "t1": 21.7}, {"t0": 21.7, "w": [["Hasilnya,", 21.78], ["zat", 22.58], ["berwarna", 22.8], ["cokelat.", 23.24]], "t1": 24.31}, {"t0": 24.31, "w": [["Mau", 24.39], ["memperlambatnya?", 24.54]], "t1": 25.64}, {"t0": 25.64, "w": [["Olesi", 25.72], ["dengan", 26.14], ["air", 26.28], ["lemon!", 26.5]], "t1": 27.25}, {"t0": 27.25, "w": [["Asam", 27.33], ["dan", 27.66], ["vitamin", 27.78], ["C", 28.02], ["di", 28.32], ["lemon", 28.46], ["menghambat", 28.82], ["reaksi", 29.42], ["itu.", 29.7]], "t1": 30.72}, {"t0": 30.72, "w": [["Paham", 30.8], ["sampai", 31.14], ["ke", 31.36], ["inti!", 31.6]], "t1": 32.1}, {"t0": 32.1, "w": [["Besok", 32.18], ["potong", 32.56], ["apel,", 32.86]], "t1": 33.51}, {"t0": 33.51, "w": [["olesi", 33.59], ["separuh", 33.94], ["dengan", 34.28], ["lemon.", 34.46]], "t1": 35.13}, {"t0": 35.13, "w": [["Coba", 35.21], ["bandingkan!", 35.4]], "t1": 36.19}, {"t0": 36.19, "w": [["Komentar", 36.27], ["hasilnya", 36.54], ["ya.", 37.02]], "t1": 37.69}];
+
+/* ---------- SUBTITLE VO: per potongan kalimat, kata yang sedang diucapkan menyala kuning ----------
+   Data SUBS dibuat dari vo.m4a (waktu tiap kata). Ditempatkan di atas area UI TikTok (bawah ±20%). */
+{const subEl=$('#sub');let cur=-1,spans=[];
+  APPLY.push(()=>{const t=tl.time();let c=-1;for(let i=0;i<SUBS.length;i++){if(t>=SUBS[i].t0&&t<SUBS[i].t1){c=i;break;}}
+    if(c!==cur){cur=c;if(c<0){subEl.style.display='none';spans=[];}else{subEl.innerHTML='';spans=SUBS[c].w.map(([w],i)=>{const s=document.createElement('span');s.className='cw';s.textContent=w;subEl.appendChild(s);if(i<SUBS[c].w.length-1)subEl.appendChild(document.createTextNode(' '));return s;});subEl.style.display='block';}}
+    if(c>=0){let k=-1;SUBS[c].w.forEach(([,wt],i)=>{if(t>=wt)k=i;});spans.forEach((s,i)=>s.classList.toggle('on',i===k));}});}
 /* ---------- kontrol: autoplay + loop tanpa player; ?debug=1 panel; ?clean=1 export ---------- */
 function applyAll(){const t=tl.time();LOOPS.forEach(f=>f(t));APPLY.forEach(f=>f());JS.forEach(j=>j.apply());}
 tl.eventCallback('onUpdate',applyAll);
