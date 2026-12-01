@@ -159,6 +159,18 @@ Catatan: seperti Hari 5, caption **tidak membocorkan jawaban**. Balasan untuk ko
 "100 menit": `Hampir semua orang jawab itu! Kuncinya: 1 mesin bikin 1 barang dalam 5 menit, dan semua mesin bekerja bersamaan 😉`
 Soal lanjutan untuk balasan komentar: "Kalau 100 mesin bikin 200 barang?" (jawaban: 10 menit).
 
+## Hari 13 — Kenapa apel jadi cokelat?
+
+```
+Kenapa apel jadi cokelat setelah dipotong? 🍎
+Ini reaksi kimia! Fenol di apel bereaksi dengan oksigen: namanya reaksi oksidasi. Enzim di apel mempercepatnya, tapi enzimnya sendiri tidak ikut habis. Olesan lemon bisa memperlambatnya 🍋
+Besok potong apel, olesi separuh dengan lemon, bandingkan! Komentar hasilnya ya 👇
+#Kuantika #BelajarBarengKuan #TahukahKamu #Kimia #FaktaSains
+```
+
+Catatan: video pertama dengan mapel Kimia. Balasan untuk pertanyaan "apelnya busuk?":
+`Bukan busuk kok! Cokelatnya karena reaksi oksidasi, apelnya tetap aman dimakan 🍎`
+
 ---
 
 ## Catatan

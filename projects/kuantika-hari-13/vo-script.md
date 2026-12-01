@@ -1,11 +1,14 @@
 # Naskah VO — Kuantika Hari 13: "Kenapa apel jadi cokelat?"
 
-Pilar: Tahukah Kamu? (Kimia) · Jenjang: SD 6–SMP (Fase C–D) · Durasi video: ±40 detik (9:16)
+Pilar: Tahukah Kamu? (Kimia) · Jenjang: SD 6–SMP (Fase C–D) · Durasi video: 39,5 detik (9:16), mengikuti VO
 Sumber: Kalender Konten Kuantika versi revisi 13 November 2026 (wajib: peran enzim diperbaiki).
 
-Status: **video sudah jadi tanpa suara** (timing baca). Generate VO di ElevenLabs
-(saran: suara "Andra" seperti Hari 2–12), kirim berkasnya, lalu video akan
-disinkronkan per frasa.
+Status: **VO ElevenLabs (suara "Andra") sudah masuk** sebagai `vo.m4a` dan video
+dikunci per frasa. Audio = berkas ElevenLabs asli (36,5 dtk) + jeda 0,2 dtk sebelum
+"Saat apel dipotong", 0,35 dtk sebelum "Mau memperlambatnya", dan 0,4 dtk sebelum
+"Paham sampai ke inti", dinormalkan ke −16 LUFS, plus ekor ±2 dtk untuk logo.
+Kata-katanya tidak diubah. (Catatan: VO membaca "Coba bandingkan" di penutup;
+naskah hanya "bandingkan!". Maknanya sama, jadi dipakai apa adanya.)
 
 ## Teks untuk ElevenLabs (salin apa adanya)
 
@@ -26,19 +29,19 @@ Mau memperlambatnya? Olesi dengan air lemon! Asam dan vitamin C di lemon mengham
 Paham sampai ke inti! Besok potong apel, olesi separuh dengan lemon, bandingkan! Komentar hasilnya ya.
 ```
 
-## Peta panggung (timing sementara, akan dikunci ke VO)
+## Peta panggung (detik = detik VO di vo.m4a)
 
 | Detik | Panggung | Ekspresi Kuan | Kalimat VO | Visual |
 |---|---|---|---|---|
-| 0–3,5 | 1. Dapur | Bingung | Apel ini tadi putih. Kenapa sekarang jadi cokelat? | apel dipotong · jam berputar cepat · potongan mencokelat · teks hook |
-| 3,5–6,7 | 1. Dapur | Senang | Halo, Kuan di sini! Ternyata, ini reaksi kimia! | tag "reaksi kimia!" + kilau |
-| 7,0–12,2 | 2. Kaca pembesar | Berpikir | Saat apel dipotong, zat fenol… bertemu oksigen dari udara. | partikel fenol di permukaan apel (label *fenol*) · molekul O₂ turun dari udara (label *oksigen (O₂)*) |
-| 12,2–16,0 | 2. Kaca pembesar | Berpikir | Fenol dan oksigen bereaksi. Namanya reaksi oksidasi. | O₂ menempel ke fenol → partikel cokelat (pelan) · istilah ***Reaksi oksidasi*** |
-| 16,0–20,6 | 2. Kaca pembesar | Berpikir | Enzim di apel mempercepat… tidak ikut habis. | istilah ***Enzim*** · "penjepit" oranye mempertemukan 5 pasangan dengan cepat · tetap utuh · label *mempercepat · tidak ikut habis* |
-| 20,6–23,0 | 2. Kaca pembesar | Eureka | Hasilnya, zat berwarna cokelat. | permukaan apel ikut mencokelat |
-| 23,0–30,6 | 3. Uji lemon | Berpikir → Eureka | Mau memperlambatnya?… menghambat reaksi itu. | dua potongan (tanpa / dengan lemon) · tetes lemon · label *asam + vitamin C* · jam berputar: kiri cokelat, kanan tetap terang · ✓ *lebih lambat* |
-| 30,6–38,8 | 4. Penutup | Senang | Paham sampai ke inti! Besok potong apel… Komentar hasilnya ya. | teks penutup · apel separuh-lemon · label tanpa/lemon · gelembung "Hasilnya?" |
-| 38,8–40,6 | 5. Logo | Senang | — | kuantika |
+| 0–3,4 | 1. Dapur | Bingung | Apel ini tadi putih. Kenapa sekarang jadi cokelat? | apel dipotong (0,1) · jam berputar + potongan mencokelat (1,75) · teks hook (1,73) |
+| 3,4–7,5 | 1. Dapur | Senang | Halo, Kuan di sini! Ternyata, ini reaksi kimia! | tag "reaksi kimia!" + kilau (6,35) |
+| 7,9–12,4 | 2. Kaca pembesar | Berpikir | Saat apel dipotong, zat fenol… bertemu oksigen dari udara. | fenol (9,35) · O₂ turun dari udara (10,5) |
+| 12,4–16,7 | 2. Kaca pembesar | Berpikir | Fenol dan oksigen bereaksi. Namanya reaksi oksidasi. | O₂ menempel ke fenol → cokelat (12,5) · ***Reaksi oksidasi*** (15,15) |
+| 16,7–21,7 | 2. Kaca pembesar | Berpikir | Enzim di apel mempercepat… tidak ikut habis. | ***Enzim*** (16,73) · 5 reaksi cepat (17,6–20,1) · *mempercepat · tidak ikut habis* (20,3) |
+| 21,8–23,9 | 2. Kaca pembesar | Eureka | Hasilnya, zat berwarna cokelat. | permukaan apel mencokelat (22,5) |
+| 23,9–30,5 | 3. Uji lemon | Berpikir → Eureka | Mau memperlambatnya?… menghambat reaksi itu. | dua potongan (24,0) · lemon + tetes (25,7) · *asam + vitamin C* (27,35) · jam: kiri cokelat, kanan terang (28,0) · ✓ *lebih lambat* (29,5) |
+| 30,5–37,7 | 4. Penutup | Senang | Paham sampai ke inti! Besok potong apel… Coba bandingkan! Komentar hasilnya ya. | teks penutup (30,82) · apel (32,6) · lemon (33,6) · separuh mencokelat + label (35,35) · gelembung "Hasilnya?" (36,3) |
+| 37,7–39,5 | 5. Logo | Senang | — | kuantika |
 
 ## Catatan akurasi (untuk Anda / balasan komentar)
 
