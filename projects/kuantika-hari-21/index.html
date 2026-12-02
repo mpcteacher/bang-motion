@@ -7,7 +7,7 @@
 <title>Kuantika Hari 21 — Kuis Rekap Minggu 3</title>
 <!--
   Kuantika · Hari 21 · Tantangan Kuan (kuis rekap Minggu 3) · semua jenjang · "Kuis Minggu 3, cuma 3 soal!"
-  Kartun panggung 9:16 (1080×1920), 46,8 dtk, 4 panggung (studio kuis, kartu jawaban, skor, logo).
+  Kartun panggung 9:16 (1080×1920), 53,0 dtk, 4 panggung (studio kuis, kartu jawaban, skor, logo).
   Format tetap kuis rekap (dari Hari 7) + subtitle VO; isi panggung dijaga di atas kotak subtitle.
   Autoplay + loop tanpa player. ?debug=1 panel scrub · ?clean=1 tahan untuk export.
   Suara: vo.m4a satu folder dengan index.html (src pada <audio id="vo">).
@@ -27,7 +27,7 @@ html,body{margin:0;height:100%;background:#0B2545;overflow:hidden}
 .cap .ln{display:block;white-space:nowrap}
 .cap .w{display:inline-block;opacity:0;transform-origin:50% 100%}
 .cap .b{color:#0EA5E9}.cap .o{color:#FF7A59}.cap .y{color:#FFD23F}
-#tHook{top:190px;font-size:104px}
+#tHook{top:170px;font-size:90px}
 #tEnd{top:215px;font-size:108px}
 #sub{position:absolute;left:50%;bottom:420px;transform:translateX(-50%);width:max-content;max-width:900px;display:none;padding:14px 32px 18px;border-radius:28px;background:rgba(11,37,69,.86);color:#fff;font-family:Nunito,system-ui,sans-serif;font-weight:900;font-size:58px;line-height:1.16;text-align:center;text-wrap:balance;box-shadow:0 8px 0 rgba(11,37,69,.22)}
 #sub .cw{transition:none}#sub .cw.on{color:#FFD23F}
@@ -46,11 +46,11 @@ html,body{margin:0;height:100%;background:#0B2545;overflow:hidden}
   </div>
 </div>
 <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
-<audio id="vo" src="" preload="auto"></audio>
+<audio id="vo" src="vo.m4a" preload="auto"></audio>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const W=1080,H=1920,DUR=46.8,NS='http://www.w3.org/2000/svg';
+const W=1080,H=1920,DUR=53.0,NS='http://www.w3.org/2000/svg';
 /* palet brand Kuantika (logo kit) + turunan */
 const B={blue:'#0EA5E9',orange:'#FF7A59',yellow:'#FFD23F',navy:'#0B2545',pale:'#E0F2FE',white:'#FFFFFF',cheek:'#94A3B8'};
 function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}addEventListener('resize',fit);fit();
@@ -255,33 +255,41 @@ function question(i,show,tStart,tEnd){const q=P1.qs[i];tl.set(q.g,{opacity:1},sh
   [['3',0],['2',1],['1',2]].forEach(([n,o])=>{const at=tStart+o*(tEnd-tStart)/3;tl.set(P1.num,{textContent:n},at);tl.fromTo(P1.num,{scale:1.6,transformOrigin:'50% 50%'},{scale:1,duration:.4,ease:'back.out(3)',immediateRender:false},at);});
   tl.set(P1.num,{textContent:'0'},tEnd);}
 const hideQ=(i,at)=>tl.to(P1.qs[i].g,{opacity:0,duration:.2},at);
-/* KOREOGRAFI — timing baca (tanpa suara); dikunci ke VO setelah berkas ElevenLabs masuk */
-/* P1 · 0–27,0 · hook, salam, soal 1–3 (timer di hening 3 dtk) */
+/* KOREOGRAFI — dikunci ke VO ElevenLabs (vo.m4a, 53,0 dtk; hening 3 dtk disisipkan setelah tiap soal). Komentar = kata pemicu @ detik VO */
+/* P1 · 0–32,1 · hook, salam, soal 1–3 (timer di hening 3 dtk) */
 tl.set(P1.g,{display:'block'},0);camSet(P1,0,540,960,1.12);
-sayAt('#tHook',[.1,.6,1.4]);pop(P1.title,.3);                                                       // kuis minggu tiga, cuma tiga soal! siap?
+sayAt('#tHook',[0,.52,1.3]);pop(P1.title,.3);                                                      // kuis minggu tiga@0 · cuma tiga soal@1.30 · siap@2.64
 tl.set(P1.kuan.mv,{y:700},0);tl.fromTo(P1.kuan.mv,{y:700},{y:0,duration:.6,ease:'back.out(1.6)',immediateRender:false},.5);
-unsay('#tHook',3.0);hop(P1.kuan,3.6,50);pop(P1.timerJ,4.6);                                        // halo, Kuan di sini · siapkan jarimu
-tl.to(P1.title,{sx:0,sy:0,duration:.25},5.4);face(P1.kuan,'berpikir',5.6);
-cam(P1,5.6,540,1080,1.15,.8,'power2.inOut');
-question(0,5.6,8.8,11.8);hideQ(0,12.0);                                                             // soal satu
-question(1,12.1,17.0,20.0);hideQ(1,20.2);                                                           // soal dua
-question(2,20.3,24.0,27.0);                                                                         // soal tiga
-/* P2 · 27,2–39,6 · kartu jawaban */
-cut(27.2,P1,P2);camSet(P2,27.2,540,960,1.12);                                                      // waktu habis
-P2.cards.forEach((c,i)=>pop(c.j,27.3+i*.12));
-flip(P2.cards[0],29.6);flip(P2.cards[1],33.6);flip(P2.cards[2],37.0);face(P2.kuan,'bangga',37.2);hop(P2.kuan,37.4,50);   // satu, B · dua, A · tiga, C
-/* P3 · 39,6–45,0 · skor */
-cut(39.6,P2,P3);camSet(P3,39.6,540,1000,1.12);
-sayAt('#tEnd',[39.8,40.15,40.35,40.5]);hop(P3.kuan,40.8,70);unsay('#tEnd',41.2);                  // paham sampai ke inti
-P3.nums.forEach((nm,i)=>{pop(nm.j,41.4+i*.22);tl.fromTo(nm.glow,{opacity:0},{opacity:.8,duration:.2,yoyo:true,repeat:1,immediateRender:false},41.4+i*.22);});   // tulis skormu
-tl.fromTo(P3.crown,{opacity:0},{opacity:1,duration:.3,immediateRender:false},42.4);
-pop(P3.follow,42.8);tl.to(P3.follow,{sx:1.06,sy:1.06,duration:.25,yoyo:true,repeat:5,ease:'sine.inOut'},43.3);   // Kuan pin komentar skor tiga tercepat
-/* P4 · 45,0–46,8 · logo */
-cut(45.0,P3,P4);camSet(P4,45.0,540,980,1.12);
-P4.letters.forEach((l,i)=>tl.fromTo(l.j,{sx:0,sy:0,y:40},{sx:1,sy:1,y:0,duration:.45,ease:'back.out(2.4)',immediateRender:false},45.15+i*.05));
-hop(P4.kuan,45.3,60);
+unsay('#tHook',3.2);hop(P1.kuan,4.1,50);pop(P1.timerJ,5.05);                                       // halo@3.44 · Kuan di sini@4.09 · siapkan jarimu@5.05
+tl.to(P1.title,{sx:0,sy:0,duration:.25},6.2);face(P1.kuan,'berpikir',6.5);
+cam(P1,6.4,540,1080,1.15,.8,'power2.inOut');
+question(0,6.45,10.8,13.8);hideQ(0,13.85);                                                          // soal satu@6.56 · hening 10.29–13.91
+question(1,13.91,19.45,22.45);hideQ(1,22.6);                                                        // soal dua@13.91 · hening 19.16–22.74
+question(2,22.72,28.95,31.95);                                                                      // soal tiga@22.72 · hening 28.63–32.28
+/* P2 · 32,1–46,3 · kartu jawaban */
+cut(32.1,P1,P2);camSet(P2,32.1,540,960,1.12);                                                      // waktu habis@32.28
+P2.cards.forEach((c,i)=>pop(c.j,32.2+i*.12));
+flip(P2.cards[0],35.09);flip(P2.cards[1],40.26);flip(P2.cards[2],44.6);face(P2.kuan,'bangga',44.8);hop(P2.kuan,45.0,50);   // satu, B@35.09 · dua, A@40.26 · tiga, C@44.60
+/* P3 · 46,3–51,1 · skor */
+cut(46.3,P2,P3);camSet(P3,46.3,540,1000,1.12);
+sayAt('#tEnd',[46.62,46.98,47.18,47.48]);hop(P3.kuan,47.6,70);unsay('#tEnd',47.85);               // paham sampai ke inti@46.62
+P3.nums.forEach((nm,i)=>{pop(nm.j,47.98+i*.18);tl.fromTo(nm.glow,{opacity:0},{opacity:.8,duration:.2,yoyo:true,repeat:1,immediateRender:false},47.98+i*.18);});   // tulis skormu@47.98
+tl.fromTo(P3.crown,{opacity:0},{opacity:1,duration:.3,immediateRender:false},48.7);
+pop(P3.follow,48.93);tl.to(P3.follow,{sx:1.06,sy:1.06,duration:.25,yoyo:true,repeat:3,ease:'sine.inOut'},49.78);   // Kuan pin@48.93 · skor tiga tercepat@49.78
+/* P4 · 51,1–53,0 · logo */
+cut(51.1,P3,P4);camSet(P4,51.1,540,980,1.12);
+P4.letters.forEach((l,i)=>tl.fromTo(l.j,{sx:0,sy:0,y:40},{sx:1,sy:1,y:0,duration:.45,ease:'back.out(2.4)',immediateRender:false},51.25+i*.05));
+hop(P4.kuan,51.4,60);
 tl.to({},{duration:.01},DUR-.01);
 
+const SUBS=[{"t0": -0.08, "w": [["Kuis", 0.0], ["Minggu", 0.28], ["3,", 0.52], ["cuma", 1.3], ["3", 1.42], ["soal!", 1.66]], "t1": 2.56}, {"t0": 2.56, "w": [["Siap?", 2.64]], "t1": 3.36}, {"t0": 3.36, "w": [["Halo,", 3.44], ["Kuan", 4.09], ["di", 4.22], ["sini!", 4.38]], "t1": 4.97}, {"t0": 4.97, "w": [["Siapkan", 5.05], ["jarimu.", 5.46]], "t1": 6.48}, {"t0": 6.48, "w": [["Soal", 6.56], ["1:", 6.84], ["8%", 7.55], ["dari", 8.26], ["25,", 8.58], ["sama", 9.62], ["dengan?", 9.86]], "t1": 10.45}, {"t0": 13.83, "w": [["Soal", 13.91], ["2:", 14.18], ["guntur", 14.86], ["terdengar", 15.3], ["6", 15.82], ["detik", 16.14], ["setelah", 16.5], ["kilat.", 16.86]], "t1": 17.47}, {"t0": 17.47, "w": [["Berapa", 17.55], ["kilometer", 17.86], ["jarak", 18.24], ["petirnya?", 18.64]], "t1": 19.57}, {"t0": 22.64, "w": [["Soal", 22.72], ["3:", 23.02], ["2,", 23.67], ["6,", 24.52], ["12,", 25.22], ["20,", 26.08], ["30...", 27.0]], "t1": 27.16}, {"t0": 27.16, "w": [["berikutnya?", 27.24]], "t1": 29.25}, {"t0": 32.2, "w": [["Waktu", 32.28], ["habis!", 32.52]], "t1": 33.3}, {"t0": 33.3, "w": [["Jawabannya:", 33.38]], "t1": 34.25}, {"t0": 34.25, "w": [["1,", 34.33], ["B.", 35.09]], "t1": 35.71}, {"t0": 35.71, "w": [["Balik", 35.79], ["saja:", 36.04], ["25%", 36.68], ["dari", 37.68], ["8,", 38.0], ["2.", 38.81]], "t1": 39.46}, {"t0": 39.46, "w": [["2,", 39.54], ["A.", 40.26]], "t1": 40.78}, {"t0": 40.78, "w": [["6", 40.86], ["dibagi", 41.12], ["3,", 41.5], ["sekitar", 42.2], ["2", 42.66], ["kilometer.", 42.94]], "t1": 43.84}, {"t0": 43.84, "w": [["3,", 43.92], ["C,", 44.6], ["42!", 45.14]], "t1": 46.54}, {"t0": 46.54, "w": [["Paham", 46.62], ["sampai", 46.98], ["ke", 47.18], ["inti!", 47.48]], "t1": 47.9}, {"t0": 47.9, "w": [["Tulis", 47.98], ["skormu!", 48.2]], "t1": 48.85}, {"t0": 48.85, "w": [["Kuan", 48.93], ["pin", 49.16], ["komentar", 49.36], ["skor", 49.78], ["3", 50.1], ["tercepat.", 50.42]], "t1": 51.35}];
+
+/* ---------- SUBTITLE VO: per potongan kalimat, kata yang sedang diucapkan menyala kuning ----------
+   Data SUBS dibuat dari vo.m4a (waktu tiap kata). Ditempatkan di atas area UI TikTok (bawah ±20%). */
+{const subEl=$('#sub');let cur=-1,spans=[];
+  APPLY.push(()=>{const t=tl.time();let c=-1;for(let i=0;i<SUBS.length;i++){if(t>=SUBS[i].t0&&t<SUBS[i].t1){c=i;break;}}
+    if(c!==cur){cur=c;if(c<0){subEl.style.display='none';spans=[];}else{subEl.innerHTML='';spans=SUBS[c].w.map(([w],i)=>{const s=document.createElement('span');s.className='cw';s.textContent=w;subEl.appendChild(s);if(i<SUBS[c].w.length-1)subEl.appendChild(document.createTextNode(' '));return s;});subEl.style.display='block';}}
+    if(c>=0){let k=-1;SUBS[c].w.forEach(([,wt],i)=>{if(t>=wt)k=i;});spans.forEach((s,i)=>s.classList.toggle('on',i===k));}});}
 /* ---------- kontrol: autoplay + loop tanpa player; ?debug=1 panel; ?clean=1 export ---------- */
 function applyAll(){const t=tl.time();LOOPS.forEach(f=>f(t));APPLY.forEach(f=>f());JS.forEach(j=>j.apply());}
 tl.eventCallback('onUpdate',applyAll);

@@ -1,11 +1,15 @@
 # Naskah VO — Kuantika Hari 21: Kuis Rekap Minggu 3
 
-Pilar: Tantangan Kuan (kuis rekap) · Jenjang: semua (Fase C–D) · Durasi video: ±47 detik (9:16)
+Pilar: Tantangan Kuan (kuis rekap) · Jenjang: semua (Fase C–D) · Durasi video: 53,0 detik (9:16), mengikuti VO
 Sumber: Kalender Konten Kuantika versi revisi 13 November 2026 (soal 3 diambil dari Hari 19).
 
-Status: **video sudah jadi tanpa suara** (timing baca), dengan ruang untuk subtitle VO.
-Generate VO di ElevenLabs (suara "Andra"), kirim berkasnya, lalu video disinkronkan
-per frasa dan subtitle VO ditambahkan.
+Status: **VO ElevenLabs (suara "Andra") sudah masuk** sebagai `vo.m4a` dan video
+dikunci per frasa. Audio = berkas ElevenLabs asli (41,9 dtk) + **hening 3,0 dtk setelah
+tiap soal** (timer di layar) + 0,3 dtk sebelum "Paham sampai ke inti", dinormalkan ke
+−16 LUFS, plus ekor ±1,8 dtk untuk logo. Kata-katanya tidak diubah.
+
+Subtitle VO: per potongan kalimat, kata yang diucapkan menyala kuning (sumber teks
+`vo-teks.txt`); subtitle hilang saat timer 3 detik berjalan.
 
 **Jeda 3 detik untuk menjawab TIDAK perlu dibuat di ElevenLabs.** Setelah tiap soal,
 hening 3 detik akan saya sisipkan sendiri (timer di layar berjalan di situ).
@@ -40,15 +44,17 @@ Paham sampai ke inti! Tulis skormu! Kuan pin komentar skor tiga tercepat.
 Pengecoh diambil dari kesalahan umum: salah letak koma (0,2), lupa membagi (6 km),
 mengalikan alih-alih membagi (18 km), dan menganggap selisihnya tetap +10 (40).
 
-## Peta panggung (timing sementara, akan dikunci ke VO)
+## Peta panggung (detik = detik VO di vo.m4a)
 
 | Detik | Panggung | Ekspresi Kuan | Kalimat VO | Visual |
 |---|---|---|---|---|
-| 0–5,6 | 1. Studio kuis | Kuan Guru | Kuis Minggu tiga…! Siap? · Halo… Siapkan jarimu. | papan "Kuis Rekap Minggu 3" · teks hook · timer |
-| 5,6–27,0 | 1. Studio kuis | Berpikir | Soal satu… · Soal dua… · Soal tiga… | soal + A/B/C + ikon hari asal (8% · petir · pola titik) · timer 3-2-1 di hening tiap soal |
-| 27,2–39,6 | 2. Kartu jawaban | Berpikir → Bangga | Waktu habis! Jawabannya: … | kartu B "2 · 25% dari 8" · A "±2 km · 6 ÷ 3" · C "42 · 6 × 7" |
-| 39,6–45,0 | 3. Skor | Bangga | Paham sampai ke inti! Tulis skormu! Kuan pin… | skor 0–3 + mahkota · ikon pin *skor 3 tercepat* |
-| 45,0–46,8 | Logo | Senang | — | kuantika |
+| 0–6,4 | 1. Studio kuis | Kuan Guru | Kuis Minggu tiga, cuma tiga soal! Siap? · Halo… Siapkan jarimu. | papan + teks hook · timer (5,05) |
+| 6,45–13,85 | 1. Studio kuis | Berpikir | Soal satu: 8% dari 25, sama dengan? | soal + A/B/C (6,45) · timer 3-2-1 (10,8–13,8) |
+| 13,91–22,6 | 1. Studio kuis | Berpikir | Soal dua: guntur terdengar… jarak petirnya? | soal + A/B/C (13,91) · timer (19,45–22,45) |
+| 22,72–32,1 | 1. Studio kuis | Berpikir | Soal tiga: 2, 6, 12, 20, 30… berikutnya? | soal + A/B/C (22,72) · timer (28,95–31,95) |
+| 32,1–46,3 | 2. Kartu jawaban | Berpikir → Bangga | Waktu habis! Jawabannya: satu, B… dua, A… tiga, C, 42! | kartu B (35,09) · A (40,26) · C (44,6) |
+| 46,3–51,1 | 3. Skor | Bangga | Paham sampai ke inti! Tulis skormu! Kuan pin… | teks penutup (46,62) · skor 0–3 (47,98) + mahkota · *skor 3 tercepat* (48,93) |
+| 51,1–53,0 | Logo | Senang | — | kuantika |
 
 ## Catatan (untuk Anda)
 

@@ -255,6 +255,18 @@ Share ke teman yang suka laut! 👇
 Catatan: bila ada yang bertanya "fitoplankton itu apa saja?", jawab dengan contoh di
 video: diatom, dinoflagelata, coccolithophore, dan cyanobacteria (lihat `vo-script.md`).
 
+## Hari 21 — Kuis rekap Minggu 3
+
+```
+Kuis Minggu 3, cuma 3 soal! 🧠
+Rekap minggu ini: trik persen dibalik, hitung jarak petir, dan deret 2, 6, 12, 20, 30. Jawab dulu sebelum kartunya dibalik ya! ⏱️
+Tulis skormu! Kuan pin komentar skor 3 tercepat 📌👇
+#Kuantika #BelajarBarengKuan #TantanganKuan #Matematika #Fisika
+```
+
+Catatan: sesuai CTA, pin komentar pertama yang menulis skor 3 dengan jawaban benar
+(1-B, 2-A, 3-C). Balas: "📌 Skor 3 tercepat! Kamu nonton Kuan sampai ke inti!"
+
 ---
 
 ## Catatan
