@@ -1,11 +1,17 @@
 # Naskah VO — Kuantika Hari 20: "Oksigenmu bukan cuma dari pohon!"
 
-Pilar: Tahukah Kamu? (Biologi) · Jenjang: SD 5–SMP (Fase C–D) · Durasi video: ±44 detik (9:16)
+Pilar: Tahukah Kamu? (Biologi) · Jenjang: SD 5–SMP (Fase C–D) · Durasi video: 47,2 detik (9:16), mengikuti VO
 Sumber: Kalender Konten Kuantika versi revisi 13 November 2026 (wajib: fitoplankton bukan tumbuhan; hook dipertajam).
 
-Status: **video sudah jadi tanpa suara** (timing baca), dengan ruang untuk subtitle VO.
-Generate VO di ElevenLabs (suara "Andra"), kirim berkasnya, lalu video disinkronkan
-per frasa dan subtitle VO ditambahkan.
+Status: **VO ElevenLabs (suara "Andra") sudah masuk** sebagai `vo.m4a` dan video
+dikunci per frasa. VO asli 43,5 dtk dengan jeda rapat, jadi disisipkan 8 jeda pendek di
+titik napas (total ±2 dtk: sebelum "Halo", "Penghasil", "Fitoplankton bukan", "menyerap",
+"Satu", "laut tampak hijau", "Jadi", "Paham"), dinormalkan ke −16 LUFS, plus ekor ±1,8 dtk
+untuk logo. Kata-katanya tidak diubah. (Catatan: penutup VO berbunyi "…suka laut **ya**!";
+subtitle mengikuti VO.)
+
+Subtitle VO: per potongan kalimat, kata yang diucapkan menyala kuning (sumber teks
+`vo-teks.txt`).
 
 ## Teks untuk ElevenLabs (salin apa adanya)
 
@@ -25,18 +31,18 @@ Jadi, hutan tetap penting, dan laut juga perlu dijaga.
 Paham sampai ke inti! Share ke teman yang suka laut!
 ```
 
-## Peta panggung (timing sementara, akan dikunci ke VO)
+## Peta panggung (detik = detik VO di vo.m4a)
 
 | Detik | Panggung | Ekspresi Kuan | Kalimat VO | Visual |
 |---|---|---|---|---|
-| 0–5,6 | 1. Pohon | Senang → Kaget → Senang | Oksigen yang kamu hirup… Ternyata bukan! · Halo… | pohon melepas gelembung O₂ · teks hook |
-| 5,6–11,6 | 2. Darat vs laut | Kuan Guru | Ilmuwan memperkirakan… berasal dari laut! | darat & laut sama-sama melepas O₂ · *darat* · *laut: ±separuh* + sorotan |
-| 11,6–18,0 | 3. Mikroskop | Berpikir | Penghasil utamanya: fitoplankton… melayang di laut. | lingkaran mikroskop berisi fitoplankton realistis melayang (diatom bulat, diatom lonjong, diatom berantai, dinoflagelata berflagel, coccolithophore, cyanobacteria) · istilah ***Fitoplankton*** · *mikroskopis* |
-| 18,0–25,8 | 4. Bukan tumbuhan | Kuan Guru → Eureka | Fitoplankton bukan tumbuhan, tapi bisa berfotosintesis… | tumbuhan ✗ + *bukan tumbuhan* · fitoplankton besar · sinar Matahari · CO₂ masuk · O₂ keluar · *fotosintesis* |
-| 25,8–33,4 | 5. Dari satelit | Kaget → Eureka | Satu fitoplankton terlalu kecil… hijau dari satelit! | satu fitoplankton + *terlalu kecil untuk mata* · kamera mundur ke Bumi · pusaran hijau di laut · satelit · *terlihat dari satelit* |
-| 33,4–37,4 | 6. Dijaga | Bangga | Jadi, hutan tetap penting, dan laut juga perlu dijaga. | hutan + laut + fitoplankton · hati · *hutan & laut perlu dijaga* |
-| 37,4–41,8 | 7. Penutup | Senang | Paham sampai ke inti! Share ke teman yang suka laut! | teks penutup · tombol **Share** · gelembung *teman yang suka laut* |
-| 41,8–43,6 | Logo | Senang | — | kuantika |
+| 0–5,85 | 1. Pohon | Senang → Kaget → Senang | Oksigen yang kamu hirup…? Ternyata bukan! · Halo… | gelembung O₂ (0,1) · teks hook · kaget (2,72) |
+| 5,85–11,9 | 2. Darat vs laut | Kuan Guru | Ilmuwan memperkirakan… berasal dari laut! | O₂ darat (6,1) · O₂ laut + *laut: ±separuh* (7,75–8,01) · sorotan laut (10,83) |
+| 11,9–18,6 | 3. Mikroskop | Berpikir | Penghasil utamanya: fitoplankton… melayang di laut. | lensa (12,0) · ***Fitoplankton*** (13,21) · 6 jenis fitoplankton realistis melayang · *mikroskopis* (15,15) |
+| 18,6–28,2 | 4. Bukan tumbuhan | Kuan Guru → Eureka | Fitoplankton bukan tumbuhan… melepaskan oksigen. | tumbuhan ✗ (19,55) · *bukan tumbuhan* (20,03) · diatom besar + *fotosintesis* (21,91) · sinar (24,26) · CO₂ (25,14) · O₂ (26,9) |
+| 28,2–37,3 | 5. Dari satelit | Kaget → Eureka | Satu fitoplankton terlalu kecil… hijau dari satelit! | *terlalu kecil untuk mata* (29,86) · kamera mundur (32,1) · laut hijau (35,4) · satelit + *terlihat dari satelit* (36,1–36,41) |
+| 37,3–41,8 | 6. Dijaga | Bangga | Jadi, hutan tetap penting, dan laut juga perlu dijaga. | fitoplankton di laut (39,75) · hati (40,77) · *hutan & laut perlu dijaga* (41,05) |
+| 41,8–45,75 | 7. Penutup | Senang | Paham sampai ke inti! Share ke teman yang suka laut ya! | teks penutup (42,05) · **Share** (43,73) · gelembung (44,11) |
+| 45,75–47,2 | Logo | Senang | — | kuantika |
 
 ## Catatan akurasi (untuk Anda / balasan komentar)
 

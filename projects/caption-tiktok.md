@@ -243,6 +243,18 @@ Kamu ketemu cara pertama atau kedua? Tulis di komentar! 👇
 Catatan: seperti tantangan lain, caption tidak membocorkan jawaban (42). Untuk komentar
 yang menjawab benar, beri tantangan lanjutan: "Suku ke-10 berapa?" (jawaban 10 × 11 = 110).
 
+## Hari 20 — Oksigenmu bukan cuma dari pohon
+
+```
+Oksigenmu bukan cuma dari pohon! 🌊
+Ilmuwan memperkirakan sekitar separuh oksigen yang dihasilkan di Bumi berasal dari laut, terutama dari fitoplankton: makhluk mikroskopis seperti alga yang berfotosintesis, tapi bukan tumbuhan. Hutan tetap penting, laut juga perlu dijaga 💚
+Share ke teman yang suka laut! 👇
+#Kuantika #BelajarBarengKuan #TahukahKamu #Biologi #FaktaSains
+```
+
+Catatan: bila ada yang bertanya "fitoplankton itu apa saja?", jawab dengan contoh di
+video: diatom, dinoflagelata, coccolithophore, dan cyanobacteria (lihat `vo-script.md`).
+
 ---
 
 ## Catatan
