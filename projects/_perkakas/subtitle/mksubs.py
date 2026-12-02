@@ -28,6 +28,14 @@ sd = subprocess.run(['ffmpeg', '-hide_banner', '-i', w16, '-af', 'silencedetect=
 st = [float(x) for x in re.findall(r'silence_start: ([0-9.]+)', sd)]
 en = [float(x) for x in re.findall(r'silence_end: ([0-9.]+)', sd)]
 sil = list(zip(st, en + [dur] * (len(st) - len(en))))
+# gabungkan potongan hening yang hanya dipisah celah pendek (<0,1 dtk; napas/derau kecil)
+_m = []
+for s0, s1 in sil:
+    if _m and s0 - _m[-1][1] < .1:
+        _m[-1] = (_m[-1][0], s1)
+    else:
+        _m.append((s0, s1))
+sil = _m
 
 if len(sys.argv) > 6:
     ins = [tuple(map(float, x.split(':'))) for x in sys.argv[6].split(',') if x]

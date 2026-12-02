@@ -218,6 +218,19 @@ Kaget nggak? Ketik BARU TAHU kalau ini info baru buatmu! 👇
 Catatan: hitung komentar "BARU TAHU" sebagai ukuran seberapa baru topik ini bagi audiens;
 topik dengan banyak "BARU TAHU" layak dibuat lanjutannya.
 
+## Hari 18 — Air kol ungu bisa berubah warna
+
+```
+Air kol ungu bisa berubah warna! 💜
+Zat warna antosianin di kol ungu adalah indikator asam-basa: merah muda di asam (cuka), biru kehijauan di basa (baking soda). Merebus dilakukan orang dewasa, dan jangan pakai cairan pembersih kuat ya ⚠️
+Save video ini untuk proyek sains akhir pekan! Bahan dapur apa lagi yang mau kamu tes? Tulis di komentar 👇
+#Kuantika #BelajarBarengKuan #SainsDiRumah #Kimia #EksperimenSains
+```
+
+Catatan: bila penonton mengusulkan bahan yang berbahaya (pemutih, pembersih lantai/kloset),
+balas dengan ramah bahwa bahan itu tidak aman dan sarankan pengganti (jeruk nipis, air
+sabun cuci tangan, air soda).
+
 ---
 
 ## Catatan

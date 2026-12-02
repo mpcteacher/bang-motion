@@ -7,7 +7,7 @@
 <title>Kuantika Hari 18 — Air Kol Ungu</title>
 <!--
   Kuantika · Hari 18 · Sains di Rumah (Kimia) · SD 6–SMP · "Air kol ungu bisa berubah warna!"
-  Kartun panggung 9:16 (1080×1920), 48,8 dtk, format tetap Sains di Rumah: dapur, bahan, merebus (orang dewasa), tiga gelas, indikator, keamanan, penutup, logo.
+  Kartun panggung 9:16 (1080×1920), 52,4 dtk, format tetap Sains di Rumah: dapur, bahan, merebus (orang dewasa), tiga gelas, indikator, keamanan, penutup, logo.
   Subtitle VO; isi panggung dijaga di atas kotak subtitle.
   Autoplay + loop tanpa player. ?debug=1 panel scrub · ?clean=1 tahan untuk export.
   Suara: vo.m4a satu folder dengan index.html (src pada <audio id="vo">).
@@ -52,11 +52,11 @@ html,body{margin:0;height:100%;background:#0B2545;overflow:hidden}
   </div>
 </div>
 <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
-<audio id="vo" src="" preload="auto"></audio>
+<audio id="vo" src="vo.m4a" preload="auto"></audio>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const W=1080,H=1920,DUR=48.8,NS='http://www.w3.org/2000/svg';
+const W=1080,H=1920,DUR=52.4,NS='http://www.w3.org/2000/svg';
 /* palet brand Kuantika (logo kit) + turunan */
 const B={blue:'#0EA5E9',orange:'#FF7A59',yellow:'#FFD23F',navy:'#0B2545',pale:'#E0F2FE',white:'#FFFFFF',cheek:'#94A3B8'};
 function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}addEventListener('resize',fit);fit();
@@ -297,52 +297,60 @@ function layoutWord(){let tot=0;const ws=P7.letters.map(l=>{const w=l.tx.getComp
   P7.letters.forEach((l,i)=>{l.j.tx=x+ws[i]/2;x+=ws[i];l.j.apply();});}
 
 /* =====================================================================
-   KOREOGRAFI — timing baca (tanpa suara); dikunci ke VO setelah berkas ElevenLabs masuk
+   KOREOGRAFI — dikunci ke VO ElevenLabs (vo.m4a, 52,4 dtk). Komentar = kata pemicu @ detik VO
    ===================================================================== */
-/* P1 · 0–5,9 · air ungu berubah warna · salam */
+/* P1 · 0–6,85 · air ungu berubah warna · salam */
 tl.set(P1.g,{display:'block'},0);camSet(P1,0,540,1000,1.12);
 tl.set(P1.kuan.mv,{y:700},0);tl.fromTo(P1.kuan.mv,{y:700},{y:0,duration:.6,ease:'back.out(1.6)',immediateRender:false},.2);
-sayAt('#tHook',[.2,.6,.9,1.3]);
-tl.fromTo(P1.g1.c,{v:0},{v:1,duration:.5,immediateRender:false},1.6);face(P1.kuan,'kaget',1.7);  // merah muda
-tl.to(P1.g1.c,{v:2,duration:.4},2.6);tl.to(P1.g1.c,{v:3,duration:.5},3.0);                       // atau hijau!
-sparkle(P1.st,3.8);unsay('#tHook',4.4);face(P1.kuan,'senang',4.6);hop(P1.kuan,5.1,50);           // tanpa sulap · halo, Kuan di sini
-/* P2 · 5,9–10,8 · bahan */
-slide(5.7,P1,P2,'x');camSet(P2,5.6,540,1000,1.12);
-[6.8,7.6,8.2,9.2].forEach((at,i)=>{pop(P2.items[i].j,at);pop(P2.items[i].t,at+.12);});          // kol ungu · cuka · baking soda · tiga gelas
-/* P3 · 10,8–16,4 · merebus */
-cut(10.8,P2,P3);camSet(P3,10.8,540,1000,1.12);
-tl.fromTo(P3.steam,{v:0},{v:1,duration:.6,immediateRender:false},11.0);tl.fromTo(P3.wc,{v:0},{v:1,duration:1.6,immediateRender:false},11.4);   // rebus kol ungu, ambil airnya
-sayAt('#tSafe1',[13.6,13.9,14.3,14.6]);hop(P3.kuan,14.0,40);unsay('#tSafe1',16.0);              // merebus harus dilakukan orang dewasa
-/* P4 · 16,4–25,4 · tiga gelas */
-cut(16.4,P3,P4);camSet(P4,16.4,540,1000,1.12);
-P4.t.forEach((t,i)=>pop(t,16.5+i*.1));
-P4.gs.forEach((g,i)=>tl.fromTo(g.lv,{v:0},{v:.72,duration:.9,ease:'power1.out',immediateRender:false},16.8+i*.4));   // tuang air kol ke tiga gelas
-pop(P4.vin,18.6,1);tl.to(P4.vin,{r:-120,duration:.4},18.9);tl.fromTo(P4.dOn,{v:0},{v:1,duration:.2,immediateRender:false},19.2);tl.to(P4.dOn,{v:0,duration:.2},20.0);   // tambah cuka
-tl.fromTo(P4.gs[0].c,{v:0},{v:1,duration:.6,immediateRender:false},19.5);face(P4.kuan,'kaget',19.7);tl.to(P4.vin,{sx:0,sy:0,duration:.25},20.2);   // merah muda!
-pop(P4.cmp,21.0);                                                                                    // air biasa: tetap ungu
-pop(P4.spoon,22.4,1);tl.to(P4.spoon,{tx:860,ty:960,r:-30,duration:.5,ease:'power2.inOut'},22.6);tl.to(P4.spoon,{sx:0,sy:0,duration:.25},23.6);   // tambah larutan baking soda
-tl.fromTo(P4.gs[2].c,{v:0},{v:1,duration:.5,immediateRender:false},23.4);tl.to(P4.gs[2].c,{v:2,duration:.6},24.0);sparkle(P4.st,24.4);   // biru kehijauan
-/* P5 · 25,4–34,8 · indikator */
-cut(25.4,P4,P5);camSet(P5,25.4,540,960,1.12);
-pop(P5.ant,27.6);                                                                                    // zat warna antosianin
-sayAt('#tTerm',[29.8,30.2]);                                                                         // indikator asam-basa
-tl.to(P5.strip,{sx:1,duration:.6,ease:'power2.out'},30.3);P5.mg.forEach((m,i)=>pop(m,30.6+i*.12));sparkle(P5.st,30.8);
-pop(P5.lA,32.0);pop(P5.lN,32.6);pop(P5.lB,33.6);face(P5.kuan,'eureka',32.0);hop(P5.kuan,33.8,40);   // merah muda di asam · hijau di basa
-unsay('#tTerm',34.2);
-/* P6 · 34,8–38,2 · keamanan */
-cut(34.8,P5,P6);camSet(P6,34.8,540,960,1.12);
-pop(P6.cl,35.0,1);pop(P6.no,36.0);sayAt('#tSafe2',[35.6,35.9,36.3,36.6]);unsay('#tSafe2',37.9);   // jangan pakai cairan pembersih kuat
-/* P7 · 38,2–47,0 · penutup */
-cut(38.2,P6,P7a);camSet(P7a,38.2,540,960,1.12);
-sayAt('#tEnd',[38.4,38.75,38.95,39.1]);hop(P7a.kuan,39.4,70);unsay('#tEnd',39.8);                 // paham sampai ke inti
-pop(P7a.save,40.2);tl.to(P7a.save,{sy:1.15,sx:.9,duration:.25,yoyo:true,repeat:5,ease:'sine.inOut'},40.7);   // save video ini
-pop(P7a.bub,43.4);tl.to(P7a.bub,{sx:1.06,sy:1.06,duration:.25,yoyo:true,repeat:3,ease:'sine.inOut'},44.0);   // bahan dapur apa lagi
-/* P8 · 47,0–48,8 · logo */
-cut(47.0,P7a,P7);camSet(P7,47.0,540,980,1.12);
-P7.letters.forEach((l,i)=>tl.fromTo(l.j,{sx:0,sy:0,y:40},{sx:1,sy:1,y:0,duration:.45,ease:'back.out(2.4)',immediateRender:false},47.15+i*.05));
-hop(P7.kuan,47.3,60);
+sayAt('#tHook',[0,.76,1.18,1.54]);
+tl.fromTo(P1.g1.c,{v:0},{v:1,duration:.5,immediateRender:false},1.9);face(P1.kuan,'kaget',1.95);  // merah muda@1.92
+tl.to(P1.g1.c,{v:2,duration:.35},2.9);tl.to(P1.g1.c,{v:3,duration:.45},3.3);                     // atau hijau@3.32
+sparkle(P1.st,4.35);unsay('#tHook',4.6);face(P1.kuan,'senang',5.4);hop(P1.kuan,6.2,50);           // tanpa sulap@4.35 · halo@5.40 · Kuan di sini@6.24
+/* P2 · 6,85–11,6 · bahan */
+slide(6.85,P1,P2,'x');camSet(P2,6.8,540,1000,1.12);
+[7.68,8.67,9.44,10.42].forEach((at,i)=>{pop(P2.items[i].j,at);pop(P2.items[i].t,at+.12);});       // kol ungu@7.68 · cuka@8.67 · baking soda@9.44 · 3 gelas@10.42
+/* P3 · 11,6–17,2 · merebus */
+cut(11.6,P2,P3);camSet(P3,11.6,540,1000,1.12);
+tl.fromTo(P3.steam,{v:0},{v:1,duration:.6,immediateRender:false},11.94);tl.fromTo(P3.wc,{v:0},{v:1,duration:1.6,immediateRender:false},12.2);   // rebus kol ungu@11.94 · ambil airnya@13.88
+sayAt('#tSafe1',[14.8,15.66,16.02,16.28]);hop(P3.kuan,16.5,40);unsay('#tSafe1',17.0);           // merebus harus dilakukan orang dewasa@14.80
+/* P4 · 17,2–27,9 · tiga gelas */
+cut(17.2,P3,P4);camSet(P4,17.2,540,1000,1.12);
+P4.t.forEach((t,i)=>pop(t,17.3+i*.1));
+P4.gs.forEach((g,i)=>tl.fromTo(g.lv,{v:0},{v:.72,duration:.9,ease:'power1.out',immediateRender:false},17.8+i*.4));   // tuang air kol ke 3 gelas@17.35
+pop(P4.vin,19.6,1);tl.to(P4.vin,{r:-120,duration:.4},19.9);tl.fromTo(P4.dOn,{v:0},{v:1,duration:.2,immediateRender:false},20.1);tl.to(P4.dOn,{v:0,duration:.2},20.9);   // tambah cuka@19.71
+tl.fromTo(P4.gs[0].c,{v:0},{v:1,duration:.5,immediateRender:false},20.6);face(P4.kuan,'kaget',20.64);tl.to(P4.vin,{sx:0,sy:0,duration:.25},21.1);   // merah muda@20.64
+pop(P4.cmp,23.1);face(P4.kuan,'senang',22.2);                                                        // air biasa@22.13 · tetap ungu@23.10
+pop(P4.spoon,24.0,1);tl.to(P4.spoon,{tx:860,ty:960,r:-30,duration:.5,ease:'power2.inOut'},24.7);tl.to(P4.spoon,{sx:0,sy:0,duration:.25},25.6);   // tambah larutan baking soda@23.96
+tl.fromTo(P4.gs[2].c,{v:0},{v:1,duration:.5,immediateRender:false},25.9);tl.to(P4.gs[2].c,{v:2,duration:.6},26.6);sparkle(P4.st,26.9);face(P4.kuan,'kaget',26.9);   // biru@26.28 kehijauan@26.90
+/* P5 · 27,9–38,5 · indikator */
+cut(27.9,P4,P5);camSet(P5,27.9,540,960,1.12);face(P5.kuan,'berpikir',28.1);                        // kenapa?@28.12
+pop(P5.ant,30.86);                                                                                   // antosianin@30.86
+sayAt('#tTerm',[32.96,33.74]);                                                                       // indikator asam-basa@32.96
+tl.to(P5.strip,{sx:1,duration:.6,ease:'power2.out'},33.8);P5.mg.forEach((m,i)=>pop(m,34.0+i*.12));sparkle(P5.st,34.2);
+pop(P5.lA,35.98);pop(P5.lN,36.4);pop(P5.lB,37.92);face(P5.kuan,'eureka',37.92);hop(P5.kuan,38.1,40);   // asam@35.98 · basa@37.92
+unsay('#tTerm',38.2);
+/* P6 · 38,5–42,1 · keamanan */
+cut(38.5,P5,P6);camSet(P6,38.5,540,960,1.12);
+pop(P6.cl,38.7,1);sayAt('#tSafe2',[39.5,39.8,40.48,41.0]);pop(P6.no,40.48);unsay('#tSafe2',41.9);  // ingat@38.74 · jangan pakai cairan pembersih yang kuat@39.50–41.0
+/* P7 · 42,1–50,85 · penutup */
+cut(42.1,P6,P7a);camSet(P7a,42.1,540,960,1.12);
+sayAt('#tEnd',[42.39,42.81,43.41,43.79]);hop(P7a.kuan,44.0,70);unsay('#tEnd',44.15);               // paham sampai ke inti@42.39
+pop(P7a.save,44.17);tl.to(P7a.save,{sy:1.15,sx:.9,duration:.25,yoyo:true,repeat:5,ease:'sine.inOut'},44.7);   // save video ini@44.17
+pop(P7a.bub,47.22);tl.to(P7a.bub,{sx:1.06,sy:1.06,duration:.25,yoyo:true,repeat:3,ease:'sine.inOut'},49.5);   // bahan dapur apa lagi@47.22 · tulis di komentar@49.52
+/* P8 · 50,85–52,4 · logo */
+cut(50.85,P7a,P7);camSet(P7,50.85,540,980,1.12);
+P7.letters.forEach((l,i)=>tl.fromTo(l.j,{sx:0,sy:0,y:40},{sx:1,sy:1,y:0,duration:.45,ease:'back.out(2.4)',immediateRender:false},51.0+i*.05));
+hop(P7.kuan,51.15,60);
 tl.to({},{duration:.01},DUR-.01);
 
+const SUBS=[{"t0": -0.08, "w": [["Air", 0.0], ["ungu", 0.28], ["ini", 0.48], ["bisa", 0.76], ["berubah", 1.18], ["jadi", 1.54], ["merah", 1.92], ["muda...", 2.22]], "t1": 2.83}, {"t0": 2.83, "w": [["atau", 2.91], ["hijau!", 3.32]], "t1": 4.27}, {"t0": 4.27, "w": [["Tanpa", 4.35], ["sulap!", 4.72]], "t1": 5.32}, {"t0": 5.32, "w": [["Halo,", 5.4], ["Kuan", 6.24], ["di", 6.38], ["sini!", 6.52]], "t1": 7.0}, {"t0": 7.0, "w": [["Siapkan", 7.08], ["kol", 7.68], ["ungu,", 7.86], ["cuka,", 8.67], ["baking", 9.44], ["soda,", 9.62]], "t1": 10.28}, {"t0": 10.28, "w": [["dan", 10.36], ["3", 10.42], ["gelas", 10.78], ["bening.", 11.1]], "t1": 11.86}, {"t0": 11.86, "w": [["Rebus", 11.94], ["kol", 12.2], ["ungu,", 12.4], ["lalu", 12.96], ["ambil", 13.38], ["airnya.", 13.88]], "t1": 14.72}, {"t0": 14.72, "w": [["Merebus", 14.8], ["harus", 15.16], ["dilakukan", 15.66], ["orang", 16.02], ["dewasa", 16.28], ["ya!", 16.78]], "t1": 17.49}, {"t0": 17.49, "w": [["Tuang", 17.57], ["air", 17.8], ["kol", 17.98], ["ke", 18.24], ["3", 18.44], ["gelas.", 18.8]], "t1": 19.63}, {"t0": 19.63, "w": [["Tambah", 19.71], ["cuka:", 19.94], ["merah", 20.64], ["muda!", 21.1]], "t1": 22.05}, {"t0": 22.05, "w": [["Air", 22.13], ["biasa:", 22.24], ["tetap", 23.1], ["ungu.", 23.56]], "t1": 23.88}, {"t0": 23.88, "w": [["Tambah", 23.96], ["larutan", 24.7], ["baking", 24.98], ["soda:", 25.22], ["jadi", 25.9], ["biru", 26.28], ["kehijauan!", 26.9]], "t1": 28.04}, {"t0": 28.04, "w": [["Kenapa?", 28.12]], "t1": 29.08}, {"t0": 29.08, "w": [["Air", 29.16], ["kol", 29.44], ["mengandung", 29.7], ["zat", 30.14], ["warna", 30.42], ["antosianin.", 30.86]], "t1": 31.64}, {"t0": 31.64, "w": [["Zat", 31.72], ["ini", 32.32], ["adalah", 32.52], ["indikator", 32.96], ["asam-basa:", 33.74]], "t1": 34.72}, {"t0": 34.72, "w": [["merah", 34.8], ["muda", 35.24], ["di", 35.62], ["larutan", 35.8], ["asam,", 35.98]], "t1": 36.68}, {"t0": 36.68, "w": [["hijau", 36.76], ["di", 37.26], ["larutan", 37.59], ["basa.", 37.92]], "t1": 38.66}, {"t0": 38.66, "w": [["Ingat,", 38.74]], "t1": 39.42}, {"t0": 39.42, "w": [["jangan", 39.5], ["pakai", 39.8], ["cairan", 40.08], ["pembersih", 40.48], ["yang", 40.88], ["kuat", 41.0], ["ya!", 41.42]], "t1": 42.31}, {"t0": 42.31, "w": [["Paham", 42.39], ["sampai", 42.81], ["ke", 43.41], ["inti!", 43.79]], "t1": 44.09}, {"t0": 44.09, "w": [["Save", 44.17], ["video", 44.57], ["ini", 44.87], ["untuk", 45.13], ["proyek", 45.43], ["sains", 45.76], ["akhir", 46.09], ["pekan!", 46.51]], "t1": 47.14}, {"t0": 47.14, "w": [["Bahan", 47.22], ["dapur", 47.69], ["apa", 47.91], ["lagi", 48.07], ["yang", 48.41], ["mau", 48.57], ["kamu", 48.69], ["tes?", 48.85]], "t1": 49.44}, {"t0": 49.44, "w": [["Tulis", 49.52], ["di", 49.83], ["komentar.", 49.93]], "t1": 50.78}];
+
+/* ---------- SUBTITLE VO: per potongan kalimat, kata yang sedang diucapkan menyala kuning ----------
+   Data SUBS dibuat dari vo.m4a (waktu tiap kata). Ditempatkan di atas area UI TikTok (bawah ±20%). */
+{const subEl=$('#sub');let cur=-1,spans=[];
+  APPLY.push(()=>{const t=tl.time();let c=-1;for(let i=0;i<SUBS.length;i++){if(t>=SUBS[i].t0&&t<SUBS[i].t1){c=i;break;}}
+    if(c!==cur){cur=c;if(c<0){subEl.style.display='none';spans=[];}else{subEl.innerHTML='';spans=SUBS[c].w.map(([w],i)=>{const s=document.createElement('span');s.className='cw';s.textContent=w;subEl.appendChild(s);if(i<SUBS[c].w.length-1)subEl.appendChild(document.createTextNode(' '));return s;});subEl.style.display='block';}}
+    if(c>=0){let k=-1;SUBS[c].w.forEach(([,wt],i)=>{if(t>=wt)k=i;});spans.forEach((s,i)=>s.classList.toggle('on',i===k));}});}
 /* ---------- kontrol: autoplay + loop tanpa player; ?debug=1 panel; ?clean=1 export ---------- */
 function applyAll(){const t=tl.time();LOOPS.forEach(f=>f(t));APPLY.forEach(f=>f());JS.forEach(j=>j.apply());}
 tl.eventCallback('onUpdate',applyAll);
