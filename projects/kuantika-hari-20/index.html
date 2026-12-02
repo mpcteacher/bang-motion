@@ -180,13 +180,38 @@ function tree(p,x,y,s=1){const g=G({transform:`translate(${x},${y}) scale(${s})`
 /* gelembung O₂ yang naik dari (x,y) dalam pita lebar w */
 function o2Bubbles(sc,p,x,y,w,n,seed,h=520){const bs=[];for(let i=0;i<n;i++){const g=G({opacity:0},p);CI(0,0,30,'#FFFFFF',g,{stroke:'#38BDF8','stroke-width':5,opacity:.95});TX(0,11,'O₂',28,'#0369A1',g);bs.push({g,i,dx:(hash(seed+i)-.5)*w,o:hash(seed+i+7)});}
   const on={v:0};loop(sc,t=>{bs.forEach(b=>{const q=(t*.32+b.o)%1;b.g.setAttribute('transform',`translate(${x+b.dx+14*Math.sin(t*2+b.i)},${y-q*h}) scale(${.7+.4*b.o})`);b.g.setAttribute('opacity',on.v*Math.sin(Math.PI*q));});});return on;}
-/* bentuk fitoplankton: 0 diatom bulat, 1 rantai, 2 sabit, 3 bintang */
+/* fitoplankton realistis (gaya ilustrasi mikroskop): 0 diatom bulat · 1 diatom lonjong · 2 diatom berantai
+   · 3 dinoflagelata bertanduk + flagel · 4 coccolithophore · 5 cyanobacteria (benang manik). Titik asal = pusat. */
+const GLASS='rgba(225,248,252,.88)',GLS='#4FA3B8',CHL='#C9A227',CHL2='#8B6B12',FLAGS=[];
+function chloro(g,pts,rx=6,ry=4){pts.forEach(([x,y,r])=>EL(x,y,rx,ry,CHL,g,{stroke:CHL2,'stroke-width':1.5,transform:`rotate(${r} ${x} ${y})`,opacity:.92}));}
 function phyto(p,kind,x,y,s=1){const g=G({},p),j=J(g,x,y);j.sx=j.sy=s;j.apply();
-  if(kind===0){CI(0,0,40,PHY,g,{stroke:'#365314','stroke-width':5});for(let i=0;i<8;i++){const a=i*Math.PI/4;LN(`M ${Math.cos(a)*12} ${Math.sin(a)*12} L ${Math.cos(a)*36} ${Math.sin(a)*36}`,'#4D7C0F',3,g);}CI(0,0,12,'#BEF264',g);}
-  else if(kind===1){[-48,-16,16,48].forEach(dx=>{EL(dx,0,17,22,'#A3E635',g,{stroke:'#365314','stroke-width':4});CI(dx,0,6,'#4D7C0F',g);});}
-  else if(kind===2){PA('M -46 10 Q 0 -56 46 10 Q 0 -22 -46 10 Z','#65A30D',g,{stroke:'#365314','stroke-width':5});}
-  else{for(let i=0;i<5;i++)EL(0,-24,9,24,'#A3E635',g,{stroke:'#365314','stroke-width':3,transform:`rotate(${i*72})`});CI(0,0,11,'#4D7C0F',g);}
+  if(kind===0){                                                     // diatom bulat (Coscinodiscus)
+    CI(0,0,46,GLASS,g,{stroke:GLS,'stroke-width':4});CI(0,0,39,'none',g,{stroke:'#9FD6E2','stroke-width':2});
+    [[13,8],[23,14],[32,20]].forEach(([r,n])=>{for(let i=0;i<n;i++){const a=i/n*Math.PI*2+r;CI(Math.cos(a)*r,Math.sin(a)*r,1.8,'#7FB9C9',g);}});
+    chloro(g,[[-14,-10,20],[10,-16,-30],[16,6,60],[-4,14,0],[-18,8,-50],[4,-2,90],[22,-6,10]]);
+    PA('M -30 -30 A 42 42 0 0 1 10 -42','none',g,{stroke:'#FFFFFF','stroke-width':4,opacity:.8});}
+  else if(kind===1){                                                // diatom lonjong (Navicula)
+    PA('M -54 0 Q -40 -16 0 -16 Q 40 -16 54 0 Q 40 16 0 16 Q -40 16 -54 0 Z',GLASS,g,{stroke:GLS,'stroke-width':3.5});
+    for(let i=-7;i<=7;i++){if(Math.abs(i)<1)continue;const xx=i*6.2,h=12*Math.sqrt(1-(xx/54)**2);LN(`M ${xx} ${-h} L ${xx} ${-3}`,'#9FD6E2',1.6,g);LN(`M ${xx} 3 L ${xx} ${h}`,'#9FD6E2',1.6,g);}
+    LN('M -46 0 L -4 0 M 4 0 L 46 0',GLS,2,g);CI(0,0,3.5,GLS,g);
+    EL(-22,-7,16,4.5,CHL,g,{stroke:CHL2,'stroke-width':1.5});EL(22,7,16,4.5,CHL,g,{stroke:CHL2,'stroke-width':1.5});}
+  else if(kind===2){                                                // diatom berantai berduri (Chaetoceros)
+    [-39,-13,13,39].forEach((cx,i)=>{R(cx-11,-10,22,20,GLASS,6,g,{stroke:GLS,'stroke-width':3});chloro(g,[[cx,0,i*40]],5,3.5);
+      [[-11,-10,-1],[11,-10,-1],[-11,10,1],[11,10,1]].forEach(([dx,dy,sg])=>LN(`M ${cx+dx} ${dy} q ${dx*1.2} ${sg*22} ${dx*2.6} ${sg*46}`,'#8CCFDD',1.6,g));});}
+  else if(kind===3){                                                // dinoflagelata bertanduk (Ceratium)
+    PA('M -6 -14 L -3 -70 L 3 -70 L 6 -14 Q 20 -10 22 6 L 34 46 L 28 48 L 14 18 Q 8 26 0 26 Q -8 26 -14 18 L -26 40 L -32 38 L -22 6 Q -20 -10 -6 -14 Z','#EADBB0',g,{stroke:CHL2,'stroke-width':3,'stroke-linejoin':'round'});
+    PA('M -21 4 Q 0 12 21 4','none',g,{stroke:CHL2,'stroke-width':4});LN('M -8 -10 L -4 0 M 8 -10 L 4 0 M -10 16 L 0 20 L 10 16',CHL2,1.4,g,{opacity:.6});
+    chloro(g,[[-8,-4,20],[8,-2,-30],[0,14,80],[-12,10,40],[10,12,-10]],4.5,3);
+    const fl=LN('',CHL2,2,g);FLAGS.push({el:fl,x0:20,y0:8,ph:FLAGS.length});}
+  else if(kind===4){                                                // coccolithophore (Emiliania)
+    CI(0,0,22,'#E9D9A6',g,{stroke:CHL2,'stroke-width':2});
+    for(let i=0;i<14;i++){const a=i/14*Math.PI*2,rr=i%2?18:24;EL(Math.cos(a)*rr,Math.sin(a)*rr,11,7,'#F8FAFC',g,{stroke:'#94A3B8','stroke-width':2,transform:`rotate(${a*180/Math.PI+90} ${Math.cos(a)*rr} ${Math.sin(a)*rr})`});
+      EL(Math.cos(a)*rr,Math.sin(a)*rr,5,3,'none',g,{stroke:'#CBD5E1','stroke-width':1.5,transform:`rotate(${a*180/Math.PI+90} ${Math.cos(a)*rr} ${Math.sin(a)*rr})`});}
+    CI(-6,-6,7,'#FFFFFF',g,{opacity:.6});}
+  else {                                                            // cyanobacteria benang (Trichodesmium)
+    [[-12,-30],[0,-4],[12,24]].forEach(([dy,ph],k)=>{for(let i=0;i<12;i++){const xx=-60+i*11,yy=dy+6*Math.sin(i*.5+ph*.1);R(xx-5,yy-5,11,10,'#2BA89A',4,g,{stroke:'#11695F','stroke-width':1.5});CI(xx,yy,1.6,'#B6F2E6',g);}});}
   return j;}
+LOOPS.push(t=>FLAGS.forEach(f=>{let d=`M ${f.x0} ${f.y0}`;for(let i=1;i<=10;i++){const xx=f.x0+i*5,yy=f.y0+6*Math.sin(t*9-i*.9+f.ph);d+=` L ${xx} ${yy}`;}f.el.setAttribute('d',d);}));
 function waves(p,y0,col,n,amp=14){for(let i=0;i<n;i++)LN(`M -400 ${y0+i*70} q 60 -${amp} 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0`,col,5,p,{opacity:.55});}
 
 /* =====================================================================
@@ -223,11 +248,11 @@ const P3=scene('mikroskop');{const p=P3.g;
   const lens=G({},p);P3.lens=J(lens,MX,MY);P3.lens.sx=P3.lens.sy=0;P3.lens.apply();
   const L=G({transform:`translate(${-MX},${-MY})`},lens);const C=G({'clip-path':'url(#mic)'},L);
   R(MX-MR,MY-MR,MR*2,MR*2,'#CCFBF1',0,C);for(let i=0;i<14;i++)CI(MX-MR+hash(i+70)*MR*2,MY-MR+hash(i+90)*MR*2,4+hash(i)*5,'#99F6E4',C);
-  P3.ph=[[0,420,760],[1,640,700],[2,480,960],[3,700,1000],[0,620,1130],[1,380,1110],[2,760,860],[3,420,880]].map(([k,x,y],i)=>({j:phyto(C,k,x,y,1),x,y,i}));
+  P3.ph=[[0,410,740,2.0],[1,700,700,1.9],[3,720,990,2.0],[2,440,1000,1.7],[4,580,860,1.6],[5,560,1170,1.3],[0,800,830,.9],[1,300,880,.9]].map(([k,x,y,s],i)=>({j:phyto(C,k,x,y,s),x,y,i}));
   CI(MX,MY,MR,'none',L,{stroke:B.navy,'stroke-width':28});CI(MX,MY,MR-12,'none',L,{stroke:'#FFFFFF','stroke-width':6,opacity:.8});
   P3.tMic=tag(p,540,470,'mikroskopis',B.navy,'#FFFFFF',44);
   P3.kuan=kuan(p,940,330,.75,{face:'berpikir',ph:1.8,sc:P3});
-  loop(P3,t=>{P3.ph.forEach(o=>{o.j.x=18*Math.sin(t*.8+o.i*1.3);o.j.y=14*Math.cos(t*.7+o.i);o.j.r=10*Math.sin(t*.5+o.i);});});}
+  loop(P3,t=>{P3.ph.forEach(o=>{o.j.x=12*Math.sin(t*.6+o.i*1.3);o.j.y=10*Math.cos(t*.5+o.i);o.j.r=6*Math.sin(t*.4+o.i);});});}
 
 /* =====================================================================
    PANGGUNG 4 — bukan tumbuhan · fotosintesis
@@ -273,7 +298,7 @@ const P6=scene('jaga');{const p=P6.g;
   lin('sky6',['#BAE6FD','#E0F2FE'],[0,1]);R(-400,-600,1880,3000,'url(#sky6)',0,p);
   R(-400,1000,940,1000,'#86EFAC',0,p);lin('sea6',[SEA,SEA2],[0,1]);R(540,960,940,1100,'url(#sea6)',0,p);waves(p,1010,'#BAE6FD',5);
   const fg=G({},p);P6.forest=J(fg,0,0);P6.forest.sx=P6.forest.sy=1;[[120,1010,.7],[260,1010,.9],[420,1010,.75]].forEach(([x,y,s])=>tree(fg,x,y,s));
-  P6.phs=[[700,1100],[860,1150],[960,1060]].map(([x,y],i)=>phyto(p,i,x,y,0));
+  P6.phs=[[700,1100,0],[860,1150,3],[960,1060,1]].map(([x,y,k])=>phyto(p,k,x,y,0));
   const hh=G({transform:'translate(540,640)'},p),he=G({},hh);P6.heart=hidden(he);PA('M 0 70 C -110 -10 -90 -110 -36 -110 C -10 -110 0 -88 0 -80 C 0 -88 10 -110 36 -110 C 90 -110 110 -10 0 70 Z','#F43F5E',he,{stroke:B.navy,'stroke-width':8});
   P6.t=tag(p,540,830,'hutan & laut perlu dijaga',B.navy,'#FFFFFF',44);
   P6.kuan=kuan(p,540,380,.8,{face:'bangga',ph:3.4,sc:P6});}
