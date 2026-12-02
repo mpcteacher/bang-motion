@@ -41,6 +41,10 @@ else:
     ww = [(x.word.strip(), x.start, x.end) for s in segs for x in s.words]
 
 def norm(s):
+    if s.strip().endswith('%') and len(s.strip()) > 1:
+        s = s.strip()[:-1]
+    if '/' in s:
+        s = s.split('/')[0]
     if s.strip() in ('+', '=', '×', '÷'):
         return {'+': 'tambah', '=': 'sama', '×': 'kali', '÷': 'bagi'}[s.strip()]
     s = s.lower().replace('-', '')

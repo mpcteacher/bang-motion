@@ -195,6 +195,17 @@ Saat hujan nanti, hitung dari dalam rumah dan tulis hasilnya di komentar! 👇
 Catatan: lanjutan seri petir (video petir sebelumnya). Bila ada yang menulis jarak di
 komentar, balas dengan memeriksa hitungannya, mis. "9 detik ÷ 3 ≈ 3 km. Tetap di dalam ya! ⚡"
 
+## Hari 16 — 8% dari 50? Balik saja!
+
+```
+8% dari 50? Balik saja! 🔄
+Trik persen: x% dari y = y% dari x. Jadi 8% dari 50 = 50% dari 8 = 4. Pilih urutan yang lebih mudah dihitung 😉
+Coba pakai trik ini: 4% dari 75 = ? Jawab di komentar! 👇
+#Kuantika #BelajarBarengKuan #TrikMatematika #Matematika #BelajarMatematika
+```
+
+Komentar untuk di-pin sehari setelah unggah: `Jawabannya 3! 4% dari 75 = 75% dari 4 = tiga perempat dari 4 = 3 🎉`
+
 ---
 
 ## Catatan

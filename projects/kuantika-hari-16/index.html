@@ -7,7 +7,7 @@
 <title>Kuantika Hari 16 — Trik Persen Dibalik</title>
 <!--
   Kuantika · Hari 16 · Trik Matematika · SD 5–SMP · "8% dari 50? Balik saja!"
-  Kartun panggung 9:16 (1080×1920), 43,6 dtk, format tetap kelas + papan tulis (dari Hari 2/9): hook, rumus, contoh 1, bukti, contoh 2, penutup, logo.
+  Kartun panggung 9:16 (1080×1920), 46,8 dtk, format tetap kelas + papan tulis (dari Hari 2/9): hook, rumus, contoh 1, bukti, contoh 2, penutup, logo.
   Subtitle VO; isi panggung dijaga di atas kotak subtitle.
   Autoplay + loop tanpa player. ?debug=1 panel scrub · ?clean=1 tahan untuk export.
   Suara: vo.m4a satu folder dengan index.html (src pada <audio id="vo">).
@@ -46,11 +46,11 @@ html,body{margin:0;height:100%;background:#0B2545;overflow:hidden}
   </div>
 </div>
 <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
-<audio id="vo" src="" preload="auto"></audio>
+<audio id="vo" src="vo.m4a" preload="auto"></audio>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const W=1080,H=1920,DUR=43.6,NS='http://www.w3.org/2000/svg';
+const W=1080,H=1920,DUR=46.8,NS='http://www.w3.org/2000/svg';
 /* palet brand Kuantika (logo kit) + turunan */
 const B={blue:'#0EA5E9',orange:'#FF7A59',yellow:'#FFD23F',navy:'#0B2545',pale:'#E0F2FE',white:'#FFFFFF',cheek:'#94A3B8'};
 function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}addEventListener('resize',fit);fit();
@@ -291,44 +291,52 @@ const wipeEl=(els,at)=>tl.to(els,{opacity:0,duration:.25},at);
 function erase(at){tl.to(P2.er,{keyframes:{tx:[1000,200,860,260,1000],ty:[1250,700,800,950,1250]},duration:.6,ease:'none'},at);}
 
 /* =====================================================================
-   KOREOGRAFI — timing baca (tanpa suara); dikunci ke VO setelah berkas ElevenLabs masuk
+   KOREOGRAFI — dikunci ke VO ElevenLabs (vo.m4a, 46,8 dtk). Komentar = kata pemicu @ detik VO
    ===================================================================== */
-/* P1 · 0–5,6 · hook: 8% dari 50 → dibalik */
+/* P1 · 0–5,3 · hook: 8% dari 50 → dibalik */
 tl.set(P1.g,{display:'block'},0);camSet(P1,0,540,960,1.12);
-write(P1.ch,P1.h1,.1,.07);home(P1.ch,1.2);                                                          // delapan persen dari lima puluh?
-face(P1.kuan,'berpikir',2.0);
-sayAt('#tHook',[.3,.6,.9,3.0,3.3]);                                                                  // … balik saja!
-{const g8=P1.h1.at(0),g5=P1.h1.at(8),g0=P1.h1.at(9);fly(g8,3.0,P1.h2.at(9).x,P1.h2.at(9).y,1,.7,120);fly(g5,3.0,P1.h2.at(0).x,P1.h2.at(0).y,1,.7,-110);fly(g0,3.0,P1.h2.at(1).x,P1.h2.at(1).y,1,.7,-110);
-  hideAll(P1.h1,3.72);showAll(P1.h2,3.72);}
-face(P1.kuan,'eureka',3.4);unsay('#tHook',4.3);hop(P1.kuan,4.8,40);                                 // halo, Kuan di sini
-/* P2 · 5,6–34,4 · papan */
-cut(5.6,P1,P2);camSet(P2,5.6,540,960,1.12);
-write(P2.ch,P2.rumus.filter(g=>g.i<=8),6.4,.08);write(P2.ch,P2.rumus.filter(g=>g.i>8),8.2,.08);home(P2.ch,9.3);   // x persen dari y · sama dengan y persen dari x
-write(P2.ch,P2.b1,10.0,.08);write(P2.ch,P2.b2,11.8,.08);home(P2.ch,12.8);face(P2.kuan,'berpikir',10.0);   // delapan persen dari lima puluh · lima puluh persen dari delapan
-pop(P2.n1,14.0);P2.bx.forEach((b,i)=>tl.fromTo(b.g,{opacity:0},{opacity:1,duration:.15,immediateRender:false},14.2+i*.06));   // lima puluh persen itu setengah
-P2.bx.slice(0,4).forEach((b,i)=>tl.fromTo(b.f,{opacity:0},{opacity:.85,duration:.15,immediateRender:false},16.0+i*.12));   // setengah dari delapan
-write(P2.ch,P2.b3,16.8,.1);home(P2.ch,17.2);pop(P2.ok1,17.3);face(P2.kuan,'eureka',17.2);hop(P2.kuan,17.4,30);   // empat!
-erase(18.4);wipe(P2.b1,18.5);wipe(P2.b2,18.5);wipe(P2.b3,18.5);wipeEl(P2.bx.map(b=>b.g),18.5);tl.to([P2.n1,P2.ok1],{sx:0,sy:0,duration:.2},18.5);face(P2.kuan,'berpikir',18.6);   // kenapa bisa?
-write(P2.ch,P2.c1,19.6,.09);write(P2.ch,P2.c2,21.6,.09);home(P2.ch,22.8);                          // 8/100 × 50 · = 50/100 × 8
-const RG=[ringAt(P2.g,P2.c1.at(0).x,620-30,40,52,23.2,CH.org),ringAt(P2.g,(P2.c1.at(8).x+P2.c1.at(9).x)/2,620-30,66,52,23.4,BLU),
-  ringAt(P2.g,(P2.c2.at(2).x+P2.c2.at(3).x)/2,780-30,66,52,23.6,BLU),ringAt(P2.g,P2.c2.at(11).x,780-30,40,52,23.8,CH.org)];
-pop(P2.swap,24.3);face(P2.kuan,'guru',24.3);                                                         // urutan perkalian boleh ditukar
-erase(26.4);wipe(P2.c1,26.5);wipe(P2.c2,26.5);wipeEl(RG,26.5);tl.to(P2.swap,{sx:0,sy:0,duration:.2},26.5);   // coba lagi
-write(P2.ch,P2.d1,27.0,.08);write(P2.ch,P2.d2,29.0,.08);home(P2.ch,30.2);                          // 16% dari 25 · = 25% dari 16
-pop(P2.n2,31.4);P2.dt.forEach((d,i)=>tl.fromTo(d.g,{opacity:0},{opacity:1,duration:.15,immediateRender:false},31.6+i*.1));   // seperempat dari enam belas
-P2.dt[0].ds.forEach((c,i)=>tl.to(c,{attr:{fill:CH.yel},duration:.1},32.4+i*.08));tl.to(P2.dt[0].ring,{attr:{stroke:CH.yel},duration:.1},32.4);
-write(P2.ch,P2.d3,33.2,.1);home(P2.ch,33.6);pop(P2.ok2,33.6);face(P2.kuan,'bangga',33.4);hop(P2.kuan,33.6,30);   // empat!
-/* P1 lagi · 34,4–41,8 · penutup */
-cut(34.4,P2,P1);camSet(P1,34.4,540,960,1.12);hideAll(P1.h2,34.4);tl.set(P1.ch.j,{tx:P1.ch.rx,ty:P1.ch.ry},34.4);face(P1.kuan,'senang',34.4);
-sayAt('#tEnd',[34.6,34.95,35.15,35.3]);hop(P1.kuan,35.6,60);unsay('#tEnd',36.0);                   // paham sampai ke inti
-write(P1.ch,P1.e1,37.0,.08);home(P1.ch,38.2);face(P1.kuan,'berpikir',37.0);                        // 4% dari 75 = ?
-tl.fromTo(P1.bub,{v:0},{v:1,duration:.4,immediateRender:false},40.0);face(P1.kuan,'senang',40.0);  // jawab di komentar
-/* P3 · 41,8–43,6 · logo */
-cut(41.8,P1,P5);camSet(P5,41.8,540,980,1.12);
-P5.letters.forEach((l,i)=>tl.fromTo(l.j,{sx:0,sy:0,y:40},{sx:1,sy:1,y:0,duration:.45,ease:'back.out(2.4)',immediateRender:false},41.95+i*.05));
-hop(P5.kuan,42.1,60);
+write(P1.ch,P1.h1,.05,.07);home(P1.ch,1.1);                                                          // delapan persen dari lima puluh?@0
+face(P1.kuan,'berpikir',1.7);                                                                        // susah?@1.70
+sayAt('#tHook',[.0,.6,.84,2.42,2.8]);
+{const g8=P1.h1.at(0),g5=P1.h1.at(8),g0=P1.h1.at(9);fly(g8,2.42,P1.h2.at(9).x,P1.h2.at(9).y,1,.7,120);fly(g5,2.42,P1.h2.at(0).x,P1.h2.at(0).y,1,.7,-110);fly(g0,2.42,P1.h2.at(1).x,P1.h2.at(1).y,1,.7,-110);
+  hideAll(P1.h1,3.14);showAll(P1.h2,3.14);}                                                          // balik saja@2.42
+face(P1.kuan,'eureka',2.9);unsay('#tHook',3.75);hop(P1.kuan,4.6,40);                               // halo@3.96 · Kuan di sini@4.56
+/* P2 · 5,3–37,3 · papan */
+cut(5.3,P1,P2);camSet(P2,5.3,540,960,1.12);face(P2.kuan,'guru',5.3);                               // trik persen@5.48
+write(P2.ch,P2.rumus.filter(g=>g.i<=8),6.42,.08);write(P2.ch,P2.rumus.filter(g=>g.i>8),7.62,.09);home(P2.ch,8.9);   // x% dari y@6.42 · sama dengan y% dari x@7.62
+write(P2.ch,P2.b1,10.56,.09);write(P2.ch,P2.b2,12.16,.09);home(P2.ch,13.3);face(P2.kuan,'berpikir',10.5);   // 8% dari 50@10.56 · sama dengan 50% dari 8@12.16
+pop(P2.n1,14.74);P2.bx.forEach((b,i)=>tl.fromTo(b.g,{opacity:0},{opacity:1,duration:.15,immediateRender:false},14.9+i*.06));   // 50% itu setengah@14.74
+P2.bx.slice(0,4).forEach((b,i)=>tl.fromTo(b.f,{opacity:0},{opacity:.85,duration:.15,immediateRender:false},17.04+i*.12));   // setengah dari 8@17.04
+write(P2.ch,P2.b3,18.3,.1);home(P2.ch,18.7);pop(P2.ok1,18.6);face(P2.kuan,'eureka',18.39);hop(P2.kuan,18.5,30);   // empat!@18.39
+erase(19.25);wipe(P2.b1,19.35);wipe(P2.b2,19.35);wipe(P2.b3,19.35);wipeEl(P2.bx.map(b=>b.g),19.35);tl.to([P2.n1,P2.ok1],{sx:0,sy:0,duration:.2},19.35);face(P2.kuan,'berpikir',19.39);   // kenapa bisa?@19.39
+write(P2.ch,P2.c1,21.02,.1);write(P2.ch,P2.c2,22.78,.1);home(P2.ch,24.0);                          // 8/100 × 50@21.02 · sama dengan 50/100 × 8@22.78
+const RG=[ringAt(P2.g,P2.c1.at(0).x,620-30,40,52,24.9,CH.org),ringAt(P2.g,(P2.c1.at(8).x+P2.c1.at(9).x)/2,620-30,66,52,25.05,BLU),
+  ringAt(P2.g,(P2.c2.at(2).x+P2.c2.at(3).x)/2,780-30,66,52,25.2,BLU),ringAt(P2.g,P2.c2.at(11).x,780-30,40,52,25.46,CH.org)];
+pop(P2.swap,26.22);face(P2.kuan,'guru',26.22);                                                       // urutan perkalian boleh ditukar@26.22
+erase(28.6);wipe(P2.c1,28.7);wipe(P2.c2,28.7);wipeEl(RG,28.7);tl.to(P2.swap,{sx:0,sy:0,duration:.2},28.7);   // coba lagi@28.84
+write(P2.ch,P2.d1,29.86,.09);write(P2.ch,P2.d2,31.42,.09);home(P2.ch,32.6);                        // 16% dari 25@29.86 · sama dengan 25% dari 16@31.42
+pop(P2.n2,34.46);P2.dt.forEach((d,i)=>tl.fromTo(d.g,{opacity:0},{opacity:1,duration:.15,immediateRender:false},34.5+i*.1));   // seperempat@34.46
+P2.dt[0].ds.forEach((c,i)=>tl.to(c,{attr:{fill:CH.yel},duration:.1},35.36+i*.08));tl.to(P2.dt[0].ring,{attr:{stroke:CH.yel},duration:.1},35.36);   // dari 16@35.36
+write(P2.ch,P2.d3,36.3,.1);home(P2.ch,36.7);pop(P2.ok2,36.6);face(P2.kuan,'bangga',36.37);hop(P2.kuan,36.5,30);   // empat!@36.37
+/* P1 lagi · 37,3–45,15 · penutup */
+cut(37.3,P2,P1);camSet(P1,37.3,540,960,1.12);hideAll(P1.h2,37.3);tl.set(P1.ch.j,{tx:P1.ch.rx,ty:P1.ch.ry},37.3);face(P1.kuan,'senang',37.3);
+sayAt('#tEnd',[37.58,38.22,38.44,38.76]);hop(P1.kuan,38.9,60);unsay('#tEnd',39.25);               // paham sampai ke inti@37.58
+write(P1.ch,P1.e1,40.74,.08);home(P1.ch,41.9);face(P1.kuan,'berpikir',40.3);                       // coba pakai trik ini@39.40 · 4% dari 75@40.74 · sama dengan?@42.52
+tl.fromTo(P1.bub,{v:0},{v:1,duration:.4,immediateRender:false},43.61);face(P1.kuan,'senang',43.61);  // jawab di komentar@43.61
+/* P3 · 45,15–46,8 · logo */
+cut(45.15,P1,P5);camSet(P5,45.15,540,980,1.12);
+P5.letters.forEach((l,i)=>tl.fromTo(l.j,{sx:0,sy:0,y:40},{sx:1,sy:1,y:0,duration:.45,ease:'back.out(2.4)',immediateRender:false},45.3+i*.05));
+hop(P5.kuan,45.45,60);
 tl.to({},{duration:.01},DUR-.01);
 
+const SUBS=[{"t0": -0.08, "w": [["8%", 0.0], ["dari", 0.6], ["50?", 0.84]], "t1": 1.62}, {"t0": 1.62, "w": [["Susah?", 1.7]], "t1": 2.34}, {"t0": 2.34, "w": [["Balik", 2.42], ["saja!", 2.8]], "t1": 3.88}, {"t0": 3.88, "w": [["Halo,", 3.96], ["Kuan", 4.56], ["di", 4.72], ["sini!", 4.86]], "t1": 5.4}, {"t0": 5.4, "w": [["Trik", 5.48], ["persen:", 5.6]], "t1": 6.34}, {"t0": 6.34, "w": [["x%", 6.42], ["dari", 7.22], ["y,", 7.4], ["sama", 7.62], ["dengan", 8.0], ["y%", 8.28], ["dari", 9.22], ["x.", 9.46]], "t1": 9.84}, {"t0": 9.84, "w": [["Jadi,", 9.92], ["8%", 10.56], ["dari", 11.52], ["50,", 11.7], ["sama", 12.16], ["dengan", 12.6], ["50%", 12.92], ["dari", 14.06], ["8.", 14.34]], "t1": 14.66}, {"t0": 14.66, "w": [["50%", 14.74], ["itu", 15.92], ["setengah.", 16.12]], "t1": 16.96}, {"t0": 16.96, "w": [["Setengah", 17.04], ["dari", 17.5], ["8,", 17.68], ["empat!", 18.39]], "t1": 19.31}, {"t0": 19.31, "w": [["Kenapa", 19.39], ["bisa?", 19.86]], "t1": 20.94}, {"t0": 20.94, "w": [["8/100", 21.02], ["×", 21.92], ["50,", 22.32], ["sama", 22.78], ["dengan", 23.2], ["50/100", 23.54], ["×", 25.0], ["8.", 25.46]], "t1": 26.14}, {"t0": 26.14, "w": [["Urutan", 26.22], ["perkalian", 26.78], ["boleh", 27.3], ["ditukar.", 27.8]], "t1": 28.76}, {"t0": 28.76, "w": [["Coba", 28.84], ["lagi:", 29.22], ["16%", 29.86], ["dari", 30.7], ["25,", 30.94]], "t1": 31.34}, {"t0": 31.34, "w": [["sama", 31.42], ["dengan", 31.98], ["25%", 32.28], ["dari", 33.64], ["16.", 33.98]], "t1": 34.38}, {"t0": 34.38, "w": [["Seperempat", 34.46], ["dari", 35.36], ["16,", 35.54], ["empat!", 36.37]], "t1": 37.5}, {"t0": 37.5, "w": [["Paham", 37.58], ["sampai", 38.22], ["ke", 38.44], ["inti!", 38.76]], "t1": 39.32}, {"t0": 39.32, "w": [["Coba", 39.4], ["pakai", 39.88], ["trik", 40.06], ["ini:", 40.3], ["4%", 40.74], ["dari", 41.6], ["75,", 41.88]], "t1": 42.44}, {"t0": 42.44, "w": [["sama", 42.52], ["dengan?", 42.98]], "t1": 43.53}, {"t0": 43.53, "w": [["Jawab", 43.61], ["di", 44.16], ["komentar!", 44.24]], "t1": 45.09}];
+
+/* ---------- SUBTITLE VO: per potongan kalimat, kata yang sedang diucapkan menyala kuning ----------
+   Data SUBS dibuat dari vo.m4a (waktu tiap kata). Ditempatkan di atas area UI TikTok (bawah ±20%). */
+{const subEl=$('#sub');let cur=-1,spans=[];
+  APPLY.push(()=>{const t=tl.time();let c=-1;for(let i=0;i<SUBS.length;i++){if(t>=SUBS[i].t0&&t<SUBS[i].t1){c=i;break;}}
+    if(c!==cur){cur=c;if(c<0){subEl.style.display='none';spans=[];}else{subEl.innerHTML='';spans=SUBS[c].w.map(([w],i)=>{const s=document.createElement('span');s.className='cw';s.textContent=w;subEl.appendChild(s);if(i<SUBS[c].w.length-1)subEl.appendChild(document.createTextNode(' '));return s;});subEl.style.display='block';}}
+    if(c>=0){let k=-1;SUBS[c].w.forEach(([,wt],i)=>{if(t>=wt)k=i;});spans.forEach((s,i)=>s.classList.toggle('on',i===k));}});}
 /* ---------- kontrol: autoplay + loop tanpa player; ?debug=1 panel; ?clean=1 export ---------- */
 function applyAll(){const t=tl.time();LOOPS.forEach(f=>f(t));APPLY.forEach(f=>f());JS.forEach(j=>j.apply());}
 tl.eventCallback('onUpdate',applyAll);
