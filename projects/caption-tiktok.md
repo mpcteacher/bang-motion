@@ -206,6 +206,18 @@ Coba pakai trik ini: 4% dari 75 = ? Jawab di komentar! 👇
 
 Komentar untuk di-pin sehari setelah unggah: `Jawabannya 3! 4% dari 75 = 75% dari 4 = tiga perempat dari 4 = 3 🎉`
 
+## Hari 17 — Musim panas karena Bumi dekat Matahari?
+
+```
+Musim panas karena Bumi dekat Matahari? ☀️ MITOS!
+Bumi justru paling dekat ke Matahari di awal Januari (±147 juta km), saat belahan utara musim dingin. Penyebab musim: kemiringan sumbu Bumi ±23,5°. Di Indonesia, musim hujan dan kemarau dipengaruhi angin muson 🌧️
+Kaget nggak? Ketik BARU TAHU kalau ini info baru buatmu! 👇
+#Kuantika #BelajarBarengKuan #MitosVsFakta #Astronomi #FaktaSains
+```
+
+Catatan: hitung komentar "BARU TAHU" sebagai ukuran seberapa baru topik ini bagi audiens;
+topik dengan banyak "BARU TAHU" layak dibuat lanjutannya.
+
 ---
 
 ## Catatan

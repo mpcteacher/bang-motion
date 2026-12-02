@@ -1,14 +1,15 @@
 # Naskah VO — Kuantika Hari 17: "Musim panas karena Bumi dekat Matahari?"
 
-Pilar: Mitos vs Fakta · Jenjang: SMP (Fase D) · Durasi video: ±50 detik (9:16)
+Pilar: Mitos vs Fakta · Jenjang: SMP (Fase D) · Durasi video: 51,4 detik (9:16), mengikuti VO
 Sumber: Kalender Konten Kuantika versi revisi 13 November 2026.
 
-Status: **video sudah jadi tanpa suara** (timing baca), dengan ruang untuk subtitle VO.
-Generate VO di ElevenLabs (suara "Andra"), kirim berkasnya, lalu video disinkronkan
-per frasa dan subtitle VO ditambahkan.
+Status: **VO ElevenLabs (suara "Andra") sudah masuk** sebagai `vo.m4a` dan video
+dikunci per frasa. Audio = berkas ElevenLabs asli (48,8 dtk, jeda sudah alami) + jeda
+0,2 dtk sebelum "Bumi justru", "seperti senter", "Di Indonesia", dan "Paham", dinormalkan
+ke −16 LUFS, plus ekor ±1,7 dtk untuk logo. Kata-katanya tidak diubah.
 
-Saran: beri jeda antarparagraf (atau generate per paragraf) supaya pergantian
-panggung terasa alami.
+Subtitle VO: per potongan kalimat, kata yang diucapkan menyala kuning (sumber teks
+`vo-teks.txt`; tiap baris = satu potongan subtitle).
 
 ## Teks untuk ElevenLabs (salin apa adanya)
 
@@ -26,17 +27,17 @@ Di Indonesia, angin muson barat membawa musim hujan, dan angin muson timur memba
 Paham sampai ke inti! Kaget nggak? Ketik BARU TAHU kalau ini info baru buatmu!
 ```
 
-## Peta panggung (timing sementara, akan dikunci ke VO)
+## Peta panggung (detik = detik VO di vo.m4a)
 
 | Detik | Panggung | Ekspresi Kuan | Kalimat VO | Visual |
 |---|---|---|---|---|
-| 0–7,8 | 1. Angkasa | Bingung → Ups/Salah | Musim panas terjadi karena…? · Halo… itu mitos! | Bumi mendekat ke Matahari · termometer naik "panas?" · teks hook · stempel **MITOS** · Bumi kembali |
-| 7,8–20,0 | 2. Orbit (atas) | Kuan Guru | Bumi justru paling dekat… cuma beda sekitar tiga persen. | orbit hampir bulat · Bumi ke posisi Januari + garis jarak · *Januari: ±147 juta km* · salju di belahan utara + *utara: musim dingin* · Bumi ke Juli · *Juli: ±152 juta km* · *beda ±3%* |
-| 20,0–29,0 | 3. Kemiringan | Kuan Guru | Penyebab musim… 23,5 derajat. Belahan yang condong… sinar lebih tegak | sumbu miring + busur **23,5°** · istilah ***Kemiringan sumbu Bumi*** · sinar Matahari · belahan utara menyala · *sinar lebih tegak* |
-| 29,0–35,4 | 4. Senter | Kuan Guru → Eureka | …seperti senter yang disorot tegak… Siangnya juga lebih panjang. | senter tegak: bulatan kecil terang · *tegak: terkumpul* · *lebih panas* + termometer · senter miring: elips redup · *miring: menyebar* · *siang lebih panjang* |
-| 35,4–42,0 | 5. Indonesia | Kuan Guru | Di Indonesia, angin muson barat… muson timur membawa kemarau. | peta · panah muson barat + awan hujan · *muson barat → musim hujan (±Okt–Apr)* · panah muson timur + matahari · *muson timur → kemarau (±Apr–Okt)* |
-| 42,0–48,0 | 6. Penutup | Senang → Kaget → Senang | Paham sampai ke inti! Kaget nggak? Ketik BARU TAHU… | teks penutup · tombol **BARU TAHU** · gelembung komentar |
-| 48,0–49,8 | Logo | Senang | — | kuantika |
+| 0–9,1 | 1. Angkasa | Bingung → Ups/Salah | Musim panas terjadi karena…? · Halo… itu mitos! | Bumi mendekat (0,6) · termometer (1,8) · teks hook · stempel **MITOS** (7,85) |
+| 9,1–22,85 | 2. Orbit | Kuan Guru | Bumi justru paling dekat… beda sekitar tiga persen. | Bumi ke Januari (9,3) · *Januari: ±147 juta km* (13,12) · salju utara (17,0) · Bumi ke Juli (18,8) · *Juli: ±152 juta km* (20,28) · *beda ±3%* (21,44) |
+| 22,85–31,3 | 3. Kemiringan | Kuan Guru | Penyebab musim… sinar lebih tegak | sumbu miring + istilah (24,0) · **23,5°** (26,02) · sinar + belahan condong (28,1) · *sinar lebih tegak* (30,1) |
+| 31,3–37,7 | 4. Senter | Kuan Guru → Eureka | …seperti senter… Siangnya juga lebih panjang. | senter tegak (32,4) · miring (33,35) · *terkumpul* (33,8) · *lebih panas* (34,94) · *siang lebih panjang* (36,0) |
+| 37,7–43,55 | 5. Indonesia | Kuan Guru | Di Indonesia… membawa kemarau. | peta (37,85) · muson barat + hujan (39,38–40,4) · muson timur + matahari (41,76–42,88) |
+| 43,55–49,8 | 6. Penutup | Senang → Kaget → Senang | Paham sampai ke inti! Kaget nggak? Ketik BARU TAHU… | teks penutup (44,0) · **BARU TAHU** (46,78) · gelembung (48,1) |
+| 49,8–51,4 | Logo | Senang | — | kuantika |
 
 ## Catatan akurasi (untuk Anda / balasan komentar)
 

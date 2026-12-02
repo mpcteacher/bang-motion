@@ -7,7 +7,7 @@
 <title>Kuantika Hari 17 — Mitos Musim</title>
 <!--
   Kuantika · Hari 17 · Mitos vs Fakta · SMP · "Musim panas karena Bumi dekat Matahari?"
-  Kartun panggung 9:16 (1080×1920), 49,8 dtk, format tetap Mitos vs Fakta (stempel MITOS): angkasa, orbit, kemiringan sumbu, senter, muson, penutup, logo.
+  Kartun panggung 9:16 (1080×1920), 51,4 dtk, format tetap Mitos vs Fakta (stempel MITOS): angkasa, orbit, kemiringan sumbu, senter, muson, penutup, logo.
   Subtitle VO; isi panggung dijaga di atas kotak subtitle.
   Autoplay + loop tanpa player. ?debug=1 panel scrub · ?clean=1 tahan untuk export.
   Suara: vo.m4a satu folder dengan index.html (src pada <audio id="vo">).
@@ -50,11 +50,11 @@ html,body{margin:0;height:100%;background:#0B2545;overflow:hidden}
   </div>
 </div>
 <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
-<audio id="vo" src="" preload="auto"></audio>
+<audio id="vo" src="vo.m4a" preload="auto"></audio>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const W=1080,H=1920,DUR=49.8,NS='http://www.w3.org/2000/svg';
+const W=1080,H=1920,DUR=51.4,NS='http://www.w3.org/2000/svg';
 /* palet brand Kuantika (logo kit) + turunan */
 const B={blue:'#0EA5E9',orange:'#FF7A59',yellow:'#FFD23F',navy:'#0B2545',pale:'#E0F2FE',white:'#FFFFFF',cheek:'#94A3B8'};
 function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}addEventListener('resize',fit);fit();
@@ -308,56 +308,64 @@ function layoutWord(){let tot=0;const ws=P7.letters.map(l=>{const w=l.tx.getComp
 const fadeIn=(el,at,d=.3,v=1)=>tl.fromTo(el,{opacity:0},{opacity:v,duration:d,immediateRender:false},at);
 
 /* =====================================================================
-   KOREOGRAFI — timing baca (tanpa suara); dikunci ke VO setelah berkas ElevenLabs masuk
+   KOREOGRAFI — dikunci ke VO ElevenLabs (vo.m4a, 51,4 dtk). Komentar = kata pemicu @ detik VO
    ===================================================================== */
-/* P1 · 0–7,8 · mitos + stempel */
+/* P1 · 0–9,1 · mitos + stempel */
 tl.set(P1.g,{display:'block'},0);camSet(P1,0,540,960,1.12);
-tl.fromTo(P1.e.j,{tx:820},{tx:520,duration:1.6,ease:'power1.inOut',immediateRender:false},.3);      // Bumi lebih dekat ke Matahari
-tl.fromTo(P1.th.v,{v:.25},{v:.95,duration:1.2,immediateRender:false},1.0);fadeIn(P1.q,1.6);
-sayAt('#tHook',[.2,.7,1.2,1.5,1.9]);face(P1.kuan,'bingung',.2);unsay('#tHook',3.6);                 // musim panas karena Bumi dekat Matahari · benar?
-hop(P1.kuan,4.3,40);                                                                                 // halo, Kuan di sini
-slam('#sMitos',6.4);shake(P1,6.4,18);face(P1.kuan,'ups',6.45);                                     // itu mitos!
-tl.to(P1.e.j,{tx:820,duration:1.0,ease:'power2.inOut'},6.8);tl.to(P1.th.v,{v:.45,duration:.8},6.8);tl.to(P1.q,{opacity:0,duration:.2},6.8);
-tl.to('#sMitos',{opacity:0,scale:.9,duration:.25,ease:'power2.in'},7.5);
-/* P2 · 7,8–20,0 · orbit */
-cut(7.8,P1,P2);camSet(P2,7.8,540,960,1.12);
-tl.fromTo(P2.ang,{a:Math.PI*.55},{a:0,duration:1.8,ease:'power2.inOut',immediateRender:false},8.0);  // paling dekat ke Matahari di awal Januari
-fadeIn(P2.lineOn,9.8,.3);tl.fromTo(P2.lineOn,{v:0},{v:1,duration:.3,immediateRender:false},9.8);pop(P2.tJan,11.0);   // sekitar 147 juta km
-tl.fromTo(P2.e.sn,{opacity:0},{opacity:.95,duration:.4,immediateRender:false},13.4);pop(P2.tSnow,13.6);fadeIn(P2.flake,13.6);   // utara musim dingin
-tl.to(P2.ang,{a:Math.PI,duration:1.6,ease:'power2.inOut'},15.8);tl.to(P2.e.sn,{opacity:0,duration:.4},15.8);tl.to([P2.tSnow],{sx:0,sy:0,duration:.2},15.8);tl.to(P2.flake,{opacity:0,duration:.2},15.8);   // jarak terjauh, Juli
-pop(P2.tJul,17.0);pop(P2.t3,18.6);                                                                  // beda sekitar 3%
-/* P3 · 20,0–29,0 · kemiringan sumbu */
-cut(20.0,P2,P3);camSet(P3,20.0,540,960,1.12);
-tl.fromTo(P3.e.tj,{r:0},{r:-23.5,duration:1.0,ease:'back.out(1.6)',immediateRender:false},21.0);  // kemiringan sumbu Bumi
-sayAt('#tTerm',[21.6,21.9]);
-tl.fromTo([P3.arc,P3.arcT],{opacity:0},{opacity:1,duration:.3,immediateRender:false},23.6);       // 23,5 derajat
-unsay('#tTerm',25.4);
-P3.rays.forEach((r,i)=>tl.fromTo(r,{opacity:0},{opacity:1,duration:.2,immediateRender:false},26.0+i*.08));tl.fromTo(P3.glow,{opacity:0},{opacity:.28,duration:.4,immediateRender:false},26.4);   // belahan yang condong
-pop(P3.tTegak,27.6);                                                                                 // sinar lebih tegak
-/* P4 · 29,0–35,4 · senter */
-cut(29.0,P3,P4);camSet(P4,29.0,540,960,1.12);
-fadeIn(P4.beamT,29.4,.2,.5);fadeIn(P4.spotT,29.4,.2);                                               // senter yang disorot tegak
-pop(P4.tT,31.0);sparkle(P4.st,31.0);                                                                 // cahayanya terkumpul
-tl.fromTo(P4.th.v,{v:.3},{v:.95,duration:.8,immediateRender:false},32.2);pop(P4.tT2,32.4);face(P4.kuan,'eureka',32.4);   // jadi lebih panas
-fadeIn(P4.beamM,32.8,.2,.3);fadeIn(P4.spotM,32.8,.2);pop(P4.tM,33.0);
-pop(P4.day,33.6);hop(P4.kuan,33.8,40);                                                               // siangnya juga lebih panjang
-/* P5 · 35,4–42,0 · Indonesia */
-cut(35.4,P4,P5);camSet(P5,35.4,540,960,1.12);
-pop(P5.map,35.6);                                                                                    // di Indonesia
-[P5.aB,P5.aB2].forEach((a,i)=>fadeIn(a,36.8+i*.15));P5.rain.forEach((c,i)=>fadeIn(c,37.8+i*.12));pop(P5.tB,38.0);   // muson barat → musim hujan
-[P5.aB,P5.aB2,...P5.rain].forEach(e=>tl.to(e,{opacity:0,duration:.3},39.3));
-[P5.aT,P5.aT2].forEach((a,i)=>fadeIn(a,39.6+i*.15));P5.suns.forEach((c,i)=>fadeIn(c,40.6+i*.12));pop(P5.tT,40.8);   // muson timur → kemarau
-/* P6 · 42,0–48,0 · penutup */
-cut(42.0,P5,P6);camSet(P6,42.0,540,960,1.12);
-sayAt('#tEnd',[42.2,42.55,42.75,42.9]);hop(P6.kuan,43.2,70);unsay('#tEnd',43.6);                  // paham sampai ke inti
-face(P6.kuan,'kaget',43.8);face(P6.kuan,'senang',44.6);                                              // kaget nggak?
-pop(P6.btn,45.0);tl.to(P6.btn,{sx:1.07,sy:1.07,duration:.25,yoyo:true,repeat:5,ease:'sine.inOut'},45.5);pop(P6.bub,46.4);   // ketik BARU TAHU
-/* P7 · 48,0–49,8 · logo */
-cut(48.0,P6,P7);camSet(P7,48.0,540,980,1.12);
-P7.letters.forEach((l,i)=>tl.fromTo(l.j,{sx:0,sy:0,y:40},{sx:1,sy:1,y:0,duration:.45,ease:'back.out(2.4)',immediateRender:false},48.15+i*.05));
-hop(P7.kuan,48.3,60);
+tl.fromTo(P1.e.j,{tx:820},{tx:520,duration:1.9,ease:'power1.inOut',immediateRender:false},.6);      // Bumi lebih dekat ke Matahari@1.72–2.86
+tl.fromTo(P1.th.v,{v:.25},{v:.95,duration:1.2,immediateRender:false},1.8);fadeIn(P1.q,2.9);
+sayAt('#tHook',[0,1.34,1.72,2.32,2.86]);face(P1.kuan,'bingung',.1);unsay('#tHook',4.3);           // benar?@3.77
+hop(P1.kuan,5.3,40);                                                                                 // halo@4.58 · Kuan di sini@5.26
+slam('#sMitos',7.85);shake(P1,7.85,18);face(P1.kuan,'ups',7.9);                                    // ternyata@6.93 · itu mitos@7.92
+tl.to(P1.e.j,{tx:820,duration:.9,ease:'power2.inOut'},8.2);tl.to(P1.th.v,{v:.45,duration:.7},8.2);tl.to(P1.q,{opacity:0,duration:.2},8.2);
+tl.to('#sMitos',{opacity:0,scale:.9,duration:.25,ease:'power2.in'},8.85);
+/* P2 · 9,1–22,85 · orbit */
+cut(9.1,P1,P2);camSet(P2,9.1,540,960,1.12);
+tl.fromTo(P2.ang,{a:Math.PI*.55},{a:0,duration:1.8,ease:'power2.inOut',immediateRender:false},9.3);  // Bumi justru paling dekat@9.32
+tl.fromTo(P2.lineOn,{v:0},{v:1,duration:.3,immediateRender:false},11.5);pop(P2.tJan,13.1);          // awal Januari@11.54 · 147 juta km@13.12
+tl.fromTo(P2.e.sn,{opacity:0},{opacity:.95,duration:.4,immediateRender:false},17.0);pop(P2.tSnow,17.6);fadeIn(P2.flake,17.6);   // utara@17.02 · musim dingin@17.68
+tl.to(P2.ang,{a:Math.PI,duration:1.5,ease:'power2.inOut'},18.8);tl.to(P2.e.sn,{opacity:0,duration:.4},18.8);tl.to([P2.tSnow],{sx:0,sy:0,duration:.2},18.8);tl.to(P2.flake,{opacity:0,duration:.2},18.8);   // jarak terjauhnya@18.76
+pop(P2.tJul,20.28);pop(P2.t3,21.44);                                                                // Juli@20.28 · beda sekitar 3%@21.44
+/* P3 · 22,85–31,3 · kemiringan sumbu */
+cut(22.85,P2,P3);camSet(P3,22.85,540,960,1.12);                                                    // penyebab musim@23.0
+tl.fromTo(P3.e.tj,{r:0},{r:-23.5,duration:1.0,ease:'back.out(1.6)',immediateRender:false},24.0);  // kemiringan sumbu Bumi@24.0
+sayAt('#tTerm',[24.0,24.76]);
+tl.fromTo([P3.arc,P3.arcT],{opacity:0},{opacity:1,duration:.3,immediateRender:false},26.0);       // 23,5 derajat@26.02
+unsay('#tTerm',27.6);
+P3.rays.forEach((r,i)=>tl.fromTo(r,{opacity:0},{opacity:1,duration:.2,immediateRender:false},28.1+i*.08));tl.fromTo(P3.glow,{opacity:0},{opacity:.28,duration:.4,immediateRender:false},28.6);   // belahan yang condong@28.11
+pop(P3.tTegak,30.1);                                                                                 // sinar lebih tegak@30.10
+/* P4 · 31,3–37,7 · senter */
+cut(31.3,P3,P4);camSet(P4,31.3,540,960,1.12);
+fadeIn(P4.beamT,32.4,.2,.5);fadeIn(P4.spotT,32.4,.2);                                               // senter yang disorot tegak@31.74–32.72
+fadeIn(P4.beamM,33.35,.2,.3);fadeIn(P4.spotM,33.35,.2);
+pop(P4.tT,33.8);sparkle(P4.st,33.8);pop(P4.tM,34.1);                                                // cahayanya terkumpul@33.80
+tl.fromTo(P4.th.v,{v:.3},{v:.95,duration:.8,immediateRender:false},34.7);pop(P4.tT2,34.94);face(P4.kuan,'eureka',34.94);   // jadi lebih panas@34.94
+pop(P4.day,36.0);hop(P4.kuan,36.5,40);                                                               // siangnya juga lebih panjang@35.99
+/* P5 · 37,7–43,55 · Indonesia */
+cut(37.7,P4,P5);camSet(P5,37.7,540,960,1.12);
+pop(P5.map,37.85);                                                                                   // di Indonesia@38.15
+[P5.aB,P5.aB2].forEach((a,i)=>fadeIn(a,39.38+i*.15));P5.rain.forEach((c,i)=>fadeIn(c,40.3+i*.12));pop(P5.tB,40.4);   // muson barat@39.38 · musim hujan@40.38
+[P5.aB,P5.aB2,...P5.rain].forEach(e=>tl.to(e,{opacity:0,duration:.3},41.3));
+[P5.aT,P5.aT2].forEach((a,i)=>fadeIn(a,41.76+i*.15));P5.suns.forEach((c,i)=>fadeIn(c,42.7+i*.12));pop(P5.tT,42.88);   // muson timur@41.76 · kemarau@42.88
+/* P6 · 43,55–49,8 · penutup */
+cut(43.55,P5,P6);camSet(P6,43.55,540,960,1.12);
+sayAt('#tEnd',[44.0,44.3,44.5,44.82]);hop(P6.kuan,45.0,60);unsay('#tEnd',45.2);                   // paham sampai ke inti@44.00
+face(P6.kuan,'kaget',45.42);face(P6.kuan,'senang',46.2);                                             // kaget nggak?@45.42
+pop(P6.btn,46.78);tl.to(P6.btn,{sx:1.07,sy:1.07,duration:.25,yoyo:true,repeat:5,ease:'sine.inOut'},47.3);pop(P6.bub,48.1);   // ketik BARU TAHU@46.78 · info baru@48.10
+/* P7 · 49,8–51,4 · logo */
+cut(49.8,P6,P7);camSet(P7,49.8,540,980,1.12);
+P7.letters.forEach((l,i)=>tl.fromTo(l.j,{sx:0,sy:0,y:40},{sx:1,sy:1,y:0,duration:.45,ease:'back.out(2.4)',immediateRender:false},49.95+i*.05));
+hop(P7.kuan,50.1,60);
 tl.to({},{duration:.01},DUR-.01);
 
+const SUBS=[{"t0": -0.08, "w": [["Musim", 0.0], ["panas", 0.34], ["terjadi", 0.76], ["karena", 1.34]], "t1": 1.64}, {"t0": 1.64, "w": [["Bumi", 1.72], ["lebih", 2.14], ["dekat", 2.32], ["ke", 2.7], ["Matahari.", 2.86]], "t1": 3.69}, {"t0": 3.69, "w": [["Benar?", 3.77]], "t1": 4.5}, {"t0": 4.5, "w": [["Halo,", 4.58], ["Kuan", 5.26], ["di", 5.4], ["sini!", 5.56]], "t1": 6.85}, {"t0": 6.85, "w": [["Ternyata...", 6.93]], "t1": 7.65}, {"t0": 7.65, "w": [["itu", 7.73], ["mitos!", 7.92]], "t1": 9.24}, {"t0": 9.24, "w": [["Bumi", 9.32], ["justru", 9.7], ["paling", 10.12], ["dekat", 10.3], ["ke", 10.72], ["Matahari", 10.84]], "t1": 11.26}, {"t0": 11.26, "w": [["di", 11.34], ["awal", 11.54], ["Januari,", 11.9], ["sekitar", 12.36], ["147", 13.12], ["juta", 14.16], ["km.", 14.6]], "t1": 15.47}, {"t0": 15.47, "w": [["Saat", 15.55], ["itu,", 15.86]], "t1": 16.38}, {"t0": 16.38, "w": [["belahan", 16.46], ["Bumi", 16.74], ["utara", 17.02], ["sedang", 17.4], ["musim", 17.68], ["dingin!", 17.92]], "t1": 18.68}, {"t0": 18.68, "w": [["Jarak", 18.76], ["terjauhnya,", 19.06], ["di", 19.96], ["bulan", 20.04], ["Juli,", 20.28]], "t1": 20.85}, {"t0": 20.85, "w": [["cuma", 20.93], ["beda", 21.06], ["sekitar", 21.44], ["3%.", 21.72]], "t1": 22.92}, {"t0": 22.92, "w": [["Penyebab", 23.0], ["musim", 23.24], ["adalah", 23.72], ["kemiringan", 24.0], ["sumbu", 24.76], ["Bumi,", 25.02]], "t1": 25.57}, {"t0": 25.57, "w": [["sekitar", 25.65], ["23,5", 26.02], ["derajat.", 27.38]], "t1": 28.03}, {"t0": 28.03, "w": [["Belahan", 28.11], ["yang", 28.46], ["condong", 28.6], ["ke", 28.94], ["Matahari", 29.02]], "t1": 29.5}, {"t0": 29.5, "w": [["menerima", 29.58], ["sinar", 30.1], ["lebih", 30.5], ["tegak,", 30.68]], "t1": 31.45}, {"t0": 31.45, "w": [["seperti", 31.53], ["senter", 31.74], ["yang", 32.2], ["disorot", 32.4], ["tegak:", 32.72]], "t1": 33.27}, {"t0": 33.27, "w": [["cahayanya", 33.35], ["terkumpul,", 33.8], ["jadi", 34.66], ["lebih", 34.94], ["panas.", 35.18]], "t1": 35.91}, {"t0": 35.91, "w": [["Siangnya", 35.99], ["juga", 36.54], ["lebih", 36.84], ["panjang.", 37.06]], "t1": 38.07}, {"t0": 38.07, "w": [["Di", 38.15], ["Indonesia,", 38.26]], "t1": 39.08}, {"t0": 39.08, "w": [["angin", 39.16], ["muson", 39.38], ["barat", 39.66], ["membawa", 40.06], ["musim", 40.38], ["hujan,", 40.68]], "t1": 41.3}, {"t0": 41.3, "w": [["dan", 41.38], ["angin", 41.5], ["muson", 41.76], ["timur", 42.04], ["membawa", 42.46], ["kemarau.", 42.88]], "t1": 43.92}, {"t0": 43.92, "w": [["Paham", 44.0], ["sampai", 44.3], ["ke", 44.5], ["inti!", 44.82]], "t1": 45.34}, {"t0": 45.34, "w": [["Kaget", 45.42], ["nggak?", 45.72]], "t1": 46.22}, {"t0": 46.22, "w": [["Ketik", 46.3], ["BARU", 46.78], ["TAHU", 47.0], ["kalau", 47.3], ["ini", 47.7], ["info", 48.1], ["baru", 48.54], ["buatmu!", 48.94]], "t1": 49.79}];
+
+/* ---------- SUBTITLE VO: per potongan kalimat, kata yang sedang diucapkan menyala kuning ----------
+   Data SUBS dibuat dari vo.m4a (waktu tiap kata). Ditempatkan di atas area UI TikTok (bawah ±20%). */
+{const subEl=$('#sub');let cur=-1,spans=[];
+  APPLY.push(()=>{const t=tl.time();let c=-1;for(let i=0;i<SUBS.length;i++){if(t>=SUBS[i].t0&&t<SUBS[i].t1){c=i;break;}}
+    if(c!==cur){cur=c;if(c<0){subEl.style.display='none';spans=[];}else{subEl.innerHTML='';spans=SUBS[c].w.map(([w],i)=>{const s=document.createElement('span');s.className='cw';s.textContent=w;subEl.appendChild(s);if(i<SUBS[c].w.length-1)subEl.appendChild(document.createTextNode(' '));return s;});subEl.style.display='block';}}
+    if(c>=0){let k=-1;SUBS[c].w.forEach(([,wt],i)=>{if(t>=wt)k=i;});spans.forEach((s,i)=>s.classList.toggle('on',i===k));}});}
 /* ---------- kontrol: autoplay + loop tanpa player; ?debug=1 panel; ?clean=1 export ---------- */
 function applyAll(){const t=tl.time();LOOPS.forEach(f=>f(t));APPLY.forEach(f=>f());JS.forEach(j=>j.apply());}
 tl.eventCallback('onUpdate',applyAll);
