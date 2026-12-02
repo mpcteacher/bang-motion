@@ -231,6 +231,18 @@ Catatan: bila penonton mengusulkan bahan yang berbahaya (pemutih, pembersih lant
 balas dengan ramah bahwa bahan itu tidak aman dan sarankan pengganti (jeruk nipis, air
 sabun cuci tangan, air soda).
 
+## Hari 19 — 2, 6, 12, 20, 30… berikutnya?
+
+```
+2, 6, 12, 20, 30… berikutnya berapa? 🤔
+Jawab dalam 3 detik, jangan intip dulu! Di video ada dua cara menemukannya: lihat selisihnya, atau cari pola perkaliannya 🧩
+Kamu ketemu cara pertama atau kedua? Tulis di komentar! 👇
+#Kuantika #BelajarBarengKuan #TantanganKuan #Matematika #BelajarMatematika
+```
+
+Catatan: seperti tantangan lain, caption tidak membocorkan jawaban (42). Untuk komentar
+yang menjawab benar, beri tantangan lanjutan: "Suku ke-10 berapa?" (jawaban 10 × 11 = 110).
+
 ---
 
 ## Catatan

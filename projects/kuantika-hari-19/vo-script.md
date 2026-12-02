@@ -1,14 +1,18 @@
 # Naskah VO — Kuantika Hari 19: "2, 6, 12, 20, 30… berikutnya?"
 
-Pilar: Tantangan Kuan · Jenjang: SD 5–SMP (Fase C–D) · Durasi video: ±39 detik (9:16)
+Pilar: Tantangan Kuan · Jenjang: SD 5–SMP (Fase C–D) · Durasi video: 41,9 detik (9:16), mengikuti VO
 Sumber: Kalender Konten Kuantika versi revisi 13 November 2026 (CTA: tanpa janji tantangan pola).
 
-Status: **video sudah jadi tanpa suara** (timing baca), dengan ruang untuk subtitle VO.
-Generate VO di ElevenLabs (suara "Andra"), kirim berkasnya, lalu video disinkronkan
-per frasa dan subtitle VO ditambahkan.
+Status: **VO ElevenLabs (suara "Andra") sudah masuk** sebagai `vo.m4a` dan video
+dikunci per frasa. Audio = berkas ElevenLabs asli (39,5 dtk) + jeda 0,3 dtk setelah
+"satu!" (ketegangan sebelum jawaban) dan 0,2 dtk sebelum "Paham", dinormalkan ke −16 LUFS,
+plus ekor ±1,8 dtk untuk logo. Kata-katanya tidak diubah. Timer di layar dikunci ke angka
+yang diucapkan: tiga 6,83 · dua 7,69 · satu 8,39. (Catatan: penutup VO berbunyi "Kamu
+ketemu **pakai** cara pertama atau kedua **nih**? Tulis di komentar **ya**!"; subtitle
+mengikuti VO.)
 
-Hitungan "Tiga... dua... satu!" sebaiknya pelan (±1 detik per angka) karena timer di
-layar ikut berjalan.
+Subtitle VO: per potongan kalimat, kata yang diucapkan menyala kuning (sumber teks
+`vo-teks.txt`).
 
 ## Teks untuk ElevenLabs (salin apa adanya)
 
@@ -26,16 +30,16 @@ Cara kedua: satu kali dua, dua kali tiga, tiga kali empat, empat kali lima, lima
 Paham sampai ke inti! Kamu ketemu cara pertama atau kedua? Tulis di komentar!
 ```
 
-## Peta panggung (timing sementara, akan dikunci ke VO)
+## Peta panggung (detik = detik VO di vo.m4a)
 
 | Detik | Panggung | Ekspresi Kuan | Kalimat VO | Visual |
 |---|---|---|---|---|
-| 0–8,6 | 1. Studio kuis | Berpikir | Dua, enam, dua belas… Jawab dalam tiga detik! · Tiga… dua… satu! | deret 2, 6, 12, 20, 30, ? muncul satu per satu · teks hook · timer 3-2-1 |
-| 8,6–12,4 | 1. Studio kuis | Eureka | Halo, Kuan di sini! Jawabannya: empat puluh dua! | "?" → **42** + ✓ + kilau |
-| 12,4–22,2 | 2. Cara 1 | Kuan Guru | Cara pertama: lihat selisihnya… empat puluh dua! | busur *+4, +6, +8, +10* · *+12* kuning · 42 · **30 + 12 = 42** |
-| 22,2–31,0 | 3. Cara 2 | Kuan Guru → Eureka | Cara kedua: satu kali dua… enam kali tujuh, empat puluh dua! | pola titik 1×2 … 5×6 (= 2, 6, 12, 20, 30) · persegi panjang titik **6 × 7 = 42** |
-| 31,0–36,8 | 4. Penutup | Senang | Paham sampai ke inti! Kamu ketemu cara pertama atau kedua?… | teks penutup · tombol **Cara 1** / **Cara 2** · gelembung komentar |
-| 36,8–38,6 | Logo | Senang | — | kuantika |
+| 0–9,1 | 1. Studio kuis | Berpikir | Dua, enam, dua belas… Jawab dalam tiga detik! · Tiga… dua… satu! | angka muncul saat diucapkan (0–2,74) · "?" (3,76) · timer (5,0) · 3-2-1 (6,83 / 7,69 / 8,39) |
+| 9,6–13,45 | 1. Studio kuis | Eureka | Halo, Kuan di sini! Jawabannya: empat puluh dua! | **42** + ✓ (11,84) |
+| 13,45–24,0 | 2. Cara 1 | Kuan Guru | Cara pertama: lihat selisihnya… empat puluh dua! | +4 (16,11) · +6 (16,81) · +8 (17,30) · +10 (18,08) · +12 (18,95) · 42 (19,44) · **30 + 12 = 42** (20,84) |
+| 24,0–34,3 | 3. Cara 2 | Kuan Guru → Eureka | Cara kedua: satu kali dua… enam kali tujuh, empat puluh dua! | 1×2 (25,15) · 2×3 (26,21) · 3×4 (27,47) · 4×5 (28,57) · 5×6 (29,55) · 6×7 (31,54) · **= 42** (33,02) |
+| 34,3–40,45 | 4. Penutup | Senang | Paham sampai ke inti! Kamu ketemu pakai cara pertama atau kedua nih?… | teks penutup (34,57) · **Cara 1** (37,06) · **Cara 2** (37,92) · gelembung (39,16) |
+| 40,45–41,9 | Logo | Senang | — | kuantika |
 
 ## Catatan akurasi (untuk Anda / balasan komentar)
 

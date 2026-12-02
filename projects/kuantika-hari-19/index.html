@@ -7,7 +7,7 @@
 <title>Kuantika Hari 19 — Deret 2, 6, 12, 20, 30</title>
 <!--
   Kuantika · Hari 19 · Tantangan Kuan · SD 5–SMP · "2, 6, 12, 20, 30… berikutnya?"
-  Kartun panggung 9:16 (1080×1920), 38,6 dtk: studio kuis (timer 3-2-1), cara 1 selisih, cara 2 pola titik n×(n+1), penutup, logo.
+  Kartun panggung 9:16 (1080×1920), 41,9 dtk: studio kuis (timer 3-2-1), cara 1 selisih, cara 2 pola titik n×(n+1), penutup, logo.
   Format tetap pilar Tantangan Kuan + subtitle VO; isi panggung dijaga di atas kotak subtitle.
   Autoplay + loop tanpa player. ?debug=1 panel scrub · ?clean=1 tahan untuk export.
   Suara: vo.m4a satu folder dengan index.html (src pada <audio id="vo">).
@@ -46,11 +46,11 @@ html,body{margin:0;height:100%;background:#0B2545;overflow:hidden}
   </div>
 </div>
 <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
-<audio id="vo" src="" preload="auto"></audio>
+<audio id="vo" src="vo.m4a" preload="auto"></audio>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const W=1080,H=1920,DUR=38.6,NS='http://www.w3.org/2000/svg';
+const W=1080,H=1920,DUR=41.9,NS='http://www.w3.org/2000/svg';
 /* palet brand Kuantika (logo kit) + turunan */
 const B={blue:'#0EA5E9',orange:'#FF7A59',yellow:'#FFD23F',navy:'#0B2545',pale:'#E0F2FE',white:'#FFFFFF',cheek:'#94A3B8'};
 function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}addEventListener('resize',fit);fit();
@@ -252,42 +252,49 @@ function layoutWord(){let tot=0;const ws=P5.letters.map(l=>{const w=l.tx.getComp
 const drawArc=(o,at)=>{tl.set(o.a,{opacity:1},at);tl.fromTo(o.a,{attr:{'stroke-dashoffset':o.L}},{attr:{'stroke-dashoffset':0},duration:.35,ease:'power1.inOut',immediateRender:false},at);pop(o.lb,at+.2);};
 
 /* =====================================================================
-   KOREOGRAFI — timing baca (tanpa suara); dikunci ke VO setelah berkas ElevenLabs masuk
+   KOREOGRAFI — dikunci ke VO ElevenLabs (vo.m4a, 41,9 dtk). Komentar = kata pemicu @ detik VO
    ===================================================================== */
-/* P1 · 0–12,4 · deret, hitung mundur, jawaban 42 */
+/* P1 · 0–13,45 · deret, hitung mundur, jawaban 42 */
 tl.set(P1.g,{display:'block'},0);camSet(P1,0,540,960,1.12);
-[.1,.6,1.1,1.7,2.3].forEach((at,i)=>pop(P1.nums[i],at));
-pop(P1.q,2.9);   // dua, enam, dua belas, dua puluh, tiga puluh… berikutnya berapa?
-sayAt('#tHook',[.1,1.7,2.9]);
+[0,.64,1.26,2.08,2.74].forEach((at,i)=>pop(P1.nums[i],at));                                        // dua@0 enam@.64 dua belas@1.26 dua puluh@2.08 tiga puluh@2.74
+pop(P1.q,3.76);sayAt('#tHook',[0,2.08,3.76]);                                                       // berikutnya berapa?@3.76
 tl.set(P1.kuan.mv,{y:700},0);tl.fromTo(P1.kuan.mv,{y:700},{y:0,duration:.6,ease:'back.out(1.6)',immediateRender:false},.4);
-pop(P1.timerJ,4.6);unsay('#tHook',5.2);                                                              // jawab dalam tiga detik
-tl.fromTo(P1.arcV,{v:0},{v:1,duration:2.9,ease:'none',immediateRender:false},5.6);
-[['3',5.6],['2',6.6],['1',7.6]].forEach(([n,at])=>{tl.set(P1.num,{textContent:n},at);tl.fromTo(P1.num,{scale:1.6,transformOrigin:'50% 50%'},{scale:1,duration:.4,ease:'back.out(3)',immediateRender:false},at);});   // tiga… dua… satu!
-tl.set(P1.num,{textContent:'0'},8.5);
-hop(P1.kuan,9.2,40);                                                                                 // halo, Kuan di sini
-tl.to(P1.q,{sx:0,sy:0,duration:.15},11.1);pop(P1.ans,11.2);pop(P1.ok,11.4);sparkle(P1.st,11.2);face(P1.kuan,'eureka',11.2);   // jawabannya: empat puluh dua!
-/* P2 · 12,4–22,2 · cara 1 */
-cut(12.4,P1,P2);camSet(P2,12.4,540,960,1.12);
-pop(P2.title,12.6);                                                                                  // cara pertama: lihat selisihnya
-P2.arcs.slice(0,4).forEach((o,i)=>drawArc(o,15.0+i*.6));                                            // empat, enam, delapan, sepuluh
-drawArc(P2.arcs[4],18.2);pop(P2.n42,18.6);                                                          // berikutnya dua belas
-pop(P2.eq,19.4);sparkle(P2.st,21.2);hop(P2.kuan,21.3,40);                                           // jadi, tiga puluh tambah dua belas, empat puluh dua
-/* P3 · 22,2–31,0 · cara 2 */
-cut(22.2,P2,P3);camSet(P3,22.2,540,960,1.12);
-pop(P3.title,22.4);                                                                                  // cara kedua
-P3.rects.forEach((o,i)=>{const at=23.2+i*1.0;pop(o.j,at);pop(o.l1,at+.1);pop(o.l2,at+.5);});        // 1×2 … 5×6
-pop(P3.big,28.8);pop(P3.eq,30.2);sparkle(P3.st,30.2);face(P3.kuan,'eureka',30.2);hop(P3.kuan,30.4,40);   // berikutnya, enam kali tujuh · empat puluh dua
-/* P4 · 31,0–36,8 · penutup */
-cut(31.0,P3,P4);camSet(P4,31.0,540,960,1.12);
-sayAt('#tEnd',[31.2,31.55,31.75,31.9]);hop(P4.kuan,32.2,70);unsay('#tEnd',32.6);                  // paham sampai ke inti
-pop(P4.b1,33.4);pop(P4.b2,34.3);                                                                     // cara pertama · atau kedua?
-pop(P4.bub,35.2);[P4.b1,P4.b2].forEach((b,i)=>tl.to(b,{sx:1.07,sy:1.07,duration:.25,yoyo:true,repeat:3,ease:'sine.inOut'},35.4+i*.25));   // tulis di komentar
-/* P5 · 36,8–38,6 · logo */
-cut(36.8,P4,P5);camSet(P5,36.8,540,980,1.12);
-P5.letters.forEach((l,i)=>tl.fromTo(l.j,{sx:0,sy:0,y:40},{sx:1,sy:1,y:0,duration:.45,ease:'back.out(2.4)',immediateRender:false},36.95+i*.05));
-hop(P5.kuan,37.1,60);
+pop(P1.timerJ,5.0);unsay('#tHook',5.7);                                                              // jawab dalam tiga detik@5.01
+tl.fromTo(P1.arcV,{v:0},{v:1,duration:2.3,ease:'none',immediateRender:false},6.83);
+[['3',6.83],['2',7.69],['1',8.39]].forEach(([n,at])=>{tl.set(P1.num,{textContent:n},at);tl.fromTo(P1.num,{scale:1.6,transformOrigin:'50% 50%'},{scale:1,duration:.4,ease:'back.out(3)',immediateRender:false},at);});   // tiga@6.83 dua@7.69 satu@8.39
+tl.set(P1.num,{textContent:'0'},9.13);
+hop(P1.kuan,10.4,40);                                                                                // halo@9.62 · Kuan di sini@10.38
+tl.to(P1.q,{sx:0,sy:0,duration:.15},11.74);pop(P1.ans,11.84);pop(P1.ok,12.0);sparkle(P1.st,11.84);face(P1.kuan,'eureka',11.84);   // jawabannya: empat puluh dua@11.84
+/* P2 · 13,45–24,0 · cara 1 */
+cut(13.45,P1,P2);camSet(P2,13.45,540,960,1.12);
+pop(P2.title,13.64);                                                                                 // cara pertama: lihat selisihnya@13.64
+[16.11,16.81,17.3,18.08].forEach((at,i)=>drawArc(P2.arcs[i],at));                                   // empat@16.11 enam@16.81 delapan@17.30 sepuluh@18.08
+drawArc(P2.arcs[4],18.95);pop(P2.n42,19.44);                                                        // berikutnya@18.90 dua belas@19.44
+pop(P2.eq,20.84);sparkle(P2.st,22.72);hop(P2.kuan,22.9,40);                                         // tiga puluh tambah dua belas@20.84 · empat puluh dua@22.72
+/* P3 · 24,0–34,3 · cara 2 */
+cut(24.0,P2,P3);camSet(P3,24.0,540,960,1.12);
+pop(P3.title,24.19);                                                                                 // cara kedua@24.19
+[25.15,26.21,27.47,28.57,29.55].forEach((at,i)=>{const o=P3.rects[i];pop(o.j,at);pop(o.l1,at+.1);pop(o.l2,at+.45);});   // 1×2 … 5×6
+pop(P3.big,31.54);pop(P3.eq,33.02);sparkle(P3.st,33.02);face(P3.kuan,'eureka',33.02);hop(P3.kuan,33.2,40);   // enam kali tujuh@31.54 · empat puluh dua@33.02
+/* P4 · 34,3–40,45 · penutup */
+cut(34.3,P3,P4);camSet(P4,34.3,540,960,1.12);
+sayAt('#tEnd',[34.57,35.0,35.22,35.51]);hop(P4.kuan,35.7,70);unsay('#tEnd',35.9);                 // paham sampai ke inti@34.57
+pop(P4.b1,37.06);pop(P4.b2,37.92);                                                                   // cara pertama@37.06 · atau kedua@37.92
+pop(P4.bub,39.16);[P4.b1,P4.b2].forEach((b,i)=>tl.to(b,{sx:1.07,sy:1.07,duration:.25,yoyo:true,repeat:1,ease:'sine.inOut'},39.3+i*.2));   // tulis di komentar@39.16
+/* P5 · 40,45–41,9 · logo */
+cut(40.45,P4,P5);camSet(P5,40.45,540,980,1.12);
+P5.letters.forEach((l,i)=>tl.fromTo(l.j,{sx:0,sy:0,y:40},{sx:1,sy:1,y:0,duration:.45,ease:'back.out(2.4)',immediateRender:false},40.6+i*.05));
+hop(P5.kuan,40.75,60);
 tl.to({},{duration:.01},DUR-.01);
 
+const SUBS=[{"t0": -0.08, "w": [["2,", 0.0], ["6,", 0.64], ["12,", 1.26], ["20,", 2.08], ["30...", 2.74]], "t1": 3.68}, {"t0": 3.68, "w": [["berikutnya", 3.76], ["berapa?", 4.24]], "t1": 4.93}, {"t0": 4.93, "w": [["Jawab", 5.01], ["dalam", 5.36], ["3", 5.6], ["detik!", 5.96]], "t1": 6.75}, {"t0": 6.75, "w": [["3...", 6.83]], "t1": 7.61}, {"t0": 7.61, "w": [["2...", 7.69]], "t1": 8.31}, {"t0": 8.31, "w": [["1!", 8.39]], "t1": 9.54}, {"t0": 9.54, "w": [["Halo,", 9.62], ["Kuan", 10.38], ["di", 10.48], ["sini!", 10.66]], "t1": 11.17}, {"t0": 11.17, "w": [["Jawabannya:", 11.25], ["42!", 11.84]], "t1": 13.56}, {"t0": 13.56, "w": [["Cara", 13.64], ["pertama:", 13.78], ["lihat", 14.58], ["selisihnya.", 14.9]], "t1": 16.03}, {"t0": 16.03, "w": [["4,", 16.11], ["6,", 16.81], ["8,", 17.3], ["10...", 18.08]], "t1": 18.82}, {"t0": 18.82, "w": [["berikutnya", 18.9], ["12.", 19.44]], "t1": 19.98}, {"t0": 19.98, "w": [["Jadi,", 20.06], ["30", 20.84], ["+", 21.56], ["12,", 21.92], ["42!", 22.72]], "t1": 24.11}, {"t0": 24.11, "w": [["Cara", 24.19], ["kedua:", 24.36], ["1", 25.15], ["×", 25.47], ["2,", 25.84], ["2", 26.21], ["×", 26.58], ["3,", 26.95], ["3", 27.47], ["×", 27.69], ["4,", 28.07]], "t1": 28.49}, {"t0": 28.49, "w": [["4", 28.57], ["×", 28.81], ["5,", 29.18], ["5", 29.55], ["×", 29.92], ["6.", 30.29]], "t1": 30.82}, {"t0": 30.82, "w": [["Berikutnya,", 30.9], ["6", 31.54], ["×", 31.89], ["7,", 32.23], ["42!", 33.02]], "t1": 34.49}, {"t0": 34.49, "w": [["Paham", 34.57], ["sampai", 35.0], ["ke", 35.22], ["inti!", 35.51]], "t1": 35.72}, {"t0": 35.72, "w": [["Kamu", 35.8], ["ketemu", 36.4], ["pakai", 36.62], ["cara", 36.82], ["pertama", 37.06], ["atau", 37.52], ["kedua", 37.92], ["nih?", 38.32]], "t1": 38.44}, {"t0": 38.44, "w": [["Tulis", 38.52], ["di", 39.16], ["komentar", 39.24], ["ya!", 39.66]], "t1": 40.29}];
+
+/* ---------- SUBTITLE VO: per potongan kalimat, kata yang sedang diucapkan menyala kuning ----------
+   Data SUBS dibuat dari vo.m4a (waktu tiap kata). Ditempatkan di atas area UI TikTok (bawah ±20%). */
+{const subEl=$('#sub');let cur=-1,spans=[];
+  APPLY.push(()=>{const t=tl.time();let c=-1;for(let i=0;i<SUBS.length;i++){if(t>=SUBS[i].t0&&t<SUBS[i].t1){c=i;break;}}
+    if(c!==cur){cur=c;if(c<0){subEl.style.display='none';spans=[];}else{subEl.innerHTML='';spans=SUBS[c].w.map(([w],i)=>{const s=document.createElement('span');s.className='cw';s.textContent=w;subEl.appendChild(s);if(i<SUBS[c].w.length-1)subEl.appendChild(document.createTextNode(' '));return s;});subEl.style.display='block';}}
+    if(c>=0){let k=-1;SUBS[c].w.forEach(([,wt],i)=>{if(t>=wt)k=i;});spans.forEach((s,i)=>s.classList.toggle('on',i===k));}});}
 /* ---------- kontrol: autoplay + loop tanpa player; ?debug=1 panel; ?clean=1 export ---------- */
 function applyAll(){const t=tl.time();LOOPS.forEach(f=>f(t));APPLY.forEach(f=>f());JS.forEach(j=>j.apply());}
 tl.eventCallback('onUpdate',applyAll);
