@@ -183,6 +183,18 @@ Tulis skormu di komentar! Follow supaya tidak ketinggalan kuis minggu depan 👇
 Catatan: seperti Hari 7, kuis rekap mencakup dua mapel, jadi slot Mapel + Topik diisi
 `#Matematika #Fisika`. Balas komentar skor 3 dengan "Mantap, kamu nonton Kuan sampai ke inti! 🏆"
 
+## Hari 15 — Hitung jarak petir dari rumahmu
+
+```
+Hitung jarak petir dari rumahmu! ⚡
+Cahaya super cepat (±300.000 km/s), bunyi jauh lebih lambat (±340 m/s). Hitung detik dari kilat sampai guntur, lalu bagi 3: hasilnya kira-kira jarak dalam km 🧮 Guntur terdengar = petir dekat, tetap di dalam ruangan!
+Saat hujan nanti, hitung dari dalam rumah dan tulis hasilnya di komentar! 👇
+#Kuantika #BelajarBarengKuan #TahukahKamu #Fisika #FaktaSains
+```
+
+Catatan: lanjutan seri petir (video petir sebelumnya). Bila ada yang menulis jarak di
+komentar, balas dengan memeriksa hitungannya, mis. "9 detik ÷ 3 ≈ 3 km. Tetap di dalam ya! ⚡"
+
 ---
 
 ## Catatan

@@ -7,7 +7,7 @@
 <title>Kuantika Hari 15 — Hitung Jarak Petir</title>
 <!--
   Kuantika · Hari 15 · Tahukah Kamu? · SD 6–SMP · "Hitung jarak petir dari rumahmu!" (seri petir Hari 3 → 15)
-  Kartun panggung 9:16 (1080×1920), 49,2 dtk, 6 panggung (badai, balapan cahaya-bunyi, hitungan, contoh, aman, penutup) + logo.
+  Kartun panggung 9:16 (1080×1920), 57,3 dtk, 6 panggung (badai, balapan cahaya-bunyi, hitungan, contoh, aman, penutup) + logo.
   Subtitle VO; isi panggung dijaga di atas kotak subtitle.
   Autoplay + loop tanpa player. ?debug=1 panel scrub · ?clean=1 tahan untuk export.
   Suara: vo.m4a satu folder dengan index.html (src pada <audio id="vo">).
@@ -50,11 +50,11 @@ html,body{margin:0;height:100%;background:#0B2545;overflow:hidden}
   </div>
 </div>
 <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
-<audio id="vo" src="" preload="auto"></audio>
+<audio id="vo" src="vo.m4a" preload="auto"></audio>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const W=1080,H=1920,DUR=49.2,NS='http://www.w3.org/2000/svg';
+const W=1080,H=1920,DUR=57.3,NS='http://www.w3.org/2000/svg';
 /* palet brand Kuantika (logo kit) + turunan */
 const B={blue:'#0EA5E9',orange:'#FF7A59',yellow:'#FFD23F',navy:'#0B2545',pale:'#E0F2FE',white:'#FFFFFF',cheek:'#94A3B8'};
 function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}addEventListener('resize',fit);fit();
@@ -260,8 +260,8 @@ const P2=scene('balapan');{const p=P2.g;
   P2.sw=stopwatch(p,540,640,1);
   P2.boom=G({opacity:0},p);const bm=G({transform:`translate(${HX-10},${GY-300})`},P2.boom);for(let i=0;i<10;i++){const a=i*36*Math.PI/180;LN(`M ${Math.cos(a)*50} ${Math.sin(a)*50} L ${Math.cos(a)*90} ${Math.sin(a)*90}`,B.yellow,8,bm);}
   TX(0,22,'DUAR!',58,B.white,bm,{stroke:B.navy,'stroke-width':10,'paint-order':'stroke'});
-  P2.res=G({opacity:0},p);R(140,820,800,150,'#FFFFFF',40,P2.res,{stroke:GREEN,'stroke-width':10});TX(540,922,'6 ÷ 3 ≈ 2 km',96,B.navy,P2.res);
-  P2.st=sparkles(p,540,895,2.2);
+  P2.res=G({opacity:0},p);R(90,820,690,150,'#FFFFFF',40,P2.res,{stroke:GREEN,'stroke-width':10});TX(435,922,'6 ÷ 3 ≈ 2 km',92,B.navy,P2.res);
+  P2.st=sparkles(p,435,895,2.0);
   P2.kuan=kuan(p,900,520,.8,{face:'guru',ph:1.4,sc:P2});
   loop(P2,t=>{P2.stars.forEach(s=>s.c.setAttribute('opacity',.3+.5*(.5+.5*Math.sin(t*1.7+s.i))));});}
 
@@ -321,53 +321,62 @@ function layoutWord(){let tot=0;const ws=P7.letters.map(l=>{const w=l.tx.getComp
   P7.letters.forEach((l,i)=>{l.j.tx=x+ws[i]/2;x+=ws[i];l.j.apply();});}
 
 /* =====================================================================
-   KOREOGRAFI — timing baca (tanpa suara); dikunci ke VO setelah berkas ElevenLabs masuk
+   KOREOGRAFI — dikunci ke VO ElevenLabs (vo.m4a, 57,3 dtk). Komentar = frasa pemicu @ detik VO
    ===================================================================== */
-/* P1 · 0–8,0 · petir menyambar · salam · ingat video petir */
+/* P1 · 0–10,2 · petir menyambar · salam · ingat video petir */
 tl.set(P1.g,{display:'block'},0);camSet(P1,0,540,960,1.12);
-strike(P1.bolt,.3,P1.flash);shake(P1,.3,14);                                                       // petir menyambar
-sayAt('#tHook',[.6,.85,1.1,1.6,1.85]);unsay('#tHook',3.3);                                          // seberapa jauh dari rumahmu?
-face(P1.kuan,'senang',3.6);hop(P1.kuan,4.0,30);                                                     // halo, Kuan di sini
-pop(P1.card,5.0);tl.to(P1.card,{sx:0,sy:0,duration:.25},7.5);                                       // ingat video petir Kuan?
-/* P2 · 8,0–20,0 · cahaya cepat, bunyi lambat */
-cut(8.0,P1,P2);camSet(P2,8.0,540,960,1.12);
-strike(P2.bolt,8.6,P2.flash);tl.fromTo(P2.wv,{r:0,v:0},{r:120,v:1,duration:1.6,ease:'none',immediateRender:false},8.6);   // kilat dan guntur terjadi bersamaan
-tl.to(P2.wv,{v:0,duration:.3},10.3);
-strike(P2.bolt,11.0,P2.flash);tl.fromTo(P2.beamV,{v:0},{v:1,duration:.08,ease:'none',immediateRender:false},11.02);tl.to(P2.beamV,{v:0,duration:.2},11.7);   // cahaya sangat cepat
-pop(P2.tC,12.0);face(P2.kuan,'kaget',11.1);face(P2.kuan,'guru',12.6);                             // sekitar 300.000 km per detik
-tl.fromTo(P2.wv,{r:0,v:0},{r:340,v:1,duration:3.4,ease:'none',immediateRender:false},16.2);pop(P2.tB,17.4);   // bunyi jauh lebih lambat
-tl.to(P2.wv,{v:0,duration:.3},19.6);tl.to([P2.tC,P2.tB],{sx:0,sy:0,duration:.25},19.6);
-/* P3 · 20,0–29,8 · hitungan */
-cut(20.0,P2,P3);camSet(P3,20.0,540,960,1.12);
-tl.fromTo(P3.rows[0],{opacity:0},{opacity:1,duration:.3,immediateRender:false},21.0);              // 340 kali 3
-tl.fromTo(P3.rows[1],{opacity:0},{opacity:1,duration:.3,immediateRender:false},23.0);              // kira-kira seribu meter
-tl.fromTo(P3.km,{opacity:0},{opacity:1,duration:.2,immediateRender:false},24.6);                    // itu satu kilometer
-tl.fromTo(P3.rows[2],{opacity:0},{opacity:1,duration:.3,immediateRender:false},25.2);
-pop(P3.ruleJ,27.0);sparkle(P3.st,27.1);hop(P3.kuan,27.3,50);                                        // hitung detik… lalu bagi tiga
-/* P4 = balapan lagi · 29,8–35,4 · contoh 6 detik */
-cut(29.8,P3,P2);camSet(P2,29.8,540,960,1.12);tl.set(P2.wv,{r:0,v:0},29.8);face(P2.kuan,'guru',29.8);
-pop(P2.sw.j,29.9);strike(P2.bolt,30.2,P2.flash);tl.fromTo(P2.beamV,{v:0},{v:1,duration:.08,ease:'none',immediateRender:false},30.22);tl.to(P2.beamV,{v:0,duration:.01},30.9);   // contohnya, enam detik
-tl.fromTo(P2.sw.v,{v:0},{v:6,duration:2.4,ease:'none',immediateRender:false},30.3);
-tl.fromTo(P2.wv,{r:0,v:0},{r:HX-PX,v:1,duration:2.4,ease:'none',immediateRender:false},30.3);tl.to(P2.wv,{v:0,duration:.3},32.8);
-tl.fromTo(P2.boom,{opacity:0},{keyframes:{opacity:[0,1,1,0]},duration:1.0,immediateRender:false},32.7);shake(P2,32.7,10);
-tl.fromTo(P2.res,{opacity:0},{opacity:1,duration:.3,immediateRender:false},33.2);sparkle(P2.st,33.3);face(P2.kuan,'eureka',33.2);hop(P2.kuan,33.5,40);   // enam dibagi tiga, sekitar dua km
-/* P5 · 35,4–41,2 · aman di dalam ruangan */
-cut(35.4,P2,P4);camSet(P4,35.4,540,900,1.12);
-strike(P4.wbolt,35.8,P4.wflash);
-sayAt('#tSafe1',[37.0,37.3,37.55,37.8]);                                                            // guntur terdengar = petir dekat
-sayAt('#tSafe2',[39.4,39.6,39.8]);hop(P4.kuan,39.6,40);                                             // tetap di dalam ruangan
-unsay('#tSafe1',40.9);unsay('#tSafe2',40.9);
-/* P6 · 41,2–47,4 · penutup */
-cut(41.2,P4,P5);camSet(P5,41.2,540,960,1.12);
-sayAt('#tEnd',[41.4,41.75,41.95,42.1]);hop(P5.kuan,42.4,70);unsay('#tEnd',42.9);                  // paham sampai ke inti
-pop(P5.sw.j,43.5);tl.fromTo(P5.sw.v,{v:0},{v:6,duration:1.6,ease:'none',immediateRender:false},44.0);   // hitung dari dalam rumah
-pop(P5.bub,45.8);tl.to(P5.bub,{sx:1.08,sy:1.08,duration:.25,yoyo:true,repeat:3,ease:'sine.inOut'},46.3);   // tulis hasilnya di komentar
-/* P7 · 47,4–49,2 · logo */
-cut(47.4,P5,P7);camSet(P7,47.4,540,980,1.12);
-P7.letters.forEach((l,i)=>tl.fromTo(l.j,{sx:0,sy:0,y:40},{sx:1,sy:1,y:0,duration:.45,ease:'back.out(2.4)',immediateRender:false},47.55+i*.05));
-hop(P7.kuan,47.7,60);
+strike(P1.bolt,.15,P1.flash);shake(P1,.15,14);                                                     // petir menyambar@0
+sayAt('#tHook',[.55,.8,1.05,2.2,2.45]);unsay('#tHook',4.4);                                         // seberapa jauh dari rumahmu@1.48–2.4
+face(P1.kuan,'senang',5.0);hop(P1.kuan,5.7,30);                                                     // halo@4.99 · Kuan di sini@5.66
+pop(P1.card,6.8);tl.to(P1.card,{sx:0,sy:0,duration:.25},9.9);                                       // ingat video petir Kuan@6.78
+/* P2 · 10,2–25,0 · cahaya cepat, bunyi lambat */
+cut(10.2,P1,P2);camSet(P2,10.2,540,960,1.12);
+strike(P2.bolt,10.6,P2.flash);tl.fromTo(P2.wv,{r:0,v:0},{r:120,v:1,duration:1.6,ease:'none',immediateRender:false},10.6);   // kilat dan guntur terjadi bersamaan@10.56
+tl.to(P2.wv,{v:0,duration:.3},12.5);
+strike(P2.bolt,13.2,P2.flash);tl.fromTo(P2.beamV,{v:0},{v:1,duration:.08,ease:'none',immediateRender:false},13.22);tl.to(P2.beamV,{v:0,duration:.2},14.0);   // tapi cahaya sangat cepat@13.12
+face(P2.kuan,'kaget',13.3);pop(P2.tC,14.9);face(P2.kuan,'guru',15.6);                             // sekitar 300 ribu km per detik@14.84
+strike(P2.bolt,19.3,P2.flash);tl.fromTo(P2.beamV,{v:0},{v:1,duration:.08,ease:'none',immediateRender:false},19.32);tl.to(P2.beamV,{v:0,duration:.2},19.9);   // hampir seketika@19.4
+tl.fromTo(P2.wv,{r:0,v:0},{r:340,v:1,duration:3.8,ease:'none',immediateRender:false},20.5);pop(P2.tB,22.4);   // bunyi jauh lebih lambat@20.46 · sekitar 340 m/s@22.36
+tl.to(P2.wv,{v:0,duration:.3},24.6);tl.to([P2.tC,P2.tB],{sx:0,sy:0,duration:.25},24.6);
+/* P3 · 25,0–37,45 · hitungan */
+cut(25.0,P2,P3);camSet(P3,25.0,540,960,1.12);                                                      // dalam tiga detik@25.27
+tl.fromTo(P3.rows[0],{opacity:0},{opacity:1,duration:.3,immediateRender:false},27.15);             // 340 kali 3@27.2
+tl.fromTo(P3.rows[1],{opacity:0},{opacity:1,duration:.3,immediateRender:false},29.44);             // kira-kira seribu meter@29.44
+tl.fromTo(P3.km,{opacity:0},{opacity:1,duration:.2,immediateRender:false},31.27);tl.fromTo(P3.rows[2],{opacity:0},{opacity:1,duration:.3,immediateRender:false},31.6);   // itu satu kilometer@31.27
+pop(P3.ruleJ,33.9);sparkle(P3.st,36.2);hop(P3.kuan,36.4,50);                                        // hitung detik…@33.88 · lalu bagi tiga@36.17
+/* P4 = balapan lagi · 37,45–43,3 · contoh 6 detik */
+cut(37.45,P3,P2);camSet(P2,37.45,540,960,1.12);tl.set(P2.wv,{r:0,v:0},37.45);face(P2.kuan,'guru',37.45);
+pop(P2.sw.j,37.55);strike(P2.bolt,37.95,P2.flash);tl.fromTo(P2.beamV,{v:0},{v:1,duration:.08,ease:'none',immediateRender:false},37.97);tl.to(P2.beamV,{v:0,duration:.2},38.6);   // contohnya@37.87
+tl.fromTo(P2.sw.v,{v:0},{v:6,duration:2.0,ease:'none',immediateRender:false},38.05);                // enam detik@38.68
+tl.fromTo(P2.wv,{r:0,v:0},{r:HX-PX,v:1,duration:2.0,ease:'none',immediateRender:false},38.05);tl.to(P2.wv,{v:0,duration:.3},40.2);
+tl.fromTo(P2.boom,{opacity:0},{keyframes:{opacity:[0,1,1,0]},duration:1.0,immediateRender:false},39.95);shake(P2,39.95,10);
+tl.fromTo(P2.res,{opacity:0},{opacity:1,duration:.3,immediateRender:false},40.3);                   // enam dibagi tiga@40.2
+sparkle(P2.st,41.6);face(P2.kuan,'eureka',41.6);hop(P2.kuan,41.9,40);                               // sekitar dua kilometer@41.6
+/* P5 · 43,3–49,25 · aman di dalam ruangan */
+cut(43.3,P2,P4);camSet(P4,43.3,540,900,1.12);
+strike(P4.wbolt,43.5,P4.wflash);                                                                     // ingat@43.62
+sayAt('#tSafe1',[44.4,44.95,46.3,47.18]);                                                           // guntur terdengar@44.4 · petir cukup dekat@46.3–47.18
+sayAt('#tSafe2',[47.92,48.26,48.52]);hop(P4.kuan,48.3,40);                                          // tetap di dalam ruangan@47.92
+unsay('#tSafe1',49.0);unsay('#tSafe2',49.0);
+/* P6 · 49,25–55,5 · penutup */
+cut(49.25,P4,P5);camSet(P5,49.25,540,960,1.12);
+sayAt('#tEnd',[49.65,50.0,50.25,50.4]);hop(P5.kuan,50.6,70);unsay('#tEnd',50.95);                 // paham sampai ke inti@49.65
+pop(P5.sw.j,52.4);tl.fromTo(P5.sw.v,{v:0},{v:6,duration:1.6,ease:'none',immediateRender:false},52.6);   // hitung dari dalam rumah@52.43
+pop(P5.bub,54.0);tl.to(P5.bub,{sx:1.08,sy:1.08,duration:.25,yoyo:true,repeat:3,ease:'sine.inOut'},54.5);   // tulis hasilnya di komentar@53.84
+/* P7 · 55,5–57,3 · logo */
+cut(55.5,P5,P7);camSet(P7,55.5,540,980,1.12);
+P7.letters.forEach((l,i)=>tl.fromTo(l.j,{sx:0,sy:0,y:40},{sx:1,sy:1,y:0,duration:.45,ease:'back.out(2.4)',immediateRender:false},55.65+i*.05));
+hop(P7.kuan,55.8,60);
 tl.to({},{duration:.01},DUR-.01);
 
+const SUBS=[{"t0": -0.08, "w": [["Petir", 0.0], ["menyambar!", 0.4]], "t1": 1.39}, {"t0": 1.39, "w": [["Seberapa", 1.47], ["jauh", 1.82], ["dari", 2.16], ["rumahmu?", 2.32]], "t1": 3.1}, {"t0": 3.1, "w": [["Kamu", 3.18], ["bisa", 3.36], ["menghitungnya!", 3.78]], "t1": 4.9}, {"t0": 4.9, "w": [["Halo,", 4.98], ["Kuan", 5.66], ["di", 5.82], ["sini!", 5.98]], "t1": 6.7}, {"t0": 6.7, "w": [["Ingat", 6.78], ["video", 7.0], ["petir", 7.22], ["Kuan?", 7.46]], "t1": 8.16}, {"t0": 8.16, "w": [["Sekarang", 8.24], ["kita", 8.7], ["hitung", 9.14], ["jaraknya.", 9.48]], "t1": 10.47}, {"t0": 10.47, "w": [["Kilat", 10.55], ["dan", 10.88], ["guntur", 11.06], ["terjadi", 11.48], ["bersamaan.", 11.98]], "t1": 13.03}, {"t0": 13.03, "w": [["Tapi", 13.11], ["cahaya", 13.44], ["sangat", 13.88], ["cepat,", 14.1]], "t1": 14.76}, {"t0": 14.76, "w": [["sekitar", 14.84], ["300", 15.2], ["ribu", 15.66], ["kilometer", 16.18], ["per", 16.56], ["detik,", 16.88]], "t1": 17.44}, {"t0": 17.44, "w": [["jadi", 17.52], ["kilatnya", 18.1], ["terlihat", 18.52], ["hampir", 18.92], ["seketika.", 19.42]], "t1": 20.38}, {"t0": 20.38, "w": [["Bunyi", 20.46], ["jauh", 20.92], ["lebih", 21.48], ["lambat,", 21.66]], "t1": 22.28}, {"t0": 22.28, "w": [["sekitar", 22.36], ["340", 22.74], ["meter", 23.4], ["per", 24.06], ["detik.", 24.38]], "t1": 25.18}, {"t0": 25.18, "w": [["Dalam", 25.26], ["3", 25.56], ["detik,", 25.74], ["bunyi", 26.42], ["menempuh", 26.76], ["340", 27.18], ["×", 27.87], ["3,", 28.56]], "t1": 29.36}, {"t0": 29.36, "w": [["kira-kira", 29.44], ["1.000", 29.94], ["meter.", 30.3]], "t1": 31.19}, {"t0": 31.19, "w": [["Itu", 31.27], ["1", 31.5], ["kilometer!", 31.76]], "t1": 32.92}, {"t0": 32.92, "w": [["Jadi,", 33.0], ["hitung", 33.84], ["detik", 34.12], ["dari", 34.46], ["kilat", 34.68], ["sampai", 35.1], ["guntur,", 35.36]], "t1": 36.09}, {"t0": 36.09, "w": [["lalu", 36.17], ["bagi", 36.54], ["3.", 36.84]], "t1": 37.79}, {"t0": 37.79, "w": [["Contohnya,", 37.87], ["6", 38.68], ["detik.", 38.88]], "t1": 40.12}, {"t0": 40.12, "w": [["6", 40.2], ["dibagi", 40.46], ["3,", 40.9], ["sekitar", 41.22], ["2", 41.98], ["kilometer!", 42.3]], "t1": 43.53}, {"t0": 43.53, "w": [["Ingat,", 43.61], ["kalau", 44.18], ["guntur", 44.36], ["sudah", 44.8], ["terdengar,", 44.96]], "t1": 45.77}, {"t0": 45.77, "w": [["artinya", 45.85], ["petir", 46.3], ["cukup", 46.86], ["dekat.", 47.18]], "t1": 47.84}, {"t0": 47.84, "w": [["Tetap", 47.92], ["di", 48.26], ["dalam", 48.36], ["ruangan!", 48.52]], "t1": 49.57}, {"t0": 49.57, "w": [["Paham", 49.65], ["sampai", 50.0], ["ke", 50.24], ["inti!", 50.52]], "t1": 51.1}, {"t0": 51.1, "w": [["Saat", 51.18], ["hujan", 51.38], ["nanti,", 51.7]], "t1": 52.34}, {"t0": 52.34, "w": [["hitung", 52.42], ["dari", 52.74], ["dalam", 52.92], ["rumah", 53.14]], "t1": 53.36}, {"t0": 53.36, "w": [["dan", 53.44], ["tulis", 53.84], ["hasilnya", 54.2], ["di", 54.62], ["komentar!", 54.7]], "t1": 55.49}];
+
+/* ---------- SUBTITLE VO: per potongan kalimat, kata yang sedang diucapkan menyala kuning ----------
+   Data SUBS dibuat dari vo.m4a (waktu tiap kata). Ditempatkan di atas area UI TikTok (bawah ±20%). */
+{const subEl=$('#sub');let cur=-1,spans=[];
+  APPLY.push(()=>{const t=tl.time();let c=-1;for(let i=0;i<SUBS.length;i++){if(t>=SUBS[i].t0&&t<SUBS[i].t1){c=i;break;}}
+    if(c!==cur){cur=c;if(c<0){subEl.style.display='none';spans=[];}else{subEl.innerHTML='';spans=SUBS[c].w.map(([w],i)=>{const s=document.createElement('span');s.className='cw';s.textContent=w;subEl.appendChild(s);if(i<SUBS[c].w.length-1)subEl.appendChild(document.createTextNode(' '));return s;});subEl.style.display='block';}}
+    if(c>=0){let k=-1;SUBS[c].w.forEach(([,wt],i)=>{if(t>=wt)k=i;});spans.forEach((s,i)=>s.classList.toggle('on',i===k));}});}
 /* ---------- kontrol: autoplay + loop tanpa player; ?debug=1 panel; ?clean=1 export ---------- */
 function applyAll(){const t=tl.time();LOOPS.forEach(f=>f(t));APPLY.forEach(f=>f());JS.forEach(j=>j.apply());}
 tl.eventCallback('onUpdate',applyAll);

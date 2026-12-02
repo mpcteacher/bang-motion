@@ -32,7 +32,7 @@ sil = list(zip(st, en + [dur] * (len(st) - len(en))))
 if len(sys.argv) > 6:
     ins = [tuple(map(float, x.split(':'))) for x in sys.argv[6].split(',') if x]
     # kata yang ujungnya melewati titik sisipan = kata SESUDAH jeda (whisper memulainya terlalu awal)
-    sh = lambda t, e: sum(d for ti, d in ins if t >= ti or e > ti + .05)
+    sh = lambda t, e: sum(d for ti, d in ins if t >= ti or (e > ti + .05 and t > ti - .35))
     ww = [(w['w'].strip(), w['s'] + sh(w['s'], w['e']), w['e'] + sh(w['s'], w['e'])) for seg in json.load(open(sys.argv[5])) for w in seg['words']]
 else:
     from faster_whisper import WhisperModel
@@ -112,7 +112,7 @@ for i, t in enumerate(tm):
 firsts = {min(i for i, d in enumerate(disp) if d[0] == ci) for ci in range(len(chunks))}
 for i in sorted(firsts):
     prev = tm[i - 1] if i > 0 else -1
-    cand = [s1 for s0, s1 in sil if tm[i] - .05 < s1 <= tm[i] + .6 and s0 > prev]
+    cand = [s1 for s0, s1 in sil if tm[i] - .05 < s1 <= tm[i] + .75 and s0 > prev]
     if cand:
         tm[i] = min(cand)
 for i in range(1, len(tm)):
