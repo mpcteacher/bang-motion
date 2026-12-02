@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="id">
+<!-- Made with the Bang Motion skill (kartun panggung) - MIT - https://github.com/bangtutorial/bang-motion -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kuantika Hari 20 — Oksigen dari Laut</title>
+<!--
+  Kuantika · Hari 20 · Tahukah Kamu? (Biologi) · SD 5–SMP · "Oksigenmu bukan cuma dari pohon!"
+  Kartun panggung 9:16 (1080×1920), 43,6 dtk: pohon, darat vs laut, mikroskop fitoplankton, bukan tumbuhan + fotosintesis, dari satelit, dijaga, penutup, logo.
+  Subtitle VO; isi panggung dijaga di atas kotak subtitle.
+  Autoplay + loop tanpa player. ?debug=1 panel scrub · ?clean=1 tahan untuk export.
+  Suara: vo.m4a satu folder dengan index.html (src pada <audio id="vo">).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#0B2545;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;background:#E0F2FE}
+#world{position:absolute;inset:0;will-change:filter}
+#ui{position:absolute;inset:0;pointer-events:none}
+/* teks stiker: isi putih + garis navy tebal — terbaca di langit biru, senja, angkasa, Mars */
+.cap{position:absolute;left:60px;width:820px;text-align:center;font-family:Nunito,system-ui,sans-serif;font-weight:900;
+  color:#fff;-webkit-text-stroke:18px #0B2545;paint-order:stroke fill;line-height:1.06;letter-spacing:-.01em;
+  filter:drop-shadow(0 10px 0 rgba(11,37,69,.28))}
+.cap .ln{display:block;white-space:nowrap}
+.cap .w{display:inline-block;opacity:0;transform-origin:50% 100%}
+.cap .b{color:#0EA5E9}.cap .o{color:#FF7A59}.cap .y{color:#FFD23F}
+#tHook{top:190px;font-size:88px}
+#tTerm{top:200px;font-size:110px}
+.stamp{position:absolute;left:50%;top:760px;padding:6px 40px 14px;border:16px solid #E5484D;border-radius:30px;background:rgba(255,255,255,.93);color:#E5484D;font:900 170px/1 Nunito,system-ui,sans-serif;letter-spacing:.04em;opacity:0;box-shadow:0 14px 0 rgba(11,37,69,.3)}
+#tEnd{top:215px;font-size:108px}
+#sub{position:absolute;left:50%;bottom:420px;transform:translateX(-50%);width:max-content;max-width:900px;display:none;padding:14px 32px 18px;border-radius:28px;background:rgba(11,37,69,.86);color:#fff;font-family:Nunito,system-ui,sans-serif;font-weight:900;font-size:58px;line-height:1.16;text-align:center;text-wrap:balance;box-shadow:0 8px 0 rgba(11,37,69,.22)}
+#sub .cw{transition:none}#sub .cw.on{color:#FFD23F}
+#tEnd{top:215px;font-size:108px}
+#dbg{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:none;gap:12px;align-items:center;padding:10px 16px;border-radius:14px;background:rgba(11,37,69,.92);color:#E0F2FE;font:13px system-ui;z-index:50}
+#dbg input{width:420px}#dbg span{font-variant-numeric:tabular-nums;min-width:7ch}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world"><svg id="scene" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0" font-family="Nunito,system-ui,sans-serif"></svg></div>
+  <div id="ui">
+    <div class="cap" id="tHook"><span class="ln"><span class="w b">Oksigenmu</span> <span class="w">bukan</span></span><span class="ln"><span class="w">cuma</span> <span class="w y">dari pohon!</span></span></div>
+    <div class="cap" id="tTerm"><span class="ln"><span class="w y">Fitoplankton</span></span></div>
+    <div id="sub"></div>
+    <div class="cap" id="tEnd"><span class="ln"><span class="w">Paham</span> <span class="w">sampai</span></span><span class="ln"><span class="w">ke</span> <span class="w y">inti!</span></span></div>
+  </div>
+</div>
+<div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+<audio id="vo" src="" preload="auto"></audio>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=43.6,NS='http://www.w3.org/2000/svg';
+/* palet brand Kuantika (logo kit) + turunan */
+const B={blue:'#0EA5E9',orange:'#FF7A59',yellow:'#FFD23F',navy:'#0B2545',pale:'#E0F2FE',white:'#FFFFFF',cheek:'#94A3B8'};
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}addEventListener('resize',fit);fit();
+
+/* ---------- penyusun bentuk ---------- */
+const S=$('#scene');
+function N(tag,a={},p=S){const n=document.createElementNS(NS,tag);for(const k in a)n.setAttribute(k,a[k]);p.appendChild(n);return n;}
+const G=(a={},p=S)=>N('g',a,p),R=(x,y,w,h,f,rx=0,p=S,a={})=>N('rect',{x,y,width:w,height:h,rx,fill:f,...a},p),
+  CI=(cx,cy,r,f,p=S,a={})=>N('circle',{cx,cy,r,fill:f,...a},p),EL=(cx,cy,rx,ry,f,p=S,a={})=>N('ellipse',{cx,cy,rx,ry,fill:f,...a},p),
+  PA=(d,f,p=S,a={})=>N('path',{d,fill:f||'none',...a},p),
+  LN=(d,st,w,p=S,a={})=>N('path',{d,fill:'none',stroke:st,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round',...a},p),
+  TX=(x,y,t,size,f,p=S,a={})=>{const n=N('text',{x,y,'font-size':size,fill:f,'font-weight':900,'text-anchor':'middle',...a},p);n.textContent=t;return n;};
+const hx=h=>{const n=parseInt(h.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255];};
+const mix=(a,b,t)=>{const A=hx(a),Bb=hx(b);t=Math.max(0,Math.min(1,t));return 'rgb('+A.map((v,i)=>Math.round(v+(Bb[i]-v)*t)).join(',')+')';};
+const hash=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s);};   // deterministik, bukan Math.random
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const mixH=(a,b,t)=>{const A=hx(a),Bb=hx(b);return '#'+A.map((v,i)=>Math.round(v+(Bb[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+const defs=N('defs',{},S);
+function lin(id,cols,offs,{x1=0,y1=0,x2=0,y2=1,user=false}={}){const g=N('linearGradient',{id,x1,y1,x2,y2,...(user?{gradientUnits:'userSpaceOnUse'}:{})},defs);
+  return cols.map((c,i)=>N('stop',{offset:offs[i],'stop-color':c},g));}
+function rad(id,cols,offs,ops){const g=N('radialGradient',{id},defs);return cols.map((c,i)=>N('stop',{offset:offs[i],'stop-color':c,'stop-opacity':ops?ops[i]:1},g));}
+const star4=(x,y,r,f,p)=>{const g=G({},p),j=J(g,x,y);PA(`M 0 ${-r} Q 0 0 ${r} 0 Q 0 0 0 ${r} Q 0 0 ${-r} 0 Q 0 0 0 ${-r} Z`,f,g);return j;};
+
+/* SENDI: transform ditulis manual (sumbu putar = titik asal lokal, bukan bbox) */
+const JS=[],APPLY=[],LOOPS=[];
+function J(el,tx=0,ty=0){const j={el,tx,ty,x:0,y:0,r:0,sx:1,sy:1,apply(){el.setAttribute('transform',`translate(${j.tx+j.x},${j.ty+j.y}) rotate(${j.r}) scale(${j.sx},${j.sy})`);}};j.apply();JS.push(j);return j;}
+
+/* ---------- panggung: satu frame per adegan, kamera sendiri ---------- */
+const scenes=[];
+function scene(name){const g=G({'data-name':name},S);g.style.display='none';const sc={name,g,cam:{x:540,y:960,z:1.12,ox:0,oy:0}};
+  sc.apply=()=>{const c=sc.cam;g.setAttribute('transform',`translate(${540-(c.x+c.ox)*c.z},${960-(c.y+c.oy)*c.z}) scale(${c.z})`);};
+  sc.on=()=>g.style.display!=='none';APPLY.push(sc.apply);scenes.push(sc);return sc;}
+const loop=(sc,f)=>LOOPS.push(t=>{if(sc.on())f(t);});
+
+/* ---------- KUAN: partikel biru bercincin, digambar ulang dari lembar maskot ---------- */
+function kuan(p,x,y,s,{face='senang',ph=0,helmet=false,sc}={}){
+  const place=G({transform:`translate(${x},${y})`},p);
+  const mvEl=G({},place),mv=J(mvEl);mv.sx=mv.sy=s;mv.apply();       // gerak besar (tween)
+  const bobEl=G({},mvEl),bob=J(bobEl);                                 // melayang (fungsi waktu)
+  const sqEl=G({},bobEl),sq=J(sqEl);                                   // squash/pop (tween)
+  const k={mv,bob,sq,orbit:{a:0},faces:{},eyes:[],stars:[],ph,s};
+  const RING='rotate(-16) translate(0,12)';
+  const back=G({transform:RING},sqEl);LN('M -128 0 A 128 34 0 0 1 128 0',B.orange,13,back);k.ballB=CI(128,0,17,B.yellow,back);
+  LN('M -2 -76 C -8 -94 -2 -110 13 -105',B.blue,10,sqEl);
+  CI(0,0,80,B.blue,sqEl);
+  const F=n=>{const g=G({opacity:n===face?1:0},sqEl);k.faces[n]=g;return g;};
+  const eye=(g,cx,px,py,ry=20)=>{const eg=G({},g),ej=J(eg,cx,-14);k.eyes.push(ej);EL(0,0,17,ry,B.white,eg);CI(px,py,8.5,B.navy,eg);CI(px+3,py-3.5,2.8,B.white,eg);};
+  const cheeks=g=>{CI(-50,10,10,B.cheek,g,{opacity:.75});CI(50,10,10,B.cheek,g,{opacity:.75});};
+  {const g=F('senang');eye(g,-24,3,-3);eye(g,24,3,-3);cheeks(g);LN('M -15 20 Q 0 32 15 20',B.navy,6,g);}
+  {const g=F('kaget');eye(g,-24,0,1,22);eye(g,24,0,1,22);LN('M -40 -46 Q -25 -57 -10 -46',B.navy,5,g);LN('M 10 -46 Q 25 -57 40 -46',B.navy,5,g);EL(0,27,9,12,B.navy,g);
+    [['M -104 -100 L -88 -80'],['M -122 -52 L -100 -46'],['M 104 -104 L 90 -84']].forEach(([d])=>LN(d,B.orange,6,g));}
+  {const g=F('berpikir');eye(g,-24,-5,-6);eye(g,24,-5,-6);LN('M 12 -46 L 40 -54',B.navy,6,g);LN('M -13 28 Q -6 21 1 26 T 14 24',B.navy,5,g);
+    const tb=G({},g);CI(-86,-74,6,B.white,tb,{stroke:B.navy,'stroke-width':4});CI(-106,-98,10,B.white,tb,{stroke:B.navy,'stroke-width':4});
+    CI(-146,-142,32,B.white,tb,{stroke:B.navy,'stroke-width':5});TX(-146,-129,'?',38,B.navy,tb);}
+  {const g=F('eureka');LN('M -38 -10 Q -24 -28 -10 -10',B.navy,6,g);LN('M 10 -10 Q 24 -28 38 -10',B.navy,6,g);cheeks(g);
+    PA('M -24 10 L 24 10 Q 22 42 0 42 Q -22 42 -24 10 Z',B.navy,g);EL(0,35,11,6,B.orange,g);
+    k.stars.push(star4(-112,-98,20,B.yellow,g),star4(106,-142,15,B.yellow,g));}
+  {const g=F('bangga');eye(g,-24,2,-2);LN('M 10 -12 Q 24 -26 38 -12',B.navy,6,g);cheeks(g);
+    PA('M -20 14 L 20 14 Q 18 35 0 35 Q -18 35 -20 14 Z',B.navy,g);k.stars.push(star4(104,-134,20,B.yellow,g));}
+  {const g=F('guru');eye(g,-24,1,-2);eye(g,24,1,-2);PA('M -18 14 L 18 14 Q 16 33 0 33 Q -16 33 -18 14 Z',B.navy,g);
+    R(-48,-104,96,32,B.navy,8,g);PA('M -104 -112 L 0 -148 L 104 -112 L 0 -78 Z',B.navy,g);PA('M -104 -112 L 0 -148 L 104 -112 L 0 -78 Z','none',g,{stroke:'#1E3A5F','stroke-width':4,'stroke-linejoin':'round'});
+    CI(0,-113,7,B.yellow,g);LN('M 0 -113 L 64 -100 L 70 -62',B.yellow,5,g);CI(70,-58,9,B.yellow,g);}
+  {const g=F('bingung');eye(g,-24,-2,2);eye(g,24,-3,3,17);LN('M -44 -50 L -12 -40',B.navy,6,g);LN('M 12 -44 L 42 -52',B.navy,6,g);
+    LN('M -16 28 Q -8 20 0 28 T 16 28',B.navy,5,g);PA('M 74 -92 Q 60 -66 74 -58 Q 88 -66 74 -92 Z','#BAE6FD',g,{stroke:B.navy,'stroke-width':4,'stroke-linejoin':'round'});}
+  {const g=F('ups');eye(g,-24,0,5);eye(g,24,0,5);LN('M -42 -40 L -12 -52',B.navy,6,g);LN('M 12 -52 L 42 -40',B.navy,6,g);
+    LN('M -16 32 Q 0 20 16 32',B.navy,6,g);PA('M -44 4 Q -52 20 -44 26 Q -36 20 -44 4 Z','#BAE6FD',g,{stroke:B.navy,'stroke-width':3});}
+  const front=G({transform:RING},sqEl);LN('M -128 0 A 128 34 0 0 0 128 0',B.orange,13,front);k.ballF=CI(128,0,17,B.yellow,front);
+  if(helmet){CI(0,-4,152,B.white,sqEl,{opacity:.16});CI(0,-4,152,'none',sqEl,{stroke:B.white,'stroke-width':7,opacity:.75});
+    LN('M -104 -84 Q -74 -126 -22 -138',B.white,12,sqEl,{opacity:.8});R(-66,134,132,26,'#CBD5E1',12,sqEl);}
+  /* jejak kilau tanda tangan "lompat orbit" */
+  k.trail=[0,1,2,3,4].map(i=>{const a=Math.PI*(.15+i*.38),j=star4(150*Math.cos(a)*-1,-40+60*Math.sin(a)-60,12+(i%2)*6,B.yellow,sqEl);j.sx=j.sy=0;j.apply();return j;});
+  LOOPS.push(t=>{if(sc&&!sc.on())return;const q=t+ph;bob.y=-9*Math.sin(q*2.4);bob.r=2.2*Math.sin(q*1.6+.7);
+    const a=k.orbit.a+q*2.2,bx=128*Math.cos(a),by=34*Math.sin(a);
+    k.ballB.setAttribute('cx',bx);k.ballB.setAttribute('cy',by);k.ballF.setAttribute('cx',bx);k.ballF.setAttribute('cy',by);
+    const fr=Math.sin(a)>0;k.ballF.setAttribute('opacity',fr?1:0);k.ballB.setAttribute('opacity',fr?0:1);
+    const bl=((q+1.6+ph*1.7)%3.7)<.12;k.eyes.forEach(e=>e.sy=bl?.1:1);
+    k.stars.forEach((st,i)=>{st.sx=st.sy=.82+.25*Math.sin(q*6+i*2);st.r=8*Math.sin(q*3+i);});});
+  return k;}
+
+/* ---------- mesin animasi ---------- */
+const tl=gsap.timeline({paused:true}),world=$('#world');
+const cam=(sc,at,x,y,z,dur=1.4,ease='sine.inOut')=>tl.to(sc.cam,{x,y,z,duration:dur,ease},at);
+const camSet=(sc,at,x,y,z)=>tl.set(sc.cam,{x,y,z},at);
+function cut(at,from,to){tl.set(from.g,{display:'none'},at);tl.set(to.g,{display:'block'},at);}
+function slide(at,from,to,axis='x',dist=axis==='x'?96:72){const o=axis==='x'?'ox':'oy';
+  tl.fromTo(from.cam,{[o]:0},{[o]:-dist,duration:.28,ease:'power2.in',immediateRender:false},at);tl.set(to.cam,{[o]:dist},at+.28);cut(at+.28,from,to);
+  tl.to(to.cam,{[o]:0,duration:.42,ease:'power3.out'},at+.28);
+  const b={v:0};tl.fromTo(b,{v:0},{v:10,duration:.28,ease:'power2.in',immediateRender:false,onUpdate(){world.style.filter=`blur(${b.v}px)`}},at);
+  tl.to(b,{v:0,duration:.42,ease:'power3.out',onUpdate(){world.style.filter=b.v>.05?`blur(${b.v}px)`:'none'}},at+.28);}
+function face(k,name,at){for(const n in k.faces)tl.to(k.faces[n],{opacity:n===name?1:0,duration:.06},at);
+  tl.fromTo(k.sq,{sx:1.14,sy:.88},{sx:1,sy:1,duration:.55,ease:'elastic.out(1,.45)',immediateRender:false},at);}
+function hop(k,at,h=90){tl.to(k.mv,{y:`-=${h}`,duration:.26,ease:'power2.out'},at);tl.to(k.mv,{y:`+=${h}`,duration:.5,ease:'bounce.out'},at+.26);
+  tl.to(k.orbit,{a:`+=${Math.PI*2}`,duration:.75,ease:'power2.inOut'},at);
+  tl.fromTo(k.sq,{sx:.9,sy:1.12},{sx:1,sy:1,duration:.6,ease:'elastic.out(1,.4)',immediateRender:false},at);
+  k.trail.forEach((j,i)=>{tl.fromTo(j,{sx:0,sy:0},{sx:1.15,sy:1.15,duration:.22,ease:'back.out(3)',immediateRender:false},at+.12+i*.06);
+    tl.to(j,{sx:0,sy:0,duration:.3,ease:'power2.in'},at+.5+i*.06);});}
+/* teks per kata: masuk dari bawah, regang vertikal + blur berarah, keluar ke atas */
+function say(sel,at,st=.11){tl.fromTo($$(sel+' .w'),{opacity:0,y:80,scaleY:1.5,scaleX:.8,filter:'blur(14px)'},
+  {opacity:1,y:0,scaleY:1,scaleX:1,filter:'blur(0px)',duration:.5,ease:'back.out(2)',stagger:st,immediateRender:false},at);}
+function unsay(sel,at){tl.to($$(sel+' .w'),{opacity:0,y:-60,scaleY:1.4,filter:'blur(12px)',duration:.28,ease:'power2.in',stagger:.035},at);}
+
+/* =====================================================================
+   PERKAKAS LAUT — fitoplankton, mikroskop, fotosintesis, Bumi dari satelit
+   ===================================================================== */
+const RED='#E5484D',GREEN='#22C55E',BR={pink:'#F9A8C9',pink2:'#EC7FAE',line:'#D25A92',cereb:'#F48FB1',stem:'#E7A4BE'};
+const sayAt=(sel,times)=>$$(sel+' .w').forEach((w,i)=>tl.fromTo(w,{opacity:0,y:80,scaleY:1.5,scaleX:.8,filter:'blur(14px)'},
+  {opacity:1,y:0,scaleY:1,scaleX:1,filter:'blur(0px)',duration:.5,ease:'back.out(2)',immediateRender:false},times[i]));
+const pop=(j,at,s=1)=>tl.fromTo(j,{sx:0,sy:0},{sx:s,sy:s,duration:.5,ease:'back.out(2.6)',immediateRender:false},at);
+const hidden=el=>{const j=J(el);j.sx=j.sy=0;j.apply();return j;};
+function tag(p,x,y,text,col=B.navy,bg='#FFFFFF',size=40,dot){const P=G({transform:`translate(${x},${y})`},p),el=G({},P),j=hidden(el);
+  const w=text.length*size*.55+44+(dot?40:0);R(-w/2,-size*.9,w,size*1.5,bg,size*.5,el,{stroke:col,'stroke-width':5});if(dot)CI(-w/2+30,-size*.15,13,dot,el);
+  TX(dot?20:0,size*.18,text,size,col,el,{'font-weight':800});return j;}
+function slam(sel,at){const el=$(sel);gsap.set(el,{xPercent:-50,rotation:-12,opacity:0});
+  tl.fromTo(el,{opacity:0,scale:2.6},{opacity:1,scale:1,duration:.22,ease:'power4.in',immediateRender:false},at);tl.to(el,{scale:1.06,duration:.12,yoyo:true,repeat:1,ease:'sine.inOut'},at+.22);}
+function shake(sc,at,a=16){tl.to(sc.cam,{keyframes:{ox:[0,-a,a*.8,-a*.5,a*.3,0],oy:[0,a*.5,-a*.6,a*.4,-a*.2,0]},duration:.42,ease:'none'},at);}
+function mark(p,x,y,ok,r=46){const P=G({transform:`translate(${x},${y})`},p),el=G({},P),j=hidden(el);CI(0,0,r,ok?GREEN:RED,el,{stroke:B.white,'stroke-width':7});
+  if(ok)LN(`M ${-r*.45} 2 L ${-r*.12} ${r*.36} L ${r*.48} ${-r*.34}`,B.white,r*.24,el);else LN(`M ${-r*.38} ${-r*.38} L ${r*.38} ${r*.38} M ${r*.38} ${-r*.38} L ${-r*.38} ${r*.38}`,B.white,r*.24,el);return j;}
+const SEA='#0EA5E9',SEA2='#0369A1',LEAF='#22C55E',PHY='#84CC16',SPACE={top:'#070F24',bot:'#16224A'};
+const sparkles=(p,x,y,sc=1)=>[[-140,-90,22],[150,-60,18],[-110,110,16],[130,120,20]].map(([dx,dy,r],i)=>{const s=star4(x+dx*sc,y+dy*sc,r,i%2?B.orange:B.yellow,p);s.sx=s.sy=0;s.apply();return s;});
+const sparkle=(st,at)=>st.forEach((s,i)=>{tl.fromTo(s,{sx:0,sy:0},{sx:1.2,sy:1.2,duration:.3,ease:'back.out(3)',immediateRender:false},at+i*.08);tl.to(s,{sx:0,sy:0,duration:.3},at+1.4+i*.08);});
+const fadeIn=(el,at,d=.3,v=1)=>tl.fromTo(el,{opacity:0},{opacity:v,duration:d,immediateRender:false},at);
+function tree(p,x,y,s=1){const g=G({transform:`translate(${x},${y}) scale(${s})`},p);R(-20,-170,40,170,'#7C4A2D',10,g,{stroke:B.navy,'stroke-width':5});
+  [[0,-250,110],[-80,-190,80],[80,-190,80],[0,-170,90]].forEach(([cx,cy,r])=>CI(cx,cy,r,'#16A34A',g,{stroke:B.navy,'stroke-width':5}));[[-30,-270,30],[40,-220,24]].forEach(([cx,cy,r])=>CI(cx,cy,r,'#4ADE80',g,{opacity:.7}));return g;}
+/* gelembung O₂ yang naik dari (x,y) dalam pita lebar w */
+function o2Bubbles(sc,p,x,y,w,n,seed,h=520){const bs=[];for(let i=0;i<n;i++){const g=G({opacity:0},p);CI(0,0,30,'#FFFFFF',g,{stroke:'#38BDF8','stroke-width':5,opacity:.95});TX(0,11,'O₂',28,'#0369A1',g);bs.push({g,i,dx:(hash(seed+i)-.5)*w,o:hash(seed+i+7)});}
+  const on={v:0};loop(sc,t=>{bs.forEach(b=>{const q=(t*.32+b.o)%1;b.g.setAttribute('transform',`translate(${x+b.dx+14*Math.sin(t*2+b.i)},${y-q*h}) scale(${.7+.4*b.o})`);b.g.setAttribute('opacity',on.v*Math.sin(Math.PI*q));});});return on;}
+/* bentuk fitoplankton: 0 diatom bulat, 1 rantai, 2 sabit, 3 bintang */
+function phyto(p,kind,x,y,s=1){const g=G({},p),j=J(g,x,y);j.sx=j.sy=s;j.apply();
+  if(kind===0){CI(0,0,40,PHY,g,{stroke:'#365314','stroke-width':5});for(let i=0;i<8;i++){const a=i*Math.PI/4;LN(`M ${Math.cos(a)*12} ${Math.sin(a)*12} L ${Math.cos(a)*36} ${Math.sin(a)*36}`,'#4D7C0F',3,g);}CI(0,0,12,'#BEF264',g);}
+  else if(kind===1){[-48,-16,16,48].forEach(dx=>{EL(dx,0,17,22,'#A3E635',g,{stroke:'#365314','stroke-width':4});CI(dx,0,6,'#4D7C0F',g);});}
+  else if(kind===2){PA('M -46 10 Q 0 -56 46 10 Q 0 -22 -46 10 Z','#65A30D',g,{stroke:'#365314','stroke-width':5});}
+  else{for(let i=0;i<5;i++)EL(0,-24,9,24,'#A3E635',g,{stroke:'#365314','stroke-width':3,transform:`rotate(${i*72})`});CI(0,0,11,'#4D7C0F',g);}
+  return j;}
+function waves(p,y0,col,n,amp=14){for(let i=0;i<n;i++)LN(`M -400 ${y0+i*70} q 60 -${amp} 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0`,col,5,p,{opacity:.55});}
+
+/* =====================================================================
+   PANGGUNG 1 — pohon melepas O₂ (hook)
+   ===================================================================== */
+const P1=scene('pohon');{const p=P1.g;
+  lin('sky1',['#BAE6FD','#E0F2FE'],[0,1]);R(-400,-600,1880,3000,'url(#sky1)',0,p);
+  CI(900,360,80,'#FDE047',p,{stroke:'#F59E0B','stroke-width':6});
+  R(-400,1150,1880,900,'#86EFAC',0,p);R(-400,1150,1880,16,'#4ADE80',0,p);
+  tree(p,330,1160,1.5);
+  P1.bub=o2Bubbles(P1,p,330,850,260,8,3,480);
+  P1.kuan=kuan(p,780,920,1.1,{face:'senang',ph:.3,sc:P1});}
+
+/* =====================================================================
+   PANGGUNG 2 — darat vs laut: sekitar separuh dari laut
+   ===================================================================== */
+const P2=scene('separuh');{const p=P2.g;
+  lin('sky2',['#BAE6FD','#E0F2FE'],[0,1]);R(-400,-600,1880,3000,'url(#sky2)',0,p);
+  R(-400,1000,940,1000,'#86EFAC',0,p);tree(p,180,1010,.9);tree(p,370,1010,1.05);
+  lin('sea2',[SEA,SEA2],[0,1]);R(540,960,940,1100,'url(#sea2)',0,p);waves(p,1010,'#BAE6FD',5);
+  LN('M 540 520 L 540 1300',B.navy,6,p,{'stroke-dasharray':'16 12'});
+  P2.bL=o2Bubbles(P2,p,280,760,300,6,11,320);P2.bS=o2Bubbles(P2,p,810,960,360,8,31,420);
+  P2.tL=tag(p,270,560,'darat',B.navy,'#FFFFFF',44);P2.tS=tag(p,810,560,'laut: ±separuh',B.navy,'#FFE7A3',44);
+  P2.hl=R(560,500,500,780,'none',30,p,{stroke:B.yellow,'stroke-width':10,opacity:0});
+  P2.kuan=kuan(p,540,380,.75,{face:'guru',ph:1.1,sc:P2});}
+
+/* =====================================================================
+   PANGGUNG 3 — mikroskop: fitoplankton melayang
+   ===================================================================== */
+const MX=540,MY=900,MR=370;
+const P3=scene('mikroskop');{const p=P3.g;
+  lin('sea3',[SEA,SEA2],[0,1]);R(-400,-600,1880,3000,'url(#sea3)',0,p);waves(p,300,'#7DD3FC',4);
+  const cp=N('clipPath',{id:'mic'},defs);N('circle',{cx:MX,cy:MY,r:MR},cp);
+  const lens=G({},p);P3.lens=J(lens,MX,MY);P3.lens.sx=P3.lens.sy=0;P3.lens.apply();
+  const L=G({transform:`translate(${-MX},${-MY})`},lens);const C=G({'clip-path':'url(#mic)'},L);
+  R(MX-MR,MY-MR,MR*2,MR*2,'#CCFBF1',0,C);for(let i=0;i<14;i++)CI(MX-MR+hash(i+70)*MR*2,MY-MR+hash(i+90)*MR*2,4+hash(i)*5,'#99F6E4',C);
+  P3.ph=[[0,420,760],[1,640,700],[2,480,960],[3,700,1000],[0,620,1130],[1,380,1110],[2,760,860],[3,420,880]].map(([k,x,y],i)=>({j:phyto(C,k,x,y,1),x,y,i}));
+  CI(MX,MY,MR,'none',L,{stroke:B.navy,'stroke-width':28});CI(MX,MY,MR-12,'none',L,{stroke:'#FFFFFF','stroke-width':6,opacity:.8});
+  P3.tMic=tag(p,540,470,'mikroskopis',B.navy,'#FFFFFF',44);
+  P3.kuan=kuan(p,940,330,.75,{face:'berpikir',ph:1.8,sc:P3});
+  loop(P3,t=>{P3.ph.forEach(o=>{o.j.x=18*Math.sin(t*.8+o.i*1.3);o.j.y=14*Math.cos(t*.7+o.i);o.j.r=10*Math.sin(t*.5+o.i);});});}
+
+/* =====================================================================
+   PANGGUNG 4 — bukan tumbuhan · fotosintesis
+   ===================================================================== */
+const P4=scene('foto');{const p=P4.g;
+  lin('sea4',['#E0F2FE','#BAE6FD'],[0,1]);R(-400,-600,1880,3000,'url(#sea4)',0,p);
+  /* tumbuhan ✗ */
+  const pl=G({},p);P4.plant=J(pl,260,700);P4.plant.sx=P4.plant.sy=0;P4.plant.apply();
+  R(-60,40,120,90,'#C2410C',12,pl,{stroke:B.navy,'stroke-width':5});LN('M 0 40 L 0 -60','#15803D',8,pl);EL(-40,-40,40,20,LEAF,pl,{stroke:B.navy,'stroke-width':4,transform:'rotate(-30 -40 -40)'});EL(40,-20,40,20,LEAF,pl,{stroke:B.navy,'stroke-width':4,transform:'rotate(30 40 -20)'});
+  P4.no=mark(p,330,620,false,44);P4.tNo=tag(p,260,900,'bukan tumbuhan',RED,'#FFFFFF',42);
+  /* fitoplankton besar + fotosintesis */
+  const bp=G({},p);P4.big=phyto(bp,0,720,960,0);
+  CI(940,470,70,'#FDE047',p,{stroke:'#F59E0B','stroke-width':6});
+  P4.rays=[0,1,2].map(i=>LN(`M ${880-i*30} ${530+i*20} L ${790-i*24} ${860+i*14}`,'#FACC15',8,p,{opacity:0,'stroke-dasharray':'18 12'}));
+  P4.co2=[0,1,2].map(i=>{const g=G({opacity:0},p),j=J(g,380,1000+i*70);CI(0,0,34,'#E2E8F0',g,{stroke:'#64748B','stroke-width':5});TX(0,11,'CO₂',26,'#334155',g);return {g,j,i};});
+  P4.o2=[0,1,2].map(i=>{const g=G({opacity:0},p),j=J(g,700+i*40,780);CI(0,0,32,'#FFFFFF',g,{stroke:'#38BDF8','stroke-width':5});TX(0,11,'O₂',28,'#0369A1',g);return {g,j,i};});
+  P4.tPh=tag(p,720,1180,'fotosintesis',B.navy,'#D9F99D',44);
+  P4.kuan=kuan(p,200,1150,.8,{face:'guru',ph:2.4,sc:P4});}
+
+/* =====================================================================
+   PANGGUNG 5 — dari satu fitoplankton ke Bumi dari satelit
+   ===================================================================== */
+const P5=scene('satelit');{const p=P5.g;
+  lin('sp5',[SPACE.top,SPACE.bot],[0,1]);R(-400,-600,1880,3000,'url(#sp5)',0,p);
+  P5.stars=[];for(let i=0;i<50;i++)P5.stars.push({c:CI(-100+hash(i+5)*1280,-200+hash(i+55)*1800,1.5+hash(i+9)*2.5,'#FFFFFF',p),i});
+  CI(540,900,340,SEA,p,{stroke:B.navy,'stroke-width':8});
+  [[-120,-140,150,90],[140,60,120,150],[-160,170,90,60]].forEach(([dx,dy,rx,ry])=>EL(540+dx,900+dy,rx,ry,'#4ADE80',p,{stroke:'#166534','stroke-width':5}));
+  P5.bloom=G({opacity:0},p);[[220,-200,80,36,-20],[-240,30,70,34,25],[150,280,70,30,10]].forEach(([dx,dy,rx,ry,r])=>{EL(540+dx,900+dy,rx,ry,'#2DD4BF',P5.bloom,{opacity:.75,transform:`rotate(${r} ${540+dx} ${900+dy})`});
+    LN(`M ${540+dx-rx*.7} ${900+dy} q ${rx*.35} ${-ry*.8} ${rx*.7} 0 t ${rx*.7} 0`,'#A7F3D0',4,P5.bloom,{transform:`rotate(${r} ${540+dx} ${900+dy})`});});
+  CI(540,900,340,'none',p,{stroke:'#BAE6FD','stroke-width':18,opacity:.35});
+  P5.one=phyto(p,0,600,1150,.12);
+  const st=G({},p);P5.sat=J(st,880,470);P5.sat.sx=P5.sat.sy=0;P5.sat.apply();R(-26,-20,52,40,'#CBD5E1',6,st,{stroke:B.navy,'stroke-width':4});R(-110,-14,70,28,'#3B82F6',4,st,{stroke:B.navy,'stroke-width':4});R(40,-14,70,28,'#3B82F6',4,st,{stroke:B.navy,'stroke-width':4});
+  P5.beam=PA('M 860 500 L 700 760 L 820 790 Z','#FDE68A',p,{opacity:0});
+  {const P=G({transform:'translate(600,1161)'},p),el=G({},P);P5.tSmall=hidden(el);R(-44,-6,88,10,'#FFFFFF',5,el,{stroke:B.navy,'stroke-width':.8});TX(0,1.6,'terlalu kecil untuk mata',5.6,B.navy,el,{'font-weight':800});}
+  P5.tSat=tag(p,540,500,'terlihat dari satelit',B.navy,'#A7F3D0',44);
+  P5.kuan=kuan(p,180,420,.8,{face:'kaget',ph:3.0,sc:P5});
+  loop(P5,t=>{P5.stars.forEach(s=>s.c.setAttribute('opacity',.3+.5*(.5+.5*Math.sin(t*1.5+s.i))));});}
+
+/* =====================================================================
+   PANGGUNG 6 — hutan & laut perlu dijaga
+   ===================================================================== */
+const P6=scene('jaga');{const p=P6.g;
+  lin('sky6',['#BAE6FD','#E0F2FE'],[0,1]);R(-400,-600,1880,3000,'url(#sky6)',0,p);
+  R(-400,1000,940,1000,'#86EFAC',0,p);lin('sea6',[SEA,SEA2],[0,1]);R(540,960,940,1100,'url(#sea6)',0,p);waves(p,1010,'#BAE6FD',5);
+  const fg=G({},p);P6.forest=J(fg,0,0);P6.forest.sx=P6.forest.sy=1;[[120,1010,.7],[260,1010,.9],[420,1010,.75]].forEach(([x,y,s])=>tree(fg,x,y,s));
+  P6.phs=[[700,1100],[860,1150],[960,1060]].map(([x,y],i)=>phyto(p,i,x,y,0));
+  const hh=G({transform:'translate(540,640)'},p),he=G({},hh);P6.heart=hidden(he);PA('M 0 70 C -110 -10 -90 -110 -36 -110 C -10 -110 0 -88 0 -80 C 0 -88 10 -110 36 -110 C 90 -110 110 -10 0 70 Z','#F43F5E',he,{stroke:B.navy,'stroke-width':8});
+  P6.t=tag(p,540,830,'hutan & laut perlu dijaga',B.navy,'#FFFFFF',44);
+  P6.kuan=kuan(p,540,380,.8,{face:'bangga',ph:3.4,sc:P6});}
+
+/* =====================================================================
+   PANGGUNG 7 — penutup: share
+   ===================================================================== */
+const P7a=scene('penutup');{const p=P7a.g;
+  lin('bg7a',['#E0F2FE','#F5FBFF','#FFEDE3'],[0,.55,1]);R(-400,-500,1880,2900,'url(#bg7a)',0,p);
+  P7a.blobs=[[120,380,230,'#BAE6FD'],[980,620,180,'#FFE7A3'],[860,1660,260,'#FFD3C4'],[140,1500,160,'#BAE6FD']].map(([x,y,r,c],i)=>{const g=G({},p),j=J(g,x,y);CI(0,0,r,c,g,{opacity:.7});return {j,i};});
+  const sb=G({transform:'translate(540,1110)'},p),se=G({},sb);P7a.share=hidden(se);R(-200,-62,400,124,B.orange,62,se,{stroke:B.navy,'stroke-width':7});
+  PA('M -150 18 L -150 -10 Q -150 -30 -120 -30 L -96 -30 L -96 -48 L -60 -14 L -96 20 L -96 2 L -120 2 Q -130 2 -130 18 Z',B.white,se,{stroke:B.navy,'stroke-width':4});
+  TX(30,22,'Share',66,B.white,se,{stroke:B.navy,'stroke-width':9,'paint-order':'stroke'});
+  const bb=G({transform:'translate(600,1255)'},p),bbe=G({},bb);P7a.bub=hidden(bbe);R(-280,-50,560,100,B.white,32,bbe,{stroke:B.navy,'stroke-width':5});TX(-30,16,'teman yang suka laut',40,B.navy,bbe);
+  LN('M 200 4 q 14 -14 28 0 t 28 0',SEA,6,bbe);
+  P7a.kuan=kuan(p,540,720,1.7,{face:'senang',ph:3.6,sc:P7a});
+  loop(P7a,t=>{P7a.blobs.forEach(b=>{b.j.x=30*Math.sin(t*.5+b.i*1.7);b.j.y=26*Math.cos(t*.4+b.i);});});}
+
+/* =====================================================================
+   PANGGUNG 8 — kartu logo (sama dengan seri)
+   ===================================================================== */
+const P7=scene('logo');{const p=P7.g;
+  lin('bg7',['#E0F2FE','#F5FBFF','#FFEDE3'],[0,.55,1]);R(-400,-500,1880,2900,'url(#bg7)',0,p);
+  P7.blobs=[[120,380,230,'#BAE6FD'],[980,620,180,'#FFE7A3'],[860,1660,260,'#FFD3C4'],[140,1500,160,'#BAE6FD'],[560,1960,240,'#FFE7A3']].map(([x,y,r,c],i)=>{const g=G({},p),j=J(g,x,y);CI(0,0,r,c,g,{opacity:.7});return {j,i};});
+  P7.letters=[...'kuantika'].map((ch,i)=>{const g=G({},p),j=J(g,0,1210);j.sx=j.sy=0;j.apply();const tx=TX(0,0,ch,176,B.navy,g);return {g,j,tx};});
+  P7.kuan=kuan(p,540,830,2.0,{face:'senang',ph:4.2,sc:P7});
+  loop(P7,t=>{P7.blobs.forEach(b=>{b.j.x=30*Math.sin(t*.5+b.i*1.7);b.j.y=26*Math.cos(t*.4+b.i);});});}
+function layoutWord(){let tot=0;const ws=P7.letters.map(l=>{const w=l.tx.getComputedTextLength();tot+=w;return w;});let x=540-tot/2;
+  P7.letters.forEach((l,i)=>{l.j.tx=x+ws[i]/2;x+=ws[i];l.j.apply();});}
+
+/* =====================================================================
+   KOREOGRAFI — timing baca (tanpa suara); dikunci ke VO setelah berkas ElevenLabs masuk
+   ===================================================================== */
+/* P1 · 0–5,6 · pohon O₂ · ternyata bukan · salam */
+tl.set(P1.g,{display:'block'},0);camSet(P1,0,540,960,1.12);
+tl.fromTo(P1.bub,{v:0},{v:1,duration:.5,immediateRender:false},.2);
+sayAt('#tHook',[.2,.8,1.2,1.6]);
+face(P1.kuan,'kaget',3.2);unsay('#tHook',3.6);                                                      // ternyata bukan!
+face(P1.kuan,'senang',4.4);hop(P1.kuan,5.0,50);                                                     // halo, Kuan di sini
+/* P2 · 5,6–11,6 · separuh dari laut */
+slide(5.5,P1,P2,'x');camSet(P2,5.4,540,960,1.12);
+tl.fromTo(P2.bL,{v:0},{v:1,duration:.4,immediateRender:false},6.0);pop(P2.tL,6.2);
+tl.fromTo(P2.bS,{v:0},{v:1,duration:.4,immediateRender:false},7.5);
+pop(P2.tS,9.0);tl.fromTo(P2.hl,{opacity:0},{keyframes:{opacity:[0,1,.4,1]},duration:.8,immediateRender:false},10.6);   // sekitar separuh · dari laut
+/* P3 · 11,6–18,0 · fitoplankton */
+cut(11.6,P2,P3);camSet(P3,11.6,540,960,1.12);
+tl.to(P3.lens,{sx:1,sy:1,duration:.6,ease:'back.out(1.6)'},11.8);                                  // penghasil utamanya
+sayAt('#tTerm',[13.0]);                                                                              // fitoplankton
+pop(P3.tMic,14.8);                                                                                   // makhluk mikroskopis
+unsay('#tTerm',17.6);
+/* P4 · 18,0–25,8 · bukan tumbuhan · fotosintesis */
+cut(18.0,P3,P4);camSet(P4,18.0,540,960,1.12);
+pop(P4.plant,18.4);pop(P4.no,18.9);pop(P4.tNo,19.2);                                                // fitoplankton bukan tumbuhan
+tl.to(P4.big,{sx:2.6,sy:2.6,duration:.5,ease:'back.out(2)'},20.0);pop(P4.tPh,20.6);                  // tapi bisa berfotosintesis
+P4.rays.forEach((r,i)=>fadeIn(r,21.8+i*.1));                                                         // menyerap cahaya matahari
+P4.co2.forEach(c=>{fadeIn(c.g,23.0+c.i*.15);tl.to(c.j,{tx:600,ty:960+(c.i-1)*30,duration:.8,ease:'power2.in'},23.3+c.i*.15);tl.to(c.g,{opacity:0,duration:.2},24.0+c.i*.15);});   // dan karbon dioksida
+P4.o2.forEach(c=>{fadeIn(c.g,24.4+c.i*.15);tl.fromTo(c.j,{ty:880},{ty:620-c.i*30,duration:1.0,ease:'power2.out',immediateRender:false},24.4+c.i*.15);});face(P4.kuan,'eureka',24.6);   // lalu melepaskan oksigen
+/* P5 · 25,8–33,4 · terlihat dari satelit */
+cut(25.8,P4,P5);camSet(P5,25.8,600,1150,9);
+pop(P5.tSmall,26.4);                                                                                 // terlalu kecil untuk dilihat mata
+tl.to(P5.tSmall,{sx:0,sy:0,duration:.2},28.6);cam(P5,28.8,540,900,1.12,1.8,'power2.inOut');          // tapi kalau jumlahnya miliaran
+fadeIn(P5.bloom,30.2,.6);                                                                            // laut tampak hijau
+pop(P5.sat,31.6);tl.fromTo(P5.beam,{opacity:0},{opacity:.5,duration:.3,immediateRender:false},31.9);pop(P5.tSat,32.2);face(P5.kuan,'eureka',32.4);hop(P5.kuan,32.6,40);   // dari satelit
+/* P6 · 33,4–37,4 · dijaga */
+cut(33.4,P5,P6);camSet(P6,33.4,540,960,1.12);
+P6.phs.forEach((j,i)=>pop(j,35.4+i*.1,.9));pop(P6.heart,36.2);pop(P6.t,36.4);hop(P6.kuan,36.4,40);   // hutan tetap penting · laut juga perlu dijaga
+/* P7 · 37,4–41,8 · penutup */
+cut(37.4,P6,P7a);camSet(P7a,37.4,540,960,1.12);
+sayAt('#tEnd',[37.6,37.95,38.15,38.3]);hop(P7a.kuan,38.6,70);unsay('#tEnd',39.0);                 // paham sampai ke inti
+pop(P7a.share,39.3);tl.to(P7a.share,{sx:1.07,sy:1.07,duration:.25,yoyo:true,repeat:5,ease:'sine.inOut'},39.8);pop(P7a.bub,40.6);   // share ke teman yang suka laut
+/* P8 · 41,8–43,6 · logo */
+cut(41.8,P7a,P7);camSet(P7,41.8,540,980,1.12);
+P7.letters.forEach((l,i)=>tl.fromTo(l.j,{sx:0,sy:0,y:40},{sx:1,sy:1,y:0,duration:.45,ease:'back.out(2.4)',immediateRender:false},41.95+i*.05));
+hop(P7.kuan,42.1,60);
+tl.to({},{duration:.01},DUR-.01);
+
+/* ---------- kontrol: autoplay + loop tanpa player; ?debug=1 panel; ?clean=1 export ---------- */
+function applyAll(){const t=tl.time();LOOPS.forEach(f=>f(t));APPLY.forEach(f=>f());JS.forEach(j=>j.apply());}
+tl.eventCallback('onUpdate',applyAll);
+const q=new URLSearchParams(location.search),vo=$('#vo'),hasVO=!!vo.getAttribute('src');let audioOn=false;
+function start(){tl.play(0);if(hasVO){vo.currentTime=0;vo.play().then(()=>audioOn=true).catch(()=>{});}}
+tl.eventCallback('onComplete',()=>{if(!q.has('clean'))start();});
+gsap.ticker.add(()=>{if(!audioOn||tl.paused())return;if(Math.abs(vo.currentTime-tl.time())>.12)vo.currentTime=tl.time();});
+window.OPENER={W,H,DURATION:DUR,tl,ready:false,seek(t){tl.pause(t,false);applyAll();},play:start};
+window.OPENER.seekFrame=t=>{window.OPENER.seek(t);return Promise.resolve();};
+addEventListener('keydown',e=>{if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}});
+if(q.has('debug')){const dbg=$('#dbg');dbg.style.display='flex';const sc=$('#dScrub'),ck=$('#dClock');let drag=false;
+  gsap.ticker.add(()=>{if(!drag)sc.value=String(tl.time()/DUR*1000);ck.textContent=tl.time().toFixed(2)+'s';$('#dPlay').textContent=tl.paused()?'Play':'Pause';});
+  sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();});addEventListener('pointerup',()=>drag=false);
+  sc.addEventListener('input',()=>{tl.pause();tl.time(sc.value/1000*DUR);applyAll();});$('#dPlay').onclick=()=>tl.paused()?tl.play():tl.pause();}
+document.fonts.ready.then(()=>{layoutWord();tl.render(0,false,true);applyAll();window.OPENER.ready=true;if(q.has('clean'))return;if(!hasVO){start();return;}
+  vo.play().then(()=>{audioOn=true;vo.currentTime=0;tl.play(0);}).catch(()=>{const go=()=>{removeEventListener('pointerdown',go);removeEventListener('keydown',go);start();};addEventListener('pointerdown',go);addEventListener('keydown',go);});});
+</script>
+</body>
+</html>
