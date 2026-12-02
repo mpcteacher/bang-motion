@@ -1,6 +1,9 @@
 """Buat data subtitle (per potongan kalimat + waktu tiap kata) dari VO final.
 
-Pemakaian: python3 -I mksubs.py <vo.m4a> <teks-vo.txt> <keluaran.js> <model_dir>
+Pemakaian: python3 -I mksubs.py <vo.m4a> <teks-vo.txt> <keluaran.js> <model_dir> [words.json INS]
+- words.json + INS (opsional): transkripsi audio ASLI ElevenLabs (tools/tr.py) dan daftar jeda
+                 yang disisipkan, mis. "10.95:3,15.45:3" — dipakai bila transkripsi audio final
+                 melewatkan kata; waktu kata digeser sesuai jeda.
 - teks-vo.txt  : teks yang BENAR-BENAR diucapkan VO (ejaan benar); satu baris = satu
                  kalimat/potongan; baris boleh dipotong lagi otomatis bila terlalu panjang.
 - Waktu kata   : dari faster-whisper (word timestamps) pada audio final, diselaraskan ke
@@ -26,12 +29,20 @@ st = [float(x) for x in re.findall(r'silence_start: ([0-9.]+)', sd)]
 en = [float(x) for x in re.findall(r'silence_end: ([0-9.]+)', sd)]
 sil = list(zip(st, en + [dur] * (len(st) - len(en))))
 
-from faster_whisper import WhisperModel
-m = WhisperModel(model_dir, device='cpu', compute_type='int8')
-segs, _ = m.transcribe(a, language='id', word_timestamps=True)
-ww = [(x.word.strip(), x.start, x.end) for s in segs for x in s.words]
+if len(sys.argv) > 6:
+    ins = [tuple(map(float, x.split(':'))) for x in sys.argv[6].split(',') if x]
+    # kata yang ujungnya melewati titik sisipan = kata SESUDAH jeda (whisper memulainya terlalu awal)
+    sh = lambda t, e: sum(d for ti, d in ins if t >= ti or e > ti + .05)
+    ww = [(w['w'].strip(), w['s'] + sh(w['s'], w['e']), w['e'] + sh(w['s'], w['e'])) for seg in json.load(open(sys.argv[5])) for w in seg['words']]
+else:
+    from faster_whisper import WhisperModel
+    m = WhisperModel(model_dir, device='cpu', compute_type='int8')
+    segs, _ = m.transcribe(a, language='id', word_timestamps=True)
+    ww = [(x.word.strip(), x.start, x.end) for s in segs for x in s.words]
 
 def norm(s):
+    if s.strip() in ('+', '=', '×', '÷'):
+        return {'+': 'tambah', '=': 'sama', '×': 'kali', '÷': 'bagi'}[s.strip()]
     s = s.lower().replace('-', '')
     s = re.sub(r'[^0-9a-z₀-₉]', '', s)
     return {'coklat': 'cokelat', 'berreaksi': 'bereaksi', 'z': 'zat'}.get(s, s)
@@ -42,7 +53,7 @@ for line in open(txt, encoding='utf-8').read().split('\n'):
     line = line.strip()
     if not line:
         continue
-    sents = re.findall(r'[^.!?]+[.!?]*', line)
+    sents = re.split(r'(?<=[.!?])\s+', line)   # titik di dalam angka (5.712) tidak memecah
     for s in sents:
         s = s.strip()
         if not s:

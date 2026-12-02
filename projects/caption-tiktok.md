@@ -171,6 +171,18 @@ Besok potong apel, olesi separuh dengan lemon, bandingkan! Komentar hasilnya ya 
 Catatan: video pertama dengan mapel Kimia. Balasan untuk pertanyaan "apelnya busuk?":
 `Bukan busuk kok! Cokelatnya karena reaksi oksidasi, apelnya tetap aman dimakan 🍎`
 
+## Hari 14 — Kuis rekap Minggu 2
+
+```
+Kuis Minggu 2! 3 soal, bisa jawab semua? 🧠
+Rekap minggu ini: cek habis dibagi 3, Bulan yang menjauh, dan tisu yang tetap kering. Jawab dulu sebelum kartunya dibalik ya! ⏱️
+Tulis skormu di komentar! Follow supaya tidak ketinggalan kuis minggu depan 👇
+#Kuantika #BelajarBarengKuan #TantanganKuan #Matematika #Fisika
+```
+
+Catatan: seperti Hari 7, kuis rekap mencakup dua mapel, jadi slot Mapel + Topik diisi
+`#Matematika #Fisika`. Balas komentar skor 3 dengan "Mantap, kamu nonton Kuan sampai ke inti! 🏆"
+
 ---
 
 ## Catatan

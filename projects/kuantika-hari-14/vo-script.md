@@ -1,11 +1,17 @@
 # Naskah VO — Kuantika Hari 14: Kuis Rekap Minggu 2
 
-Pilar: Tantangan Kuan (kuis rekap) · Jenjang: semua (Fase B–D) · Durasi video: ±48 detik (9:16)
+Pilar: Tantangan Kuan (kuis rekap) · Jenjang: semua (Fase B–D) · Durasi video: 53,8 detik (9:16), mengikuti VO
 Sumber: Kalender Konten Kuantika versi revisi 13 November 2026.
 
-Status: **video sudah jadi tanpa suara** (timing baca), dengan ruang untuk subtitle VO.
-Generate VO di ElevenLabs (suara "Andra"), kirim berkasnya, lalu video disinkronkan
-per frasa dan subtitle VO ditambahkan.
+Status: **VO ElevenLabs (suara "Andra") sudah masuk** sebagai `vo.m4a` dan video
+dikunci per frasa. Audio = berkas ElevenLabs asli (42,5 dtk) + **hening 3,0 dtk setelah
+tiap soal** (timer di layar berjalan di sini) + 0,3 dtk sebelum "Paham sampai ke inti",
+dinormalkan ke −16 LUFS, plus ekor ±2 dtk untuk logo. Kata-katanya tidak diubah.
+(Catatan: VO membaca "Kuis Minggu **kedua**"; naskah "Minggu dua". Maknanya sama.)
+
+Subtitle VO: per potongan kalimat, kata yang diucapkan menyala kuning (sumber teks
+`vo-teks.txt`; perkakas `projects/_perkakas/subtitle/`). Subtitle hilang saat timer
+3 detik berjalan, jadi penonton fokus menjawab.
 
 **Jeda 3 detik untuk menjawab TIDAK perlu dibuat di ElevenLabs.** Setelah tiap soal,
 hening 3 detik akan saya sisipkan sendiri (timer di layar berjalan di situ).
@@ -37,18 +43,18 @@ Paham sampai ke inti! Tulis skormu di komentar! Follow supaya tidak ketinggalan 
 | 2. Berapa jauh Bulan menjauh tiap tahun? | 3,8 mm | **3,8 cm** | 3,8 m | **B** | Hari 8 |
 | 3. Kenapa tisu di gelas tidak basah? | Tisunya tahan air | Airnya terlalu dingin | **Gelasnya berisi udara** | **C** | Hari 11 |
 
-## Peta panggung (timing sementara, akan dikunci ke VO)
+## Peta panggung (detik = detik VO di vo.m4a)
 
 | Detik | Panggung | Ekspresi Kuan | Kalimat VO | Visual |
 |---|---|---|---|---|
-| 0–2,9 | 1. Studio kuis | Kuan Guru | Kuis Minggu dua! Tiga soal. Siap? | papan "Kuis Rekap Minggu 2" · teks hook |
-| 2,9–5,8 | 1. Studio kuis | Kuan Guru | Halo, Kuan di sini! Siapkan jarimu. | timer muncul |
-| 5,8–13,4 | 1. Studio kuis | Berpikir | Soal satu: apakah 5.712 habis dibagi tiga? | soal + A/B/C + ikon ÷3 · timer 3-2-1 di hening |
-| 13,6–20,2 | 1. Studio kuis | Berpikir | Soal dua: berapa jauh Bulan…? | soal + A/B/C + ikon Bumi-Bulan · timer |
-| 20,3–26,5 | 1. Studio kuis | Berpikir | Soal tiga: kenapa tisu…? | soal + A/B/C + ikon gelas · timer |
-| 26,5–39,5 | 2. Kartu jawaban | Berpikir → Bangga | Waktu habis! Jawabannya: … | kartu dibalik: A "Ya · 5+7+1+2 = 15" · B "3,8 cm per tahun" · C "Gelasnya berisi udara" (+ ikon hari asal) |
-| 39,5–46,2 | 3. Skor | Bangga | Paham sampai ke inti! Tulis skormu… Follow… | skor 0·1·2·3 + mahkota · tombol "+ Follow" |
-| 46,2–48,0 | 4. Logo | Senang | — | kuantika |
+| 0–3,3 | 1. Studio kuis | Kuan Guru | Kuis Minggu kedua! Tiga soal. Siap? | papan "Kuis Rekap Minggu 2" · teks hook |
+| 3,4–6,3 | 1. Studio kuis | Kuan Guru | Halo, Kuan di sini! Siapkan jarimu. | timer muncul (5,0) |
+| 6,4–14,1 | 1. Studio kuis | Berpikir | Soal satu: apakah 5.712 habis dibagi tiga? | soal + A/B/C (6,4) · timer 3-2-1 di hening (10,95–13,95) |
+| 14,3–21,6 | 1. Studio kuis | Berpikir | Soal dua: berapa jauh Bulan menjauhi Bumi setiap tahun? | soal + A/B/C (14,29) · timer (18,45–21,45) |
+| 21,8–28,5 | 1. Studio kuis | Berpikir | Soal tiga: kenapa tisu di dalam gelas tidak basah? | soal + A/B/C (21,77) · timer (25,3–28,3) |
+| 28,5–46,0 | 2. Kartu jawaban | Berpikir → Bangga | Waktu habis! Jawabannya: satu, A… dua, B… tiga, C… | kartu A (31,88) · B (39,38) · C (43,55) |
+| 46,0–52,0 | 3. Skor | Bangga | Paham sampai ke inti! Tulis skormu di komentar! Follow… | teks penutup (46,31) · skor 0–3 (47,6) + mahkota · "+ Follow" (49,09) |
+| 52,0–53,8 | 4. Logo | Senang | — | kuantika |
 
 ## Catatan akurasi (untuk Anda / balasan komentar)
 
