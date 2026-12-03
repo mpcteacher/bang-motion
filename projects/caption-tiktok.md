@@ -267,6 +267,18 @@ Tulis skormu! Kuan pin komentar skor 3 tercepat 📌👇
 Catatan: sesuai CTA, pin komentar pertama yang menulis skor 3 dengan jawaban benar
 (1-B, 2-A, 3-C). Balas: "📌 Skor 3 tercepat! Kamu nonton Kuan sampai ke inti!"
 
+## Hari 22 — Sendok ini patah… atau tidak?
+
+```
+Sendok ini patah… atau tidak? 🥄
+Ini pembiasan cahaya! Cahaya melambat di air (±225.000 km/s) dan berbelok saat keluar ke udara, tapi mata kita mengira cahaya datang lurus. Karena itu juga kolam tampak lebih dangkal dari aslinya, hati-hati ya! 🏊
+Coba sekarang dengan gelas dan sendok di rumahmu! Follow Kuan biar nggak ketinggalan "kenapa" berikutnya 👇
+#Kuantika #BelajarBarengKuan #TahukahKamu #Fisika #FaktaSains
+```
+
+Catatan: video ini membuka Minggu 4 (Gaya, Gravitasi, dan Partikel). Balasan untuk
+pertanyaan "berapa dangkal?": kolam 2 m tampak sekitar 1,5 m bila dilihat tegak dari atas.
+
 ---
 
 ## Catatan

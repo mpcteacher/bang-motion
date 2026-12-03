@@ -1,11 +1,16 @@
 # Naskah VO — Kuantika Hari 22: "Sendok ini patah… atau tidak?"
 
-Pilar: Tahukah Kamu? · Jenjang: SD 5–SMP (Fase C–D) · Durasi video: ±54 detik (9:16)
+Pilar: Tahukah Kamu? · Jenjang: SD 5–SMP (Fase C–D) · Durasi video: 54,1 detik (9:16), mengikuti VO
 Sumber: Kalender Konten Kuantika versi revisi 13 November 2026 (CTA: tanpa janji seri Trik Cahaya).
 
-Status: **video sudah jadi tanpa suara** (timing baca), dengan ruang untuk subtitle VO.
-Generate VO di ElevenLabs (suara "Andra"), kirim berkasnya, lalu video disinkronkan
-per frasa dan subtitle VO ditambahkan.
+Status: **VO ElevenLabs (suara "Andra") sudah masuk** sebagai `vo.m4a` dan video
+dikunci per frasa. Audio = berkas ElevenLabs asli (51,7 dtk, jeda sudah alami) + jeda
+0,2 dtk sebelum "Cahaya dari sendok", "Pembiasan juga", dan "Paham", dinormalkan ke
+−16 LUFS, plus ekor ±1,8 dtk untuk logo. Kata-katanya tidak diubah. (Catatan: VO membaca
+"**Wah**, ternyata utuh!"; subtitle mengikuti VO.)
+
+Subtitle VO: per potongan kalimat, kata yang diucapkan menyala kuning (sumber teks
+`vo-teks.txt`).
 
 ## Teks untuk ElevenLabs (salin apa adanya)
 
@@ -25,17 +30,17 @@ Pembiasan juga membuat kolam tampak lebih dangkal dari aslinya. Jadi, hati-hati 
 Paham sampai ke inti! Coba sekarang dengan gelas dan sendok di rumahmu! Follow Kuan biar nggak ketinggalan "kenapa" berikutnya.
 ```
 
-## Peta panggung (timing sementara, akan dikunci ke VO)
+## Peta panggung (detik = detik VO di vo.m4a)
 
 | Detik | Panggung | Ekspresi Kuan | Kalimat VO | Visual |
 |---|---|---|---|---|
-| 0–8,6 | 1. Dapur | Kaget → Senang | Sendok ini patah? Coba angkat… ternyata utuh! · Halo… pembiasan cahaya. | sendok tampak patah di gelas · teks hook · sendok diangkat, utuh ✓ · istilah ***Pembiasan*** |
-| 8,6–17,6 | 2. Kecepatan | Kuan Guru | Di udara, cahaya melaju… Di air, lebih lambat… | titik cahaya di lintasan udara (*±300.000 km/s*) vs air (*±225.000 km/s*, *lebih lambat*) |
-| 17,6–28,6 | 3. Mobil mainan | Berpikir → Eureka | Saat kecepatannya berubah… mobilnya berbelok. | lantai (*cepat*) & karpet (*lambat*) · mobil masuk miring · roda pertama disorot · jejak berbelok |
-| 28,6–37,2 | 4. Sinar ke mata | Kuan Guru | Cahaya dari sendok… sendok tampak patah. | sinar dari ujung sendok berbelok di permukaan ke mata · garis lurus semu · *mata mengira cahaya lurus* · sendok *asli* vs *terlihat* |
-| 37,2–44,0 | 5. Kolam | Kuan Guru | Pembiasan juga membuat kolam… hati-hati sebelum masuk ke air! | dasar asli vs dasar yang *terlihat* (lebih dangkal) · teks ***Kolam lebih dalam dari kelihatannya.*** |
-| 44,0–52,4 | 6. Penutup | Senang | Paham sampai ke inti! Coba sekarang… Follow Kuan… | teks penutup · gelas & sendok *coba di rumah* · tombol **+ Follow** |
-| 52,4–54,2 | Logo | Senang | — | kuantika |
+| 0–8,55 | 1. Dapur | Kaget → Senang | Sendok ini patah? Coba angkat… Wah, ternyata utuh! · Halo… pembiasan cahaya. | teks hook · sendok diangkat (1,8) · ✓ utuh (3,4) · ***Pembiasan*** (7,14) |
+| 8,55–18,1 | 2. Kecepatan | Kuan Guru | Di udara… Di air, lebih lambat… | titik udara (8,9) · *±300.000 km/s* (10,86) · titik air (13,4) · *lebih lambat* (13,8) · *±225.000 km/s* (15,38) |
+| 18,1–29,75 | 3. Mobil mainan | Berpikir → Eureka | Saat kecepatannya berubah… mobilnya berbelok. | lantai/karpet (18,4) · mobil melaju (22,0) · roda pertama disorot (25,92) · berbelok (28,18) |
+| 29,75–38,5 | 4. Sinar ke mata | Kuan Guru | Cahaya dari sendok… sendok tampak patah. | sinar di air (30,62) · berbelok ke mata (31,6) · garis lurus semu (34,82) · *mata mengira cahaya lurus* · sendok *terlihat* vs *asli* (37,04) |
+| 38,5–44,95 | 5. Kolam | Kuan Guru | Pembiasan juga membuat kolam… hati-hati sebelum masuk ke air! | *dasar asli* (39,9) · dasar *terlihat* (40,98) · ***Kolam lebih dalam dari kelihatannya.*** (42,48) |
+| 44,95–52,55 | 6. Penutup | Senang | Paham sampai ke inti! Coba sekarang… Follow Kuan… | teks penutup (45,21) · gelas & sendok (47,44) · **+ Follow** (49,34) |
+| 52,55–54,1 | Logo | Senang | — | kuantika |
 
 ## Catatan akurasi (untuk Anda / balasan komentar)
 
