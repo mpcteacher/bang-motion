@@ -303,6 +303,18 @@ Tadi kamu tebak palu, bulu, atau bersamaan? Tulis di komentar! 👇
 Catatan: adegan Bulan di video adalah animasi berlabel "ilustrasi". Bila ada yang bertanya,
 rekaman aslinya bisa dicari dengan kata kunci "Apollo 15 hammer feather drop" (NASA, 2 Agustus 1971).
 
+## Hari 25 — Balon menempel di dinding tanpa lem!
+
+```
+Balon menempel di dinding tanpa lem! 🎈
+Gosokkan balon ke rambut kering ±10 detik: elektron berpindah dari rambut ke balon, jadi balon bermuatan listrik dan menarik dinding. Inilah listrik statis, sepupu kecil petir ⚡
+Coba bareng adik atau orang tua, lalu tulis NEMPEL di komentar! Save untuk dicoba nanti 👇
+#Kuantika #BelajarBarengKuan #SainsDiRumah #Fisika #EksperimenSains
+```
+
+Catatan: video ini melanjutkan seri petir (Hari 3 → 15 → 25). Balas komentar "nggak nempel":
+pastikan rambut kering dan bersih; di udara lembap muatannya cepat hilang.
+
 ---
 
 ## Catatan
