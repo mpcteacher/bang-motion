@@ -291,6 +291,18 @@ Giliranmu: 65² sama dengan? Tulis jawabanmu di komentar ya! 👇
 Catatan: jangan tulis jawaban di caption. Pin komentar sehari setelah unggah:
 "📌 65² → 6 × 7 = 42 → tempel 25 → **4.225**. Yang jawab benar, kamu sudah paham sampai ke inti!"
 
+## Hari 24 — Benda berat jatuh lebih cepat?
+
+```
+Benda berat jatuh lebih cepat? 🪶🔨 MITOS!
+Di Bumi, bulu sampai belakangan karena hambatan udara: bulu lebar tapi sangat ringan, jadi udara menahannya. Tanpa udara, palu dan bulu jatuh bersamaan, seperti dibuktikan astronaut Apollo 15 di Bulan tahun 1971 🌕
+Tadi kamu tebak palu, bulu, atau bersamaan? Tulis di komentar! 👇
+#Kuantika #BelajarBarengKuan #MitosVsFakta #Fisika #FaktaSains
+```
+
+Catatan: adegan Bulan di video adalah animasi berlabel "ilustrasi". Bila ada yang bertanya,
+rekaman aslinya bisa dicari dengan kata kunci "Apollo 15 hammer feather drop" (NASA, 2 Agustus 1971).
+
 ---
 
 ## Catatan
