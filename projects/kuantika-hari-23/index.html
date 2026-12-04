@@ -7,7 +7,7 @@
 <title>Kuantika Hari 23 — Kuadrat Berakhiran 5</title>
 <!--
   Kuantika · Hari 23 · Trik Matematika · SD 6–SMP · "35² tanpa kalkulator, 3 detik!"
-  Kartun panggung 9:16 (1080×1920), 46,4 dtk, format tetap kelas + papan tulis (dari Hari 2/9): hook, trik 35², bukti model luas, contoh 85², penutup 65², logo.
+  Kartun panggung 9:16 (1080×1920), 51,8 dtk, format tetap kelas + papan tulis (dari Hari 2/9): hook, trik 35², bukti model luas, contoh 85², penutup 65², logo.
   Subtitle VO; isi panggung dijaga di atas kotak subtitle.
   Autoplay + loop tanpa player. ?debug=1 panel scrub · ?clean=1 tahan untuk export.
   Suara: vo.m4a satu folder dengan index.html (src pada <audio id="vo">).
@@ -46,11 +46,11 @@ html,body{margin:0;height:100%;background:#0B2545;overflow:hidden}
   </div>
 </div>
 <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
-<audio id="vo" src="" preload="auto"></audio>
+<audio id="vo" src="vo.m4a" preload="auto"></audio>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const W=1080,H=1920,DUR=46.4,NS='http://www.w3.org/2000/svg';
+const W=1080,H=1920,DUR=51.8,NS='http://www.w3.org/2000/svg';
 /* palet brand Kuantika (logo kit) + turunan */
 const B={blue:'#0EA5E9',orange:'#FF7A59',yellow:'#FFD23F',navy:'#0B2545',pale:'#E0F2FE',white:'#FFFFFF',cheek:'#94A3B8'};
 function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}addEventListener('resize',fit);fit();
@@ -307,46 +307,54 @@ const P5=scene('logo');{const p=P5.g;
 function layoutWord(){let tot=0;const ws=P5.letters.map(l=>{const w=l.tx.getComputedTextLength();tot+=w;return w;});let x=540-tot/2;
   P5.letters.forEach((l,i)=>{l.j.tx=x+ws[i]/2;x+=ws[i];l.j.apply();});}
 /* =====================================================================
-   KOREOGRAFI — timing baca (tanpa suara); dikunci ke VO setelah berkas ElevenLabs masuk
+   KOREOGRAFI — dikunci ke VO ElevenLabs (vo.m4a, 51,8 dtk; jeda VO asli sudah alami). Komentar = kata pemicu @ detik VO
    ===================================================================== */
-/* P1 · 0–4,9 · hook */
+/* P1 · 0–5,6 · hook */
 tl.set(P1.g,{display:'block'},0);camSet(P1,0,540,960,1.12);
-write(P1.ch,P1.h1,.1,.1);home(P1.ch,1.0);face(P1.kuan,'berpikir',.3);                               // tiga puluh lima kuadrat?
-sayAt('#tHook',[.2,1.4,2.4]);unsay('#tHook',3.4);                                                    // tanpa kalkulator, cuma tiga detik
-hop(P1.kuan,4.2,40);                                                                                 // halo, Kuan di sini
-/* P2 · 4,9–16,4 · trik 35² */
-cut(4.9,P1,P2);camSet(P2,4.9,540,960,1.12);
-pop(P2.note,6.6);                                                                                    // khusus angka yang berakhiran lima
-write(P2.ch,P2.a1,8.0,.12);home(P2.ch,8.5);const RA=ringAt(P2.g,P2.a1.at(0).x,560-46,46,62,9.0,CH.org);   // ambil angka depannya: tiga
-write(P2.ch,P2.a2,10.0,.1);home(P2.ch,11.2);face(P2.kuan,'berpikir',10.0);                          // tiga kali empat, dua belas
-showIdx(P2.a3,[0,2],12.0);showIdx(P2.a3,[3,4],13.0);pop(P2.t25,13.0);                                // tempel dua puluh lima
-showIdx(P2.a3,[1],14.0);pop(P2.ok1,15.2);face(P2.kuan,'eureka',15.2);hop(P2.kuan,15.4,30);           // hasilnya: seribu dua ratus dua puluh lima
-/* P3 · 16,4–30,4 · bukti model luas */
-cut(16.4,P2,P3);camSet(P3,16.4,540,960,1.12);face(P3.kuan,'berpikir',16.6);                         // kenapa bisa?
-fadeIn(P3.sq,17.6,.4);                                                                                // potong persegi 35 × 35
-tl.fromTo(P3.cTag,{opacity:0},{opacity:1,duration:.2,immediateRender:false},21.0);tl.fromTo(P3.C,{sy:1},{keyframes:{sy:[1,1.15,1]},duration:.4,immediateRender:false},21.0);   // potongan 30 × 5 di bawah
-tl.to(P3.C,{tx:X0+37.5*U,ty:Y0+15*U,r:90,duration:1.0,ease:'power2.inOut'},22.2);                            // pindahkan ke samping
-fadeIn(P3.rect,24.0,.3);fadeIn(P3.l40,24.3,.3);face(P3.kuan,'guru',24.0);                            // persegi panjang 30 × 40
-P3.e1.forEach((g,k)=>fadeIn(g.el,25.6+k*.03,.2));                                                    // seribu dua ratus
-tl.fromTo(P3.dGlow,{opacity:0},{keyframes:{opacity:[0,1,.4,1]},duration:.8,immediateRender:false},27.6);   // ditambah pojok 5 × 5
-P3.e2.forEach((g,k)=>fadeIn(g.el,28.4+k*.03,.2));P3.e3.forEach((g,k)=>fadeIn(g.el,29.4+k*.03,.2));sparkle(P3.st,29.6);   // dua puluh lima
-/* P4 = papan lagi · 30,4–38,6 · contoh 85² */
-cut(30.4,P3,P2);camSet(P2,30.4,540,960,1.12);
-[P2.a1,P2.a2,P2.a3].forEach(r=>hideAll(r,30.4));tl.set([RA],{opacity:0},30.4);tl.set([P2.ok1,P2.t25],{sx:0,sy:0},30.4);tl.set(P2.ch.j,{tx:P2.ch.rx,ty:P2.ch.ry},30.4);
-write(P2.ch,P2.b1,31.4,.12);home(P2.ch,31.9);                                                        // coba lagi: delapan puluh lima kuadrat
-write(P2.ch,P2.b2,33.0,.1);home(P2.ch,34.2);                                                         // delapan kali sembilan, tujuh puluh dua
-showIdx(P2.b3,[0,2],35.2);showIdx(P2.b3,[3,4],35.9);showIdx(P2.b3,[1],37.0);pop(P2.ok2,37.4);face(P2.kuan,'bangga',37.4);hop(P2.kuan,37.6,30);   // tempel 25: 7.225
-/* P5 = kelas lagi · 38,6–44,6 · penutup */
-cut(38.6,P2,P1);camSet(P1,38.6,540,960,1.12);hideAll(P1.h1,38.6);tl.set(P1.ch.j,{tx:P1.ch.rx,ty:P1.ch.ry},38.6);face(P1.kuan,'senang',38.6);
-sayAt('#tEnd',[38.8,39.15,39.35,39.5]);hop(P1.kuan,39.8,60);unsay('#tEnd',40.2);                   // paham sampai ke inti
-write(P1.ch,P1.e1,41.0,.1);home(P1.ch,41.8);face(P1.kuan,'berpikir',41.0);                         // giliranmu: 65 kuadrat = ?
-tl.fromTo(P1.bub,{v:0},{v:1,duration:.4,immediateRender:false},43.0);face(P1.kuan,'senang',43.0);  // komentar jawabanmu
-/* P6 · 44,6–46,4 · logo */
-cut(44.6,P1,P5);camSet(P5,44.6,540,980,1.12);
-P5.letters.forEach((l,i)=>tl.fromTo(l.j,{sx:0,sy:0,y:40},{sx:1,sy:1,y:0,duration:.45,ease:'back.out(2.4)',immediateRender:false},44.75+i*.05));
-hop(P5.kuan,44.9,60);
+write(P1.ch,P1.h1,.05,.1);home(P1.ch,.95);face(P1.kuan,'berpikir',.3);                              // tiga puluh lima kuadrat?@0
+sayAt('#tHook',[0,1.8,3.14]);unsay('#tHook',3.9);                                                    // tanpa kalkulator@1.80 · cuma tiga detik@3.14
+hop(P1.kuan,4.9,40);                                                                                 // halo@4.26 · Kuan di sini@4.87
+/* P2 · 5,6–19,8 · trik 35² */
+cut(5.6,P1,P2);camSet(P2,5.6,540,960,1.12);
+pop(P2.note,6.38);                                                                                   // khusus angka yang berakhiran lima@6.38
+write(P2.ch,P2.a1,8.7,.12);home(P2.ch,9.2);const RA=ringAt(P2.g,P2.a1.at(0).x,560-46,46,62,10.1,CH.org);   // ambil angka depannya@8.70 · tiga@10.10
+write(P2.ch,P2.a2,12.68,.09);home(P2.ch,13.8);face(P2.kuan,'berpikir',10.85);                       // tiga kali empat@12.68 · dua belas@13.72
+showIdx(P2.a3,[0,2],14.63);showIdx(P2.a3,[3,4],15.52);pop(P2.t25,15.52);                             // lalu tempel@14.63 · dua puluh lima@15.52
+showIdx(P2.a3,[1],17.74);pop(P2.ok1,17.9);face(P2.kuan,'eureka',17.9);hop(P2.kuan,18.1,30);          // hasilnya@17.22 · 1.225@17.74
+/* P3 · 19,8–34,6 · bukti model luas */
+cut(19.8,P2,P3);camSet(P3,19.8,540,960,1.12);face(P3.kuan,'berpikir',20.1);                         // kenapa bisa?@20.10
+fadeIn(P3.sq,21.2,.4);                                                                                // potong persegi 35 × 35@21.20
+tl.fromTo(P3.cTag,{opacity:0},{opacity:1,duration:.2,immediateRender:false},24.62);tl.fromTo(P3.C,{sy:1},{keyframes:{sy:[1,1.15,1]},duration:.4,immediateRender:false},24.62);   // potongan 30 × 5@24.62 di bawah
+tl.to(P3.C,{tx:X0+37.5*U,ty:Y0+15*U,r:90,duration:1.0,ease:'power2.inOut'},26.44);                   // pindahkan ke samping@26.44
+fadeIn(P3.rect,27.65,.3);fadeIn(P3.l40,28.78,.3);face(P3.kuan,'guru',27.65);                         // jadi persegi panjang@27.65 · 30 × 40@28.78
+P3.e1.forEach((g,k)=>fadeIn(g.el,28.78+k*.03,.2));                                                   // seribu dua ratus@30.16
+tl.fromTo(P3.dGlow,{opacity:0},{keyframes:{opacity:[0,1,.4,1]},duration:.8,immediateRender:false},31.7);   // ditambah pojok@31.70
+P3.e2.forEach((g,k)=>fadeIn(g.el,32.58+k*.03,.2));P3.e3.forEach((g,k)=>fadeIn(g.el,33.44+k*.03,.2));sparkle(P3.st,33.5);   // 5 × 5@32.58 · 25@33.44
+/* P4 = papan lagi · 34,6–43,1 · contoh 85² */
+cut(34.6,P3,P2);camSet(P2,34.6,540,960,1.12);
+[P2.a1,P2.a2,P2.a3].forEach(r=>hideAll(r,34.6));tl.set([RA],{opacity:0},34.6);tl.set([P2.ok1,P2.t25],{sx:0,sy:0},34.6);tl.set(P2.ch.j,{tx:P2.ch.rx,ty:P2.ch.ry},34.6);face(P2.kuan,'guru',34.6);
+write(P2.ch,P2.b1,35.73,.12);home(P2.ch,36.2);                                                       // coba lagi: delapan puluh lima kuadrat@35.73
+write(P2.ch,P2.b2,37.39,.1);home(P2.ch,38.5);                                                        // delapan kali sembilan@37.39 · tujuh puluh dua@38.36
+showIdx(P2.b3,[0,2],38.5);showIdx(P2.b3,[3,4],40.04);showIdx(P2.b3,[1],41.09);pop(P2.ok2,41.2);face(P2.kuan,'bangga',41.2);hop(P2.kuan,41.4,30);   // tempel 25@40.04 · 7.225@41.09
+/* P5 = kelas lagi · 43,1–50,0 · penutup */
+cut(43.1,P2,P1);camSet(P1,43.1,540,960,1.12);hideAll(P1.h1,43.1);tl.set(P1.ch.j,{tx:P1.ch.rx,ty:P1.ch.ry},43.1);face(P1.kuan,'senang',43.1);
+sayAt('#tEnd',[43.29,43.62,43.82,44.2]);hop(P1.kuan,44.4,60);unsay('#tEnd',44.7);                  // paham sampai ke inti@43.29
+write(P1.ch,P1.e1,45.9,.1);home(P1.ch,46.7);face(P1.kuan,'berpikir',45.0);                         // giliranmu@45.00 · 65 kuadrat@45.90 · sama dengan?@47.32
+tl.fromTo(P1.bub,{v:0},{v:1,duration:.4,immediateRender:false},48.33);face(P1.kuan,'senang',48.33);  // tulis jawabanmu di komentar ya@48.33
+/* P6 · 50,0–51,8 · logo */
+cut(50.0,P1,P5);camSet(P5,50.0,540,980,1.12);
+P5.letters.forEach((l,i)=>tl.fromTo(l.j,{sx:0,sy:0,y:40},{sx:1,sy:1,y:0,duration:.45,ease:'back.out(2.4)',immediateRender:false},50.15+i*.05));
+hop(P5.kuan,50.3,60);
 tl.to({},{duration:.01},DUR-.01);
 
+const SUBS=[{"t0": -0.08, "w": [["35", 0.0], ["kuadrat?", 0.46]], "t1": 1.72}, {"t0": 1.72, "w": [["Tanpa", 1.8], ["kalkulator,", 2.06], ["cuma", 2.58], ["3", 3.14], ["detik!", 3.42]], "t1": 4.18}, {"t0": 4.18, "w": [["Halo,", 4.26], ["Kuan", 4.87], ["di", 5.04], ["sini!", 5.2]], "t1": 5.82}, {"t0": 5.82, "w": [["Trik", 5.9], ["ini", 6.1], ["khusus", 6.38], ["angka", 6.9], ["yang", 7.26], ["berakhiran", 7.4], ["5.", 7.84]], "t1": 8.62}, {"t0": 8.62, "w": [["Ambil", 8.7], ["angka", 9.0], ["depannya:", 9.24], ["3.", 10.1]], "t1": 10.77}, {"t0": 10.77, "w": [["Kalikan", 10.85], ["dengan", 11.18], ["angka", 11.46], ["berikutnya:", 11.72]], "t1": 12.6}, {"t0": 12.6, "w": [["3", 12.68], ["×", 12.73], ["4,", 13.03], ["12.", 13.72]], "t1": 14.55}, {"t0": 14.55, "w": [["Lalu", 14.63], ["tempel", 15.0], ["25", 15.52], ["di", 15.74], ["belakangnya.", 16.3]], "t1": 17.14}, {"t0": 17.14, "w": [["Hasilnya:", 17.22], ["1.225!", 17.74]], "t1": 20.02}, {"t0": 20.02, "w": [["Kenapa", 20.1], ["bisa?", 20.34]], "t1": 21.12}, {"t0": 21.12, "w": [["Potong", 21.2], ["persegi", 21.48], ["35", 21.92], ["×", 22.46], ["35.", 23.0]], "t1": 24.19}, {"t0": 24.19, "w": [["Potongan", 24.27], ["30", 24.62], ["×", 24.94], ["5", 25.26], ["di", 25.58], ["bawah,", 25.74]], "t1": 26.36}, {"t0": 26.36, "w": [["pindahkan", 26.44], ["ke", 26.82], ["samping.", 26.92]], "t1": 27.57}, {"t0": 27.57, "w": [["Jadi", 27.65], ["persegi", 27.98], ["panjang", 28.44], ["30", 28.78], ["×", 29.24], ["40,", 29.7], ["1.200,", 30.16]], "t1": 31.62}, {"t0": 31.62, "w": [["ditambah", 31.7], ["pojok", 32.18], ["5", 32.58], ["×", 32.87], ["5,", 33.15], ["25.", 33.44]], "t1": 34.86}, {"t0": 34.86, "w": [["Coba", 34.94], ["lagi:", 35.12], ["85", 35.73], ["kuadrat.", 36.3]], "t1": 37.31}, {"t0": 37.31, "w": [["8", 37.39], ["×", 37.44], ["9,", 37.84], ["72.", 38.36]], "t1": 39.63}, {"t0": 39.63, "w": [["Tempel", 39.71], ["25:", 40.04], ["7.225!", 41.09]], "t1": 43.21}, {"t0": 43.21, "w": [["Paham", 43.29], ["sampai", 43.62], ["ke", 43.82], ["inti!", 44.2]], "t1": 44.92}, {"t0": 44.92, "w": [["Giliranmu:", 45.0], ["65", 45.9], ["kuadrat,", 46.36], ["sama", 47.32], ["dengan?", 47.52]], "t1": 48.25}, {"t0": 48.25, "w": [["Tulis", 48.33], ["jawabanmu", 48.52], ["di", 48.98], ["komentar", 49.08], ["ya!", 49.48]], "t1": 50.11}];
+
+/* ---------- SUBTITLE VO: per potongan kalimat, kata yang sedang diucapkan menyala kuning ----------
+   Data SUBS dibuat dari vo.m4a (waktu tiap kata). Ditempatkan di atas area UI TikTok (bawah ±20%). */
+{const subEl=$('#sub');let cur=-1,spans=[];
+  APPLY.push(()=>{const t=tl.time();let c=-1;for(let i=0;i<SUBS.length;i++){if(t>=SUBS[i].t0&&t<SUBS[i].t1){c=i;break;}}
+    if(c!==cur){cur=c;if(c<0){subEl.style.display='none';spans=[];}else{subEl.innerHTML='';spans=SUBS[c].w.map(([w],i)=>{const s=document.createElement('span');s.className='cw';s.textContent=w;subEl.appendChild(s);if(i<SUBS[c].w.length-1)subEl.appendChild(document.createTextNode(' '));return s;});subEl.style.display='block';}}
+    if(c>=0){let k=-1;SUBS[c].w.forEach(([,wt],i)=>{if(t>=wt)k=i;});spans.forEach((s,i)=>s.classList.toggle('on',i===k));}});}
 /* ---------- kontrol: autoplay + loop tanpa player; ?debug=1 panel; ?clean=1 export ---------- */
 function applyAll(){const t=tl.time();LOOPS.forEach(f=>f(t));APPLY.forEach(f=>f());JS.forEach(j=>j.apply());}
 tl.eventCallback('onUpdate',applyAll);

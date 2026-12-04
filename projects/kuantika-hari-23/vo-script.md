@@ -1,11 +1,16 @@
 # Naskah VO — Kuantika Hari 23: "35² tanpa kalkulator, 3 detik!"
 
-Pilar: Trik Matematika · Jenjang: SD 6–SMP (Fase C–D) · Durasi video: ±46 detik (9:16)
+Pilar: Trik Matematika · Jenjang: SD 6–SMP (Fase C–D) · Durasi video: 51,8 detik (9:16), mengikuti VO
 Sumber: Kalender Konten Kuantika versi revisi 13 November 2026.
 
-Status: **video sudah jadi tanpa suara** (timing baca), dengan ruang untuk subtitle VO.
-Generate VO di ElevenLabs (suara "Andra"), kirim berkasnya, lalu video disinkronkan
-per frasa dan subtitle VO ditambahkan.
+Status: **VO ElevenLabs (suara "Andra") sudah masuk** sebagai `vo.m4a` dan video
+dikunci per frasa. Audio = berkas ElevenLabs asli (49,95 dtk, jeda sudah alami, tanpa
+sisipan jeda), dinormalkan ke −16 LUFS, plus ekor ±1,8 dtk untuk logo. Kata-katanya tidak
+diubah. (Catatan: VO menutup dengan "…sama dengan? **Tulis jawabanmu di komentar ya!**";
+subtitle dan caption mengikuti VO.)
+
+Subtitle VO: per potongan kalimat, kata yang diucapkan menyala kuning (sumber teks
+`vo-teks.txt`).
 
 ## Teks untuk ElevenLabs (salin apa adanya)
 
@@ -23,16 +28,16 @@ Coba lagi: delapan puluh lima kuadrat. Delapan kali sembilan, tujuh puluh dua. T
 Paham sampai ke inti! Giliranmu: enam puluh lima kuadrat, sama dengan? Komentar jawabanmu!
 ```
 
-## Peta panggung (timing sementara, akan dikunci ke VO)
+## Peta panggung (detik = detik VO di vo.m4a)
 
 | Detik | Panggung | Ekspresi Kuan | Kalimat VO | Visual |
 |---|---|---|---|---|
-| 0–4,9 | 1. Kelas | Berpikir | Tiga puluh lima kuadrat?… · Halo… | papan *35² = ?* · teks hook |
-| 4,9–16,4 | 2. Papan | Kuan Guru → Berpikir → Eureka | Trik ini khusus… Hasilnya: seribu dua ratus dua puluh lima! | catatan *khusus berakhiran 5* · *35²* (3 dilingkari) · *3 × 4 = 12* · *12* lalu *25* ditempel (*tempel 25*) · **1.225** ✓ |
-| 16,4–30,4 | 3. Model luas | Berpikir → Kuan Guru | Kenapa bisa?… dua puluh lima. | persegi 35×35 = 30×30 + 30×5 + 5×30 + 5×5 · potongan bawah dipindah ke samping → persegi panjang **30 × 40 = 1.200** · pojok **5 × 5 = 25** · **= 1.225** |
-| 30,4–38,6 | 4. Contoh 2 | Bangga | Coba lagi: delapan puluh lima kuadrat… | *85²* · *8 × 9 = 72* · **7.225** ✓ |
-| 38,6–44,6 | 5. Penutup | Senang → Berpikir | Paham sampai ke inti! Giliranmu: 65²… | teks penutup · papan *65² = ?* (jawaban tidak ditampilkan) · gelembung komentar |
-| 44,6–46,4 | Logo | Senang | — | kuantika |
+| 0–5,6 | 1. Kelas | Berpikir | Tiga puluh lima kuadrat?… · Halo, Kuan di sini! | papan *35² = ?* · teks hook (0 / 1,8 / 3,14) |
+| 5,6–19,8 | 2. Papan | Kuan Guru → Berpikir → Eureka | Trik ini khusus… Hasilnya: seribu dua ratus dua puluh lima! | *khusus berakhiran 5* (6,38) · *35²* (8,7), 3 dilingkari (10,1) · *3 × 4 = 12* (12,68) · *12* (14,63) lalu *25* + *tempel 25* (15,52) · **1.225** ✓ (17,74) |
+| 19,8–34,6 | 3. Model luas | Berpikir → Kuan Guru | Kenapa bisa?… dua puluh lima. | persegi 35×35 (21,2) · potongan *30 × 5* (24,62) dipindah ke samping (26,44) · persegi panjang (27,65) **30 × 40 = 1.200** (28,78) · pojok disorot (31,7) **+ 5 × 5 = 25** (32,58) · **= 1.225** (33,44) |
+| 34,6–43,1 | 4. Contoh 2 | Kuan Guru → Bangga | Coba lagi: delapan puluh lima kuadrat… | *85²* (35,73) · *8 × 9 = 72* (37,39) · *25* ditempel (40,04) · **7.225** ✓ (41,09) |
+| 43,1–50,0 | 5. Penutup | Senang → Berpikir → Senang | Paham sampai ke inti! Giliranmu… Tulis jawabanmu di komentar ya! | teks penutup (43,29) · papan *65² = ?* (45,9; jawaban tidak ditampilkan) · gelembung komentar (48,33) |
+| 50,0–51,8 | Logo | Senang | — | kuantika |
 
 ## Catatan akurasi (untuk Anda / balasan komentar)
 

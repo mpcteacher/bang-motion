@@ -1,0 +1,17 @@
+35 kuadrat? Tanpa kalkulator, cuma 3 detik!
+Halo, Kuan di sini!
+Trik ini khusus angka yang berakhiran 5.
+Ambil angka depannya: 3.
+Kalikan dengan angka berikutnya:
+3 × 4, 12.
+Lalu tempel 25 di belakangnya.
+Hasilnya: 1.225!
+Kenapa bisa? Potong persegi 35 × 35.
+Potongan 30 × 5 di bawah, pindahkan ke samping.
+Jadi persegi panjang 30 × 40, 1.200,
+ditambah pojok 5 × 5, 25.
+Coba lagi: 85 kuadrat.
+8 × 9, 72. Tempel 25: 7.225!
+Paham sampai ke inti!
+Giliranmu: 65 kuadrat, sama dengan?
+Tulis jawabanmu di komentar ya!

@@ -279,6 +279,18 @@ Coba sekarang dengan gelas dan sendok di rumahmu! Follow Kuan biar nggak ketingg
 Catatan: video ini membuka Minggu 4 (Gaya, Gravitasi, dan Partikel). Balasan untuk
 pertanyaan "berapa dangkal?": kolam 2 m tampak sekitar 1,5 m bila dilihat tegak dari atas.
 
+## Hari 23 — 35² tanpa kalkulator, 3 detik!
+
+```
+35² tanpa kalkulator, cuma 3 detik? Bisa! 🧮
+Trik khusus angka berakhiran 5: kalikan angka depannya dengan angka berikutnya (3 × 4 = 12), lalu tempel 25 → 1.225. Buktinya pakai model luas persegi: 30 × 40 + 5 × 5 ✨
+Giliranmu: 65² sama dengan? Tulis jawabanmu di komentar ya! 👇
+#Kuantika #BelajarBarengKuan #TrikMatematika #Matematika #BelajarMatematika
+```
+
+Catatan: jangan tulis jawaban di caption. Pin komentar sehari setelah unggah:
+"📌 65² → 6 × 7 = 42 → tempel 25 → **4.225**. Yang jawab benar, kamu sudah paham sampai ke inti!"
+
 ---
 
 ## Catatan
